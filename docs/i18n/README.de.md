@@ -1,13 +1,14 @@
 # LET'S BANKRUPT MARVEL
 
 ![Animierte Pixelgrafik: Loki-inspirierter Programmierer und Kaffee](../../assets/loki-pixel-motion.svg)
+
 ### CinemaRestore AI — Die Pixel schlagen zurück.
 
 **Marvel hat Milliarden. Wir haben Python, Mathematik, KI, Kaffee und absolut keine Geduld.**
 
 [English](../../README.md) · [فارسی](README.fa.md) · **Deutsch** · [Español](README.es.md)
 
-**Repository-Status:** Derzeit ist nur die Dokumentation veröffentlicht. Die technischen Dateien und Befehle werden mit dem Code verfügbar.
+**Repository-Status:** Forschungsvorschau mit zentralen Python-Modulen, Phasenkontrolle, Aufgabenplan und Berichten. Datensätze, Gewichte und das vollständige Archiv fehlen noch.
 
 > Hollywood hat Renderfarmen. Wir haben ein Terminal, verdächtig viel Koffein und ein persönliches Problem mit unscharfen Pixeln.
 
@@ -85,7 +86,7 @@ Im vorhandenen 32-Aufgaben-Plan haben T01–T04 ihre dokumentierten Kriterien er
 
 ## Einstieg und Mitarbeit
 
-Öffne in VS Code den Ordner mit `baseline.py`. Python 3.12, FFmpeg und die Python-Abhängigkeiten werden benötigt. Die Befehle und technischen Dokumente stehen unter [Getting started](../../README.md#getting-started). Der [Aufgabenplan](../../CinemaRestore_Neural_Restoration_Taskbook_FA.md) und die [Versuchsberichte](../../README-motion-inverse.fa.md) enthalten weitere Details.
+Öffne den Repository-Ordner in VS Code. Mit Python 3.12 und den Befehlen unter [Getting started](../../README.md#getting-started) lässt sich der synthetische Kontrolltest ausführen. [Aufgabenplan](../../CinemaRestore_Neural_Restoration_Taskbook_FA.md) und [Versuchsbericht](../../README-motion-inverse.fa.md) dokumentieren die archivierten Experimente; für deren vollständige Reproduktion sind weitere Dateien nötig.
 
 Wähle ein Problem, formuliere eine prüfbare Hypothese in einem Issue und führe einen isolierten Versuch durch. Vergleiche mit der stärksten relevanten Baseline auf denselben Testdaten; berichte auch über Fehlschläge, Laufzeit und Speicherverbrauch. Sterne sind willkommen. Belege sind besser.
 
