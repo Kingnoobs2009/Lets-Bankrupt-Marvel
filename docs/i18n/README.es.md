@@ -1,13 +1,14 @@
 # LET'S BANKRUPT MARVEL
 
 ![Animación pixel art inspirada en Loki, café y una terminal](../../assets/loki-pixel-motion.svg)
+
 ### CinemaRestore AI — Los píxeles contraatacan.
 
 **Marvel tiene miles de millones. Nosotros tenemos Python, matemáticas, IA, café y absolutamente nada de paciencia.**
 
 [English](../../README.md) · [فارسی](README.fa.md) · [Deutsch](README.de.md) · **Español**
 
-**Estado del repositorio:** Por ahora solo se ha publicado la documentación. Los archivos técnicos y los comandos estarán disponibles cuando se publique el código.
+**Estado del repositorio:** vista previa de investigación con módulos centrales de Python, control de fase, plan de tareas e informes. Los datos, pesos y el archivo completo aún no están publicados.
 
 > Hollywood tiene granjas de renderizado. Nosotros tenemos una terminal, una cantidad sospechosa de cafeína y un problema personal con los píxeles borrosos.
 
@@ -85,7 +86,7 @@ En el plan existente de 32 tareas, T01–T04 superaron sus criterios registrados
 
 ## Empezar y contribuir
 
-Abre en VS Code la carpeta que contiene `baseline.py`. Se necesitan Python 3.12, FFmpeg y las dependencias de Python. Consulta los comandos en [Getting started](../../README.md#getting-started), el [plan de tareas](../../CinemaRestore_Neural_Restoration_Taskbook_FA.md) y el [último informe](../../README-motion-inverse.fa.md).
+Abre el repositorio en VS Code. Usa Python 3.12 y las instrucciones de [Getting started](../../README.md#getting-started) para ejecutar el control sintético. El [plan de tareas](../../CinemaRestore_Neural_Restoration_Taskbook_FA.md) y el [último informe](../../README-motion-inverse.fa.md) documentan los experimentos archivados; la reproducción completa requiere archivos adicionales.
 
 Elige un problema, formula una hipótesis comprobable en un Issue, aísla el experimento y compáralo con la referencia más sólida en los mismos datos. Publica también los fallos, el tiempo de ejecución y el consumo de memoria. Las estrellas son bienvenidas. Las pruebas son mejores.
 
