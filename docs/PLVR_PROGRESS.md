@@ -40,3 +40,15 @@ The fusion prototype does not align input, reconstruct missing frequencies, prod
 - [T04–T05 report](../README-T04-T05.fa.md), [T06 report](../README-T06.fa.md).
 
 No natural movie footage, trained weights or complete archive is distributed by this update. No change to the default restoration path is made.
+
+## Increment 2 — source evidence and tiled integration
+
+- [`neural/plvr_evidence.py`](../neural/plvr_evidence.py): deterministic selection of up to 20 decoded frame references from the anchor's contiguous shot, SHA-256 deduplication, timestamp/radius limits and original frame indices. Identical frames do not inflate sample count.
+- `fuse_tiled`: invokes the existing robust fusion per spatial tile and maps the strongest source back to its original frame index. Fallback pixels retain `-1` as the source-map sentinel.
+- [`tests/test_plvr_evidence.py`](../tests/test_plvr_evidence.py): five new local tests passed under NumPy 2.3.5. Covered shot isolation (including repeated shot labels), exact duplicate removal, non-mutation, time limits, invalid timestamps and IDs, and agreement with untiled fusion at tile sizes 1, 7 and 128 (absolute tolerance 1e-6 for numeric maps, exact source-map equality).
+
+```bash
+python -m unittest discover -s tests -p test_plvr_evidence.py -v
+```
+
+This increment reduces the size of intermediate fusion working arrays, not the memory footprint of full inputs and outputs. No measured RAM/VRAM gain or video-quality gain is claimed. Decoded-frame hashes detect exact duplicates only; shot IDs, alignment and visibility weights must be supplied by upstream processing. Complete provenance, subpixel registration, natural-video validation and full-pipeline integration remain open. The original taskbook statuses and default restoration path are unchanged.
