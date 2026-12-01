@@ -120,44 +120,31 @@ The existing taskbook has 32 tasks: T01–T04 passed their recorded criteria, T0
 
 ## Getting started
 
-**Repository status:** This repository currently contains documentation only. The commands below refer to the existing research codebase and will be usable once that code is published here.
+**Public research preview:** the core experimental Python modules, VRT and FSRCNN adapters, known-phase control, taskbook and archived reports are published. The complete historical archive, datasets, model weights and remaining benchmark scripts are not included. This is not a turnkey video converter.
 
-Open the directory containing `baseline.py` and `neural/` in VS Code. Use Python 3.12 as in the recorded CPU tests, create a virtual environment and install the pilot dependencies. For GPU support use the appropriate PyTorch distribution for your machine. Install FFmpeg separately and put it on PATH.
+Open the repository folder in VS Code. Use Python 3.12; install the appropriate PyTorch build for your hardware. The idealized synthetic test requires no external footage or checkpoint.
 
 ```bash
 python -m venv .venv
 # Linux / macOS: source .venv/bin/activate
 # Windows PowerShell: .\.venv\Scripts\Activate.ps1
-python -m pip install numpy scipy Pillow opencv-python torch torchvision einops
+python -m pip install -r requirements.txt
+python benchmark/phase_control.py reports/local-phase-control
 ```
 
-Generate and verify controlled synthetic data (requires FFmpeg):
+The phase control was re-run locally: 16.057 dB bicubic / repeated-frame control, 48.723 dB known-phase inverse. This is an idealized test of complementary samples, not a result on real cinema footage.
 
-```bash
-python data/make_controlled_dataset_v2.py ../t03-dataset-v2 --master-seed 32003
-python data/verify_dataset_v2.py ../t03-dataset-v2 --report reports/T03-v2.json
-```
-
-For the archived motion-inverse experiment, with the supplied native720 dataset and checkpoint available:
-
-```bash
-python benchmark/motion_inverse_eval.py ../native720-dataset reports/new-inverse reports/detail-pilot/detail_fusion.pt validate
-python benchmark/motion_inverse_eval.py ../native720-dataset reports/new-inverse reports/detail-pilot/detail_fusion.pt test --limit 3
-```
-
-These are research commands from the archive, not a turnkey end-user video converter. See the existing technical documents for model-specific requirements and reproducibility details.
-
-| File / directory | Purpose |
+| Path | Purpose |
 | --- | --- |
-| [`TASK_STATUS.json`](TASK_STATUS.json) | Existing task status and acceptance gates |
-| [`CinemaRestore_Neural_Restoration_Taskbook_FA.md`](CinemaRestore_Neural_Restoration_Taskbook_FA.md) | Detailed 32-task research plan |
-| [`README.fa.md`](README.fa.md) | Original Persian engineering instructions |
-| [`README-detail-pilot.fa.md`](README-detail-pilot.fa.md) | Detail pilot methodology and evidence |
-| [`README-motion-inverse.fa.md`](README-motion-inverse.fa.md) | Latest inverse-reconstruction experiment |
-| [`neural/`](neural/) | Experimental restoration and adapters |
-| [`data/`](data/) | Controlled data generation and verification |
-| [`benchmark/`](benchmark/) | Evaluation and ablation scripts |
-| [`reports/`](reports/) | Recorded metrics and logs |
+| [neural/](neural/) | Experimental reconstruction, degradation and model adapters |
+| [benchmark/phase_control.py](benchmark/phase_control.py) | Reproducible known-phase control |
+| [TASK_STATUS.json](TASK_STATUS.json) | Archived T01–T32 status and acceptance gates |
+| [Taskbook (Persian)](CinemaRestore_Neural_Restoration_Taskbook_FA.md) | Archived neural research plan |
+| [Detail pilot report](README-detail-pilot.fa.md) | Methodology and measured results |
+| [Motion-inverse report](README-motion-inverse.fa.md) | Latest archived inverse experiment; not all reproduction files published |
+| [Research goals](docs/RESEARCH_GOALS.md) | Proposed PLVR architecture and release gates |
+
+`run_model.py` requires separately obtained, verified VRT source and weights. The full benchmark commands in the archived reports refer to the original archive, not all of which is published here. No trained weights or film footage are distributed in this preview.
 
 ## Join the pixel rebellion
 
