@@ -1,0 +1,941 @@
+[
+  {
+    "task_id": "T01",
+    "title": "### T01 — ثبت نسخه پایه و ساخت دفتر اجرای تسک‌ها [P0]",
+    "status": "PASSED",
+    "depends_on": [],
+    "changed_files": [
+      "baseline.py",
+      "TASK_STATUS.json",
+      "CHANGELOG.md"
+    ],
+    "source_revision": "463b9190d36684e3683beb38be9eb3e7f323dca1b22a0422cab4c9c45b533b9e",
+    "checkpoint_hash": null,
+    "dataset_manifest_hash": "c054a9fc8f7940b4a0c2b6e5226dfeda20334bd6735a2c8bd6822f63ff52c03d",
+    "commands": [
+      "python baseline.py base08/CinemaRestore base17/CinemaRestore reports"
+    ],
+    "metrics_before": null,
+    "metrics_after": null,
+    "metrics_per_clip": null,
+    "quality_gate": null,
+    "tests": [
+      "v0.8: 9/9",
+      "v0.17: 16/16"
+    ],
+    "artifacts": [
+      "rollback-v0.8.zip",
+      "reports/baseline.json",
+      "reports/v08.log",
+      "reports/v17.log"
+    ],
+    "blocker": null,
+    "decision": "Both suites passed; original stable archives preserved"
+  },
+  {
+    "task_id": "T02",
+    "title": "### T02 — استانداردسازی رابط مدل‌های عصبی [P0] | وابستگی T01",
+    "status": "PASSED",
+    "depends_on": [
+      "T01"
+    ],
+    "changed_files": [
+      "neural/adapter.py",
+      "run_model.py",
+      "verify.py"
+    ],
+    "source_revision": "030198a46fad6a93212a9837c99dcad47ce4d94f49bde74acc7b0c28ea5065fc",
+    "checkpoint_hash": "9b65303ede076c4aa3d7c18737f9b76d98f3cdb26b975c2b5b5e2b1de1cb54ef",
+    "dataset_manifest_hash": null,
+    "commands": [
+      "python verify.py network_vrt.py vrt.pth",
+      "python run_model.py network_vrt.py vrt.pth sample-input.npz restored.npz"
+    ],
+    "metrics_before": null,
+    "metrics_after": {
+      "direct_parity_max_error": 0.0,
+      "peak_rss_kib": 1173236
+    },
+    "metrics_per_clip": null,
+    "quality_gate": "Functional equivalence on CPU FP32",
+    "tests": [
+      "RGB and time order",
+      "spatial and temporal padding",
+      "cut",
+      "mask",
+      "bad weights",
+      "actual VRT/direct parity"
+    ],
+    "artifacts": [
+      "reports/T02.json",
+      "sample-input.npz",
+      "sample-output.npz"
+    ],
+    "blocker": null,
+    "decision": "Accepted adapter; base pipeline untouched"
+  },
+  {
+    "task_id": "T03",
+    "title": "### T03 — ساخت داده و خرابی کنترل‌شده [P0] | T01",
+    "status": "PASSED",
+    "depends_on": [
+      "T01"
+    ],
+    "changed_files": [
+      "data/make_controlled_dataset.py",
+      "data/verify_dataset.py",
+      "README.fa.md",
+      "CinemaRestore_Neural_Restoration_Taskbook_FA.md",
+      "TASK_STATUS.json",
+      "CHANGELOG.md"
+    ],
+    "source_revision": "3d8c0bcad9c1be05ef07175e67669a5f32fe13e6a3375686ba1daa61b5470bfe",
+    "checkpoint_hash": null,
+    "dataset_manifest_hash": "ddd4a10ba43e65bab7650f0517459bc25493a8b7362aced1d0b2ec8bfbe8b469",
+    "commands": [
+      "python data/make_controlled_dataset_v2.py ../t03-dataset-v2",
+      "python data/verify_dataset_v2.py ../t03-dataset-v2 --report reports/T03-v2.json"
+    ],
+    "metrics_before": null,
+    "metrics_after": {
+      "scene_count": 38,
+      "checks": 398,
+      "passed": 398,
+      "files": 114
+    },
+    "metrics_per_clip": "t03-dataset/manifest.json",
+    "quality_gate": "Controlled synthetic data regenerated and verified; natural/physical sources not included",
+    "tests": [
+      "SHA-256 integrity for 114 videos",
+      "ffprobe frame-count and dimensions for every video",
+      "unique scene and source-group leakage test",
+      "license and complete degradation-parameter manifest",
+      "independent 144p/360p seed and decoded-observation test",
+      "raw RGB deterministic regeneration for train/validation/test samples",
+      "byte-identical full dataset rebuild with the same master seed",
+      "v2 zero-distortion identity and Python compilation passed"
+    ],
+    "artifacts": [
+      "../t03-dataset-v2/manifest.json",
+      "reports/T03-v2.json"
+    ],
+    "blocker": null,
+    "decision": "Use v2 only; v1 historical data invalid"
+  },
+  {
+    "task_id": "T04",
+    "title": "### T04 — Benchmark ثابت و معیار رزولوشن مؤثر [P0] | T02,T03",
+    "status": "PASSED",
+    "depends_on": [
+      "T02",
+      "T03"
+    ],
+    "changed_files": [
+      "benchmark/repeat144360_v2.py",
+      "benchmark/v08_keyframe_full.py",
+      "benchmark/native720_control.py",
+      "benchmark/chart_resolution.py",
+      "benchmark/verify_native720.py"
+    ],
+    "source_revision": "d7a4d57d8ea8f380e645f75cfe4445518e8fcd63292a94085d6e4aab7323103d",
+    "checkpoint_hash": null,
+    "dataset_manifest_hash": "ddd4a10ba43e65bab7650f0517459bc25493a8b7362aced1d0b2ec8bfbe8b469",
+    "commands": [
+      "python benchmark/repeat144360.py ../t03-dataset base08/CinemaRestore reports/T04",
+      "python benchmark/verify_quad.py ../t03-dataset reports/T04 data/make_controlled_dataset.py"
+    ],
+    "metrics_before": null,
+    "metrics_after": {
+      "test_clips": 40,
+      "comparisons": 760,
+      "output_frames": 4560,
+      "native720_clips": 20,
+      "chart_calibration_95th_abs_error": 5.3743797454282,
+      "distortion_proxy_95th_abs_error": 149.96429292183976
+    },
+    "metrics_per_clip": "reports/T04-all-per-clip.csv",
+    "quality_gate": "Controlled benchmark PASSED; natural footage effective 720p and generalization BLOCKED; distortion proxy unreliable for real resolution",
+    "tests": [
+      "20 T03-v2 test clips and 20 native720 synthetic clips",
+      "120 full V0.8 keyframe comparisons (compatibility FSRCNN)",
+      "144 native720 integrity checks",
+      "126 held-out chart conditions",
+      "Explicit cut invariance",
+      "Bootstrap 95% clip intervals"
+    ],
+    "artifacts": [
+      "reports/T04-v2/summary.json",
+      "reports/T04-v08-keyframes/summary.json",
+      "reports/T04-native720/summary.json",
+      "reports/T04-v2/chart_resolution.json",
+      "reports/T04-all-per-clip.csv"
+    ],
+    "blocker": "Natural capture/real-world validation and native dnn_superres wrapper parity remain unverified; AMCIR not part of this benchmark",
+    "decision": "Accept controlled scope only; preserve both benchmarks and uncertainty; do not claim genuine 720p restoration"
+  },
+  {
+    "task_id": "T05",
+    "title": "### T05 — اجرای مدل‌های مرجع واقعی [P0] | T02,T04",
+    "status": "BLOCKED",
+    "depends_on": [
+      "T02",
+      "T04"
+    ],
+    "changed_files": [
+      "neural/fsrcnn_compat.py",
+      "benchmark/fsrcnn_parity.py",
+      "benchmark/reference_models.json",
+      "benchmark/reference_ingest.py",
+      "benchmark/run_reference_cli.py",
+      "benchmark/profile_upstream.py",
+      "benchmark/validation_select.py"
+    ],
+    "source_revision": "aaed464742632d5809ca74e02d07db66b6ecdd783620374d7028e9c2f8830c44",
+    "checkpoint_hash": [
+      "366b33f0084c7b3f2bf6724f0a2c77bca94fcec9d7b6d72389d330073b380d5c",
+      "5c68d18db561aed8ead4ffedf1b897ea615baaf60ebf6c35f8e641f8fa4a21bf"
+    ],
+    "dataset_manifest_hash": "ddd4a10ba43e65bab7650f0517459bc25493a8b7362aced1d0b2ec8bfbe8b469",
+    "commands": [],
+    "metrics_before": null,
+    "metrics_after": {
+      "fsrcnn_graph_parity_cases": 6,
+      "fsrcnn_max_abs_error": 4.112720489501953e-06,
+      "selected_validation_baseline": {
+        "144": "fsrcnn",
+        "360": "v08_denoise"
+      },
+      "unexecuted_models": 6
+    },
+    "metrics_per_clip": null,
+    "quality_gate": "FSRCNN executed; six other upstream model checkpoints not executed; no invented metrics",
+    "tests": [
+      "6/6 independent torch graph parity",
+      "5/5 reference-ingest tests",
+      "6 validation scenes x 2 inputs x 4 methods"
+    ],
+    "artifacts": [
+      "reports/T05/fsrcnn_parity.json",
+      "reports/T05/validation_select.json",
+      "reports/T05/ingest_tests.json",
+      "benchmark/reference_models.json",
+      "reports/T05/UPSTREAM_RUN.fa.md"
+    ],
+    "blocker": "No CUDA and network DNS/weights unavailable; native OpenCV contrib parity and upstream GPU runner unverified",
+    "decision": "Provisional baseline chosen on validation: FSRCNN for 144p and V0.8 denoise for 360p; no overall winner across unexecuted models"
+  },
+  {
+    "task_id": "T06",
+    "title": "### T06 — تخمین خرابی تصویر [P0] | T02,T03,T04",
+    "status": "FAILED",
+    "depends_on": [
+      "T02",
+      "T03",
+      "T04"
+    ],
+    "changed_files": [
+      "neural/degradation.py",
+      "benchmark/train_t06.py",
+      "benchmark/probe_t06.py",
+      "benchmark/adapt_t06_h264.py"
+    ],
+    "source_revision": "3ddcfde6658ffa74f9b624c259fce9bcab2b5af8c16a0dff2b898ed8b193c0ed",
+    "checkpoint_hash": "ecc58404e8ae9cb2a4c0963a559b36e7ff08887bf47d081830afb67017f7ad17",
+    "dataset_manifest_hash": "ddd4a10ba43e65bab7650f0517459bc25493a8b7362aced1d0b2ec8bfbe8b469",
+    "commands": [
+      "python benchmark/train_t06.py ../t03-dataset-v2 reports/T06",
+      "python benchmark/probe_t06.py ../t03-dataset-v2 reports/T06",
+      "python benchmark/adapt_t06_h264.py ../t03-dataset-v2 reports/T06 (timeout; unverified)"
+    ],
+    "metrics_before": {
+      "validation_fixed_psnr": 28.522214889526367
+    },
+    "metrics_after": {
+      "validation_adaptive_psnr": 28.4858341217041,
+      "test": {
+        "patches": 1440,
+        "scenes": 20,
+        "mae": [
+          0.49951666593551636,
+          0.5012645125389099,
+          1.4420515298843384,
+          0.10281415283679962,
+          1.393603801727295,
+          0.03397367522120476
+        ],
+        "fixed_mae": [
+          0.6819853782653809,
+          0.6825462579727173,
+          3.7620110511779785,
+          0.26364386081695557,
+          2.7269952297210693,
+          0.03388131782412529
+        ],
+        "coverage": [
+          0.9291666666666667,
+          0.9215277777777777,
+          0.9354166666666667,
+          0.9201388888888888,
+          0.9208333333333333,
+          0.8923611111111112
+        ],
+        "raw_psnr": 26.357505798339844,
+        "fixed_psnr": 27.488805770874023,
+        "adaptive_psnr": 27.444238662719727,
+        "delta": -0.0445651076734066,
+        "scene_bootstrap_ci": [
+          -0.06486026216764003,
+          -0.024126326655969022
+        ],
+        "clean_mae": 0.04566466237579042
+      },
+      "transfer_probe": {
+        "names": [
+          "noise_sigma",
+          "moire_amplitude",
+          "gain_shift"
+        ],
+        "train_frames": 144,
+        "validation_frames": 72,
+        "mae": [
+          2.2440727128900413,
+          1.5956888382646772,
+          0.018573257869722526
+        ],
+        "fixed_mae": [
+          1.4700880092592594,
+          1.2557243055555565,
+          0.01880755555555556
+        ],
+        "warning": "T03 latent pre-H264 quantities; no equivalent JPEG or effective blur ground truth. Transfer probe only.",
+        "spatial_probe": {
+          "left_true_sigma": 2,
+          "right_true_sigma": 12,
+          "left_estimated": 1.9260679483413696,
+          "right_estimated": 11.757437705993652,
+          "note": "single controlled example, not calibrated for uncompressed sensor noise"
+        }
+      }
+    },
+    "metrics_per_clip": "reports/T06/per_scene.csv",
+    "quality_gate": "FAIL: downstream delta negative; transfer noise/moire MAE worse than constant",
+    "tests": [
+      "scene disjointness and map shape/finiteness/confidence bounds passed",
+      "3 trained MLP checkpoints evaluated",
+      "H264 transfer probe completed",
+      "H264 ridge attempt timed out"
+    ],
+    "artifacts": [
+      "reports/T06/estimator.pt",
+      "reports/T06/report.json",
+      "reports/T06/per_scene.csv",
+      "reports/T06/transfer_probe.json",
+      "reports/T06/spatial_probe.npz",
+      "reports/T06/map_example.npz"
+    ],
+    "blocker": "JPEG to H264 domain gap; downstream adaptive filter fails validation; H264 ridge attempt timed out",
+    "decision": "Keep experimental branch only; do not promote; T07 dependency remains unsatisfied"
+  },
+  {
+    "task_id": "T07",
+    "title": "### T07 — پاک‌سازی یادگرفتنی پیش از انتشار زمانی [P0] | T06",
+    "status": "PENDING",
+    "depends_on": [
+      "T06"
+    ],
+    "changed_files": [],
+    "source_revision": null,
+    "checkpoint_hash": null,
+    "dataset_manifest_hash": null,
+    "commands": [],
+    "metrics_before": null,
+    "metrics_after": null,
+    "metrics_per_clip": null,
+    "quality_gate": null,
+    "tests": [],
+    "artifacts": [],
+    "blocker": null,
+    "decision": "Outside the requested T01–T02 scope"
+  },
+  {
+    "task_id": "T08",
+    "title": "### T08 — استخراج ویژگی مشترک چندمقیاسی [P0] | T07",
+    "status": "PENDING",
+    "depends_on": [
+      "T07"
+    ],
+    "changed_files": [],
+    "source_revision": null,
+    "checkpoint_hash": null,
+    "dataset_manifest_hash": null,
+    "commands": [],
+    "metrics_before": null,
+    "metrics_after": null,
+    "metrics_per_clip": null,
+    "quality_gate": null,
+    "tests": [],
+    "artifacts": [],
+    "blocker": null,
+    "decision": "Outside the requested T01–T02 scope"
+  },
+  {
+    "task_id": "T09",
+    "title": "### T09 — جریان نوری عصبی و کنترل پوشیدگی [P0] | T08",
+    "status": "PENDING",
+    "depends_on": [
+      "T08"
+    ],
+    "changed_files": [],
+    "source_revision": null,
+    "checkpoint_hash": null,
+    "dataset_manifest_hash": null,
+    "commands": [],
+    "metrics_before": null,
+    "metrics_after": null,
+    "metrics_per_clip": null,
+    "quality_gate": null,
+    "tests": [],
+    "artifacts": [],
+    "blocker": null,
+    "decision": "Outside the requested T01–T02 scope"
+  },
+  {
+    "task_id": "T10",
+    "title": "### T10 — هم‌ترازی تغییرشکل‌پذیر هدایت‌شده [P0] | T09",
+    "status": "PENDING",
+    "depends_on": [
+      "T09"
+    ],
+    "changed_files": [],
+    "source_revision": null,
+    "checkpoint_hash": null,
+    "dataset_manifest_hash": null,
+    "commands": [],
+    "metrics_before": null,
+    "metrics_after": null,
+    "metrics_per_clip": null,
+    "quality_gate": null,
+    "tests": [],
+    "artifacts": [],
+    "blocker": null,
+    "decision": "Outside the requested T01–T02 scope"
+  },
+  {
+    "task_id": "T11",
+    "title": "### T11 — انتشار دوطرفه مرتبه دوم [P0] | T10",
+    "status": "PENDING",
+    "depends_on": [
+      "T10"
+    ],
+    "changed_files": [],
+    "source_revision": null,
+    "checkpoint_hash": null,
+    "dataset_manifest_hash": null,
+    "commands": [],
+    "metrics_before": null,
+    "metrics_after": null,
+    "metrics_per_clip": null,
+    "quality_gate": null,
+    "tests": [],
+    "artifacts": [],
+    "blocker": null,
+    "decision": "Outside the requested T01–T02 scope"
+  },
+  {
+    "task_id": "T12",
+    "title": "### T12 — بازیابی واقعی جزئیات از زیرپیکسل‌ها [P0] | T10,T11",
+    "status": "PENDING",
+    "depends_on": [
+      "T10",
+      "T11"
+    ],
+    "changed_files": [],
+    "source_revision": null,
+    "checkpoint_hash": null,
+    "dataset_manifest_hash": null,
+    "commands": [],
+    "metrics_before": null,
+    "metrics_after": null,
+    "metrics_per_clip": null,
+    "quality_gate": null,
+    "tests": [],
+    "artifacts": [],
+    "blocker": null,
+    "decision": "Outside the requested T01–T02 scope"
+  },
+  {
+    "task_id": "T13",
+    "title": "### T13 — decoder و افزایش رزولوشن هدفمند [P0] | T11,T12",
+    "status": "PENDING",
+    "depends_on": [
+      "T11",
+      "T12"
+    ],
+    "changed_files": [],
+    "source_revision": null,
+    "checkpoint_hash": null,
+    "dataset_manifest_hash": null,
+    "commands": [],
+    "metrics_before": null,
+    "metrics_after": null,
+    "metrics_per_clip": null,
+    "quality_gate": null,
+    "tests": [],
+    "artifacts": [],
+    "blocker": null,
+    "decision": "Outside the requested T01–T02 scope"
+  },
+  {
+    "task_id": "T14",
+    "title": "### T14 — شاخه RRDB و بازیابی بافت [P1] | T08,T13",
+    "status": "PENDING",
+    "depends_on": [
+      "T08",
+      "T13"
+    ],
+    "changed_files": [],
+    "source_revision": null,
+    "checkpoint_hash": null,
+    "dataset_manifest_hash": null,
+    "commands": [],
+    "metrics_before": null,
+    "metrics_after": null,
+    "metrics_per_clip": null,
+    "quality_gate": null,
+    "tests": [],
+    "artifacts": [],
+    "blocker": null,
+    "decision": "Outside the requested T01–T02 scope"
+  },
+  {
+    "task_id": "T15",
+    "title": "### T15 — شاخه مکانی Swin [P1] | T08,T13",
+    "status": "PENDING",
+    "depends_on": [
+      "T08",
+      "T13"
+    ],
+    "changed_files": [],
+    "source_revision": null,
+    "checkpoint_hash": null,
+    "dataset_manifest_hash": null,
+    "commands": [],
+    "metrics_before": null,
+    "metrics_after": null,
+    "metrics_per_clip": null,
+    "quality_gate": null,
+    "tests": [],
+    "artifacts": [],
+    "blocker": null,
+    "decision": "Outside the requested T01–T02 scope"
+  },
+  {
+    "task_id": "T16",
+    "title": "### T16 — شاخه توجه زمانی VRT [P1] | T10,T11,T13",
+    "status": "PENDING",
+    "depends_on": [
+      "T10",
+      "T11",
+      "T13"
+    ],
+    "changed_files": [],
+    "source_revision": null,
+    "checkpoint_hash": null,
+    "dataset_manifest_hash": null,
+    "commands": [],
+    "metrics_before": null,
+    "metrics_after": null,
+    "metrics_per_clip": null,
+    "quality_gate": null,
+    "tests": [],
+    "artifacts": [],
+    "blocker": null,
+    "decision": "Outside the requested T01–T02 scope"
+  },
+  {
+    "task_id": "T17",
+    "title": "### T17 — حافظه طولانی RVRT [P1] | T16",
+    "status": "PENDING",
+    "depends_on": [
+      "T16"
+    ],
+    "changed_files": [],
+    "source_revision": null,
+    "checkpoint_hash": null,
+    "dataset_manifest_hash": null,
+    "commands": [],
+    "metrics_before": null,
+    "metrics_after": null,
+    "metrics_per_clip": null,
+    "quality_gate": null,
+    "tests": [],
+    "artifacts": [],
+    "blocker": null,
+    "decision": "Outside the requested T01–T02 scope"
+  },
+  {
+    "task_id": "T18",
+    "title": "### T18 — محافظت از چهره، نوشته و اجسام متحرک [P1] | T13,T14,T16",
+    "status": "PENDING",
+    "depends_on": [
+      "T13",
+      "T14",
+      "T16"
+    ],
+    "changed_files": [],
+    "source_revision": null,
+    "checkpoint_hash": null,
+    "dataset_manifest_hash": null,
+    "commands": [],
+    "metrics_before": null,
+    "metrics_after": null,
+    "metrics_per_clip": null,
+    "quality_gate": null,
+    "tests": [],
+    "artifacts": [],
+    "blocker": null,
+    "decision": "Outside the requested T01–T02 scope"
+  },
+  {
+    "task_id": "T19",
+    "title": "### T19 — مرجع خارجی و کلیدفریم معتبر [P1] | T10,T12,T18",
+    "status": "PENDING",
+    "depends_on": [
+      "T10",
+      "T12",
+      "T18"
+    ],
+    "changed_files": [],
+    "source_revision": null,
+    "checkpoint_hash": null,
+    "dataset_manifest_hash": null,
+    "commands": [],
+    "metrics_before": null,
+    "metrics_after": null,
+    "metrics_per_clip": null,
+    "quality_gate": null,
+    "tests": [],
+    "artifacts": [],
+    "blocker": null,
+    "decision": "Outside the requested T01–T02 scope"
+  },
+  {
+    "task_id": "T20",
+    "title": "### T20 — شاخه ناحیه‌ای و تشخیص عدم قطعیت [P1] | T14–T19",
+    "status": "PENDING",
+    "depends_on": [
+      "T14",
+      "T15",
+      "T16",
+      "T17",
+      "T18",
+      "T19"
+    ],
+    "changed_files": [],
+    "source_revision": null,
+    "checkpoint_hash": null,
+    "dataset_manifest_hash": null,
+    "commands": [],
+    "metrics_before": null,
+    "metrics_after": null,
+    "metrics_per_clip": null,
+    "quality_gate": null,
+    "tests": [],
+    "artifacts": [],
+    "blocker": null,
+    "decision": "Outside the requested T01–T02 scope"
+  },
+  {
+    "task_id": "T21",
+    "title": "### T21 — تولید چند فرضیه مستقل [P1] | T20",
+    "status": "PENDING",
+    "depends_on": [
+      "T20"
+    ],
+    "changed_files": [],
+    "source_revision": null,
+    "checkpoint_hash": null,
+    "dataset_manifest_hash": null,
+    "commands": [],
+    "metrics_before": null,
+    "metrics_after": null,
+    "metrics_per_clip": null,
+    "quality_gate": null,
+    "tests": [],
+    "artifacts": [],
+    "blocker": null,
+    "decision": "Outside the requested T01–T02 scope"
+  },
+  {
+    "task_id": "T22",
+    "title": "### T22 — ادغام مقاوم چند نامزد [P1] | T21",
+    "status": "PENDING",
+    "depends_on": [
+      "T21"
+    ],
+    "changed_files": [],
+    "source_revision": null,
+    "checkpoint_hash": null,
+    "dataset_manifest_hash": null,
+    "commands": [],
+    "metrics_before": null,
+    "metrics_after": null,
+    "metrics_per_clip": null,
+    "quality_gate": null,
+    "tests": [],
+    "artifacts": [],
+    "blocker": null,
+    "decision": "Outside the requested T01–T02 scope"
+  },
+  {
+    "task_id": "T23",
+    "title": "### T23 — تصحیح تکراری متصل به ورودی اصلی [P0] | T22",
+    "status": "PENDING",
+    "depends_on": [
+      "T22"
+    ],
+    "changed_files": [],
+    "source_revision": null,
+    "checkpoint_hash": null,
+    "dataset_manifest_hash": null,
+    "commands": [],
+    "metrics_before": null,
+    "metrics_after": null,
+    "metrics_per_clip": null,
+    "quality_gate": null,
+    "tests": [],
+    "artifacts": [],
+    "blocker": null,
+    "decision": "Outside the requested T01–T02 scope"
+  },
+  {
+    "task_id": "T24",
+    "title": "### T24 — توقف هوشمند و برگشت به بهترین دور [P0] | T23",
+    "status": "PENDING",
+    "depends_on": [
+      "T23"
+    ],
+    "changed_files": [],
+    "source_revision": null,
+    "checkpoint_hash": null,
+    "dataset_manifest_hash": null,
+    "commands": [],
+    "metrics_before": null,
+    "metrics_after": null,
+    "metrics_per_clip": null,
+    "quality_gate": null,
+    "tests": [],
+    "artifacts": [],
+    "blocker": null,
+    "decision": "Outside the requested T01–T02 scope"
+  },
+  {
+    "task_id": "T25",
+    "title": "### T25 — پالایش زمانی و کنترل رنگ/نور [P1] | T11,T24",
+    "status": "PENDING",
+    "depends_on": [
+      "T11",
+      "T24"
+    ],
+    "changed_files": [],
+    "source_revision": null,
+    "checkpoint_hash": null,
+    "dataset_manifest_hash": null,
+    "commands": [],
+    "metrics_before": null,
+    "metrics_after": null,
+    "metrics_per_clip": null,
+    "quality_gate": null,
+    "tests": [],
+    "artifacts": [],
+    "blocker": null,
+    "decision": "Outside the requested T01–T02 scope"
+  },
+  {
+    "task_id": "T26",
+    "title": "### T26 — شاخه مولد اختیاری (پژوهشی) [P2] | T18,T22,T24",
+    "status": "PENDING",
+    "depends_on": [
+      "T18",
+      "T22",
+      "T24"
+    ],
+    "changed_files": [],
+    "source_revision": null,
+    "checkpoint_hash": null,
+    "dataset_manifest_hash": null,
+    "commands": [],
+    "metrics_before": null,
+    "metrics_after": null,
+    "metrics_per_clip": null,
+    "quality_gate": null,
+    "tests": [],
+    "artifacts": [],
+    "blocker": null,
+    "decision": "Outside the requested T01–T02 scope"
+  },
+  {
+    "task_id": "T27",
+    "title": "### T27 — آموزش مرحله‌ای مدل اختصاصی [P0] | T03,T13,T20,T23",
+    "status": "PENDING",
+    "depends_on": [
+      "T03",
+      "T13",
+      "T20",
+      "T23"
+    ],
+    "changed_files": [],
+    "source_revision": null,
+    "checkpoint_hash": null,
+    "dataset_manifest_hash": null,
+    "commands": [],
+    "metrics_before": null,
+    "metrics_after": null,
+    "metrics_per_clip": null,
+    "quality_gate": null,
+    "tests": [],
+    "artifacts": [],
+    "blocker": null,
+    "decision": "Outside the requested T01–T02 scope"
+  },
+  {
+    "task_id": "T28",
+    "title": "### T28 — آزمایش تفکیکی کامل (Ablation) [P0] | T05,T25,T27",
+    "status": "PENDING",
+    "depends_on": [
+      "T05",
+      "T25",
+      "T27"
+    ],
+    "changed_files": [],
+    "source_revision": null,
+    "checkpoint_hash": null,
+    "dataset_manifest_hash": null,
+    "commands": [],
+    "metrics_before": null,
+    "metrics_after": null,
+    "metrics_per_clip": null,
+    "quality_gate": null,
+    "tests": [],
+    "artifacts": [],
+    "blocker": null,
+    "decision": "Outside the requested T01–T02 scope"
+  },
+  {
+    "task_id": "T29",
+    "title": "### T29 — آزمون ضبط واقعی و حالات شکست [P0] | T28",
+    "status": "PENDING",
+    "depends_on": [
+      "T28"
+    ],
+    "changed_files": [],
+    "source_revision": null,
+    "checkpoint_hash": null,
+    "dataset_manifest_hash": null,
+    "commands": [],
+    "metrics_before": null,
+    "metrics_after": null,
+    "metrics_per_clip": null,
+    "quality_gate": null,
+    "tests": [],
+    "artifacts": [],
+    "blocker": null,
+    "decision": "Outside the requested T01–T02 scope"
+  },
+  {
+    "task_id": "T30",
+    "title": "### T30 — اجرای تکرار 144p و 360p تا نقطه بهینه [P0] | T28,T29",
+    "status": "PENDING",
+    "depends_on": [
+      "T28",
+      "T29"
+    ],
+    "changed_files": [],
+    "source_revision": null,
+    "checkpoint_hash": null,
+    "dataset_manifest_hash": null,
+    "commands": [],
+    "metrics_before": null,
+    "metrics_after": null,
+    "metrics_per_clip": null,
+    "quality_gate": null,
+    "tests": [],
+    "artifacts": [],
+    "blocker": null,
+    "decision": "Outside the requested T01–T02 scope"
+  },
+  {
+    "task_id": "T31",
+    "title": "### T31 — کیفیت حداکثری و پایداری اجرای کامل [P1] | T24,T27,T28",
+    "status": "PENDING",
+    "depends_on": [
+      "T24",
+      "T27",
+      "T28"
+    ],
+    "changed_files": [],
+    "source_revision": null,
+    "checkpoint_hash": null,
+    "dataset_manifest_hash": null,
+    "commands": [],
+    "metrics_before": null,
+    "metrics_after": null,
+    "metrics_per_clip": null,
+    "quality_gate": null,
+    "tests": [],
+    "artifacts": [],
+    "blocker": null,
+    "decision": "Outside the requested T01–T02 scope"
+  },
+  {
+    "task_id": "T32",
+    "title": "### T32 — انتشار نسخه و بستن تمام تسک‌ها [P0] | همه تسک‌های قبل",
+    "status": "PENDING",
+    "depends_on": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10",
+      "T11",
+      "T12",
+      "T13",
+      "T14",
+      "T15",
+      "T16",
+      "T17",
+      "T18",
+      "T19",
+      "T20",
+      "T21",
+      "T22",
+      "T23",
+      "T24",
+      "T25",
+      "T26",
+      "T27",
+      "T28",
+      "T29",
+      "T30",
+      "T31"
+    ],
+    "changed_files": [],
+    "source_revision": null,
+    "checkpoint_hash": null,
+    "dataset_manifest_hash": null,
+    "commands": [],
+    "metrics_before": null,
+    "metrics_after": null,
+    "metrics_per_clip": null,
+    "quality_gate": null,
+    "tests": [],
+    "artifacts": [],
+    "blocker": null,
+    "decision": "Outside the requested T01–T02 scope"
+  }
+]
