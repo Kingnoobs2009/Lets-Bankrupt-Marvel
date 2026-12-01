@@ -20,6 +20,8 @@ Aus unserer Sicht ein völlig fairer Wettbewerb.
 
 [Robuste Fusion](../../neural/plvr_fusion.py) von bis zu 20 bereits ausgerichteten Beobachtungen und [synthetische Kontrolltests](../../benchmark/motion_inverse_controls.py) hinzugefügt. Fünf lokale Unit-Tests bestanden. [Fortschritt und offene Schritte](../PLVR_PROGRESS.md). Kein Nachweis echter 720p-Details.
 
+**Neuer Schritt:** [Szenenlokale Evidenzauswahl und gekachelte Fusion](../../neural/plvr_evidence.py) mit Entfernung identischer Frames, maximal 20 Beobachtungen und Zuordnung zur ursprünglichen Frame-Nummer. [Fünf neue lokale Tests](../../tests/test_plvr_evidence.py) bestanden; kein Nachweis einer Qualitäts- oder VRAM-Verbesserung.
+
 ## Präzise Forschungsziele
 
 Nicht nur die Auflösung vergrößern: belegbare Details bei 2×-Rekonstruktion, zeitliche Stabilität, selektive Restaurierung, nachvollziehbare Unsicherheit und reproduzierbare Vergleiche mit starken Baselines. [Architektur und Abnahmekriterien](../RESEARCH_GOALS.md) (Englisch). Die Animation zeigt ein Forschungsziel, keinen Live-Benchmark.
