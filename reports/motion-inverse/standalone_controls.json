@@ -1,0 +1,23 @@
+{
+  "scope": "synthetic controls only; no natural footage or effective resolution claim",
+  "adjoint_relative_error": {
+    "0": 8.156357370798202e-8,
+    "0.65": 8.33400977712691e-8,
+    "1.1": 0
+  },
+  "duplicate_fallback": "PASS",
+  "cut_isolation": "PASS",
+  "occlusion_confidence_order": "PASS",
+  "known_motion_occlusion": {
+    "fast": {
+      "epe_valid": 0.7160948045496741,
+      "confidence_valid": 0.5806964039802551,
+      "confidence_occluded": 1.7745558356097035e-9
+    },
+    "medium": {
+      "epe_valid": 0.13553162056698925,
+      "confidence_valid": 0.7685417532920837,
+      "confidence_occluded": 1.606619026185696e-12
+    }
+  }
+}
