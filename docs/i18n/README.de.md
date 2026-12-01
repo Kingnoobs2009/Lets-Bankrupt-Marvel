@@ -1,4 +1,6 @@
 # LET'S BANKRUPT MARVEL
+
+![Animierte Pixelgrafik: Loki-inspirierter Programmierer und Kaffee](../../assets/loki-pixel-motion.svg)
 ### CinemaRestore AI — Die Pixel schlagen zurück.
 
 **Marvel hat Milliarden. Wir haben Python, Mathematik, KI, Kaffee und absolut keine Geduld.**
@@ -12,6 +14,10 @@
 Sie haben ganze Studios, Tausende Fachleute, Milliardenverträge und Supercomputer. Wir haben Python, Mathematik, KI, Kaffee, eine GPU auf der Intensivstation und Selbstvertrauen ohne jede finanzielle Rückendeckung.
 
 Aus unserer Sicht ein völlig fairer Wettbewerb.
+
+## Präzise Forschungsziele
+
+Nicht nur die Auflösung vergrößern: belegbare Details bei 2×-Rekonstruktion, zeitliche Stabilität, selektive Restaurierung, nachvollziehbare Unsicherheit und reproduzierbare Vergleiche mit starken Baselines. [Architektur und Abnahmekriterien](../RESEARCH_GOALS.md) (Englisch). Die Animation zeigt ein Forschungsziel, keinen Live-Benchmark.
 
 ## Warum dieses Projekt?
 
