@@ -16,6 +16,10 @@ Sie haben ganze Studios, Tausende Fachleute, Milliardenverträge und Supercomput
 
 Aus unserer Sicht ein völlig fairer Wettbewerb.
 
+## Neueste Entwicklung — PLVR-Forschungsvorschau
+
+[Robuste Fusion](../../neural/plvr_fusion.py) von bis zu 20 bereits ausgerichteten Beobachtungen und [synthetische Kontrolltests](../../benchmark/motion_inverse_controls.py) hinzugefügt. Fünf lokale Unit-Tests bestanden. [Fortschritt und offene Schritte](../PLVR_PROGRESS.md). Kein Nachweis echter 720p-Details.
+
 ## Präzise Forschungsziele
 
 Nicht nur die Auflösung vergrößern: belegbare Details bei 2×-Rekonstruktion, zeitliche Stabilität, selektive Restaurierung, nachvollziehbare Unsicherheit und reproduzierbare Vergleiche mit starken Baselines. [Architektur und Abnahmekriterien](../RESEARCH_GOALS.md) (Englisch). Die Animation zeigt ein Forschungsziel, keinen Live-Benchmark.
