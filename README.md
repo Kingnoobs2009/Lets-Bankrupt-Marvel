@@ -125,6 +125,8 @@ The existing taskbook has 32 tasks: T01–T04 passed their recorded criteria, T0
 - Published [motion-inverse metrics](reports/motion-inverse/summary.json) and [T06 metrics](reports/T06/report.json), including failed gates.
 - See [implementation progress and remaining integration gates](docs/PLVR_PROGRESS.md). This is an isolated prototype, not a verified 720p engine.
 
+- **Increment 2:** [shot-local evidence selection and tiled fusion](neural/plvr_evidence.py) — up to 20 unique decoded frames, original frame-index mapping and bounded spatial working tiles. [Five additional local tests](tests/test_plvr_evidence.py) passed; this is not yet a full video or VRAM benchmark.
+
 ## Getting started
 
 **Public research preview:** the core experimental Python modules, VRT and FSRCNN adapters, known-phase control, taskbook and archived reports are published. The complete historical archive, datasets, model weights and remaining benchmark scripts are not included. This is not a turnkey video converter.
