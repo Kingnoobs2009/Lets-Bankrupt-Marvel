@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.pt
+*.pth
+*.npz
+*.mp4
+*.mkv
+*.zip
+.env
+reports/local-*/
