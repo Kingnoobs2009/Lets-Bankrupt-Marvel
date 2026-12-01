@@ -16,6 +16,10 @@ Ellos tienen estudios enteros, miles de especialistas, contratos multimillonario
 
 Desde nuestro punto de vista, la competencia es perfectamente justa.
 
+## Últimos avances — prototipo PLVR
+
+Se añadieron la [fusión robusta](../../neural/plvr_fusion.py) de hasta 20 observaciones previamente alineadas y los [controles sintéticos](../../benchmark/motion_inverse_controls.py). Cinco pruebas unitarias locales superadas. [Progreso y pasos pendientes](../PLVR_PROGRESS.md). No demuestra detalle auténtico de 720p.
+
 ## Objetivos de investigación precisos
 
 No se trata solo de aumentar la resolución: recuperar detalles respaldados por evidencia a 2×, conservar la estabilidad temporal, restaurar selectivamente, registrar la incertidumbre y comparar de forma reproducible con referencias sólidas. [Arquitectura y criterios de aceptación](../RESEARCH_GOALS.md) (inglés). La animación muestra una meta, no un benchmark en directo.
