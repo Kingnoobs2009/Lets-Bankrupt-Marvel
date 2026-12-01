@@ -2,6 +2,8 @@
 
 # LET'S BANKRUPT MARVEL
 
+![Animated Loki-inspired pixel art: a coffee-powered terminal and the 360p to 720p research target](assets/loki-pixel-motion.svg)
+
 ### CinemaRestore AI · The pixels strike back.
 
 **Marvel has billions. We have Python, mathematics, AI, coffee and absolutely no patience.**
@@ -52,6 +54,10 @@ We want to push video restoration beyond ordinary upscaling. The revolution is t
 | Confidence | High | Financially unjustifiable |
 
 Our GPU, unfortunately, has no voting rights.
+
+## Research objectives
+
+The aim is not merely to resize video. We want evidence-backed 2× reconstruction, improved temporal stability, selective restoration, traceable uncertainty, and reproducible comparisons against the strongest available baseline. Read the [detailed architecture and acceptance goals](docs/RESEARCH_GOALS.md). The animation represents a research target, not a live benchmark.
 
 ## The research architecture
 
