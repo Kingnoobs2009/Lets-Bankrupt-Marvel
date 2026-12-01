@@ -118,6 +118,13 @@ The aligned baseline gained 0.364 dB over bicubic. A subsequent motion-inverse e
 
 The existing taskbook has 32 tasks: T01–T04 passed their recorded criteria, T05 is blocked, T06 failed its gate, and T07–T32 remain pending in the archived status file.
 
+## Latest development — PLVR research preview
+
+- New [robust regional fusion prototype](neural/plvr_fusion.py) for up to 20 already aligned observations; five local unit tests passed.
+- New [standalone motion-inverse controls](benchmark/motion_inverse_controls.py); duplicate fallback, cut isolation, adjoint and occlusion assertions passed.
+- Published [motion-inverse metrics](reports/motion-inverse/summary.json) and [T06 metrics](reports/T06/report.json), including failed gates.
+- See [implementation progress and remaining integration gates](docs/PLVR_PROGRESS.md). This is an isolated prototype, not a verified 720p engine.
+
 ## Getting started
 
 **Public research preview:** the core experimental Python modules, VRT and FSRCNN adapters, known-phase control, taskbook and archived reports are published. The complete historical archive, datasets, model weights and remaining benchmark scripts are not included. This is not a turnkey video converter.
