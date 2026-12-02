@@ -1,0 +1,67 @@
+{
+  "scope": "synthetic known-PSF upper bound; no real Doomsday frames or natural 720p claim",
+  "adjoint_relative_error": 9.933965684995905e-16,
+  "scenes": 6,
+  "means": {
+    "anchor": 29.90554802195142,
+    "zero_blur": 33.22409266551683,
+    "wrong_direction": 32.913199221742204,
+    "known_direction": 34.893172054368534
+  },
+  "rows": [
+    {
+      "seed": 112,
+      "length": 3.2,
+      "angle": 0,
+      "anchor": 29.85619556675736,
+      "zero_blur": 32.853149709012875,
+      "wrong_direction": 32.28950977455557,
+      "known_direction": 34.95560802657384
+    },
+    {
+      "seed": 113,
+      "length": 3.2,
+      "angle": 45,
+      "anchor": 29.6675189890046,
+      "zero_blur": 32.47445453917309,
+      "wrong_direction": 32.32646926037148,
+      "known_direction": 34.25340445290938
+    },
+    {
+      "seed": 114,
+      "length": 3.2,
+      "angle": 90,
+      "anchor": 30.09078857998267,
+      "zero_blur": 33.61884730887962,
+      "wrong_direction": 32.20323652414408,
+      "known_direction": 35.009502613075846
+    },
+    {
+      "seed": 115,
+      "length": 3.2,
+      "angle": 135,
+      "anchor": 29.796159904663625,
+      "zero_blur": 32.62754021142332,
+      "wrong_direction": 32.309290221303335,
+      "known_direction": 34.218795128258975
+    },
+    {
+      "seed": 116,
+      "length": 1.8,
+      "angle": 25,
+      "anchor": 30.66576984161776,
+      "zero_blur": 36.089264606528175,
+      "wrong_direction": 36.584218685813084,
+      "known_direction": 37.43205494270405
+    },
+    {
+      "seed": 117,
+      "length": 4.0,
+      "angle": 72,
+      "anchor": 29.356855249682514,
+      "zero_blur": 31.681299618083898,
+      "wrong_direction": 31.766470864265678,
+      "known_direction": 33.48966716268909
+    }
+  ]
+}

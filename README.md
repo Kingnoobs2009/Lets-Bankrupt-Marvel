@@ -127,6 +127,8 @@ The existing taskbook has 32 tasks: T01–T04 passed their recorded criteria, T0
 
 - **Increment 2:** [shot-local evidence selection and tiled fusion](neural/plvr_evidence.py) — up to 20 unique decoded frames, original frame-index mapping and bounded spatial working tiles. [Five additional local tests](tests/test_plvr_evidence.py) passed; this is not yet a full video or VRAM benchmark.
 
+- **Increment 3:** [directional PSF operator](neural/directional_psf.py) and [blind phase-holdout selection](benchmark/psf_blind_select.py). A known-PSF upper bound improved from 33.224 to 34.893 dB on six new synthetic scenes. Without the true PSF, selection improved from 33.616 to 33.809 dB on 12 separate synthetic scenes, winning four; it correctly chose no blur in six no-blur controls. See the [known-PSF report](README-directional-psf.fa.md) and [blind-selection report](README-psf-blind-select.fa.md). These are small synthetic controls, not evidence of restoration on Doomsday footage; no production path was changed.
+
 ## Getting started
 
 **Public research preview:** the core experimental Python modules, VRT and FSRCNN adapters, known-phase control, taskbook and archived reports are published. The complete historical archive, datasets, model weights and remaining benchmark scripts are not included. This is not a turnkey video converter.
@@ -151,6 +153,8 @@ The phase control was re-run locally: 16.057 dB bicubic / repeated-frame control
 | [Taskbook (Persian)](CinemaRestore_Neural_Restoration_Taskbook_FA.md) | Archived neural research plan |
 | [Detail pilot report](README-detail-pilot.fa.md) | Methodology and measured results |
 | [Motion-inverse report](README-motion-inverse.fa.md) | Latest archived inverse experiment; not all reproduction files published |
+| [Directional PSF pilot](README-directional-psf.fa.md) | Reproducible known-blur synthetic upper bound |
+| [Blind PSF selection](README-psf-blind-select.fa.md) | Held-out low-resolution selection and independent synthetic evaluation |
 | [Research goals](docs/RESEARCH_GOALS.md) | Proposed PLVR architecture and release gates |
 
 `run_model.py` requires separately obtained, verified VRT source and weights. The full benchmark commands in the archived reports refer to the original archive, not all of which is published here. No trained weights or film footage are distributed in this preview.
