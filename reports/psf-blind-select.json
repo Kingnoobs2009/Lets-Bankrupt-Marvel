@@ -1,0 +1,177 @@
+{
+  "scope": "blind parameter selection on synthetic independent scenes; LR phase withheld per scene; no real-video calibration",
+  "scenes": 12,
+  "means": {
+    "baseline": 33.61601271574657,
+    "selected": 33.809002273567394,
+    "oracle": 35.19364225945143
+  },
+  "wins_selected_vs_baseline": 4,
+  "false_psf_on_no_blur": 0,
+  "no_blur_controls": [
+    {
+      "seed": 312,
+      "selected_length": 0,
+      "selected_angle": 0
+    },
+    {
+      "seed": 313,
+      "selected_length": 0,
+      "selected_angle": 0
+    },
+    {
+      "seed": 314,
+      "selected_length": 0,
+      "selected_angle": 0
+    },
+    {
+      "seed": 315,
+      "selected_length": 0,
+      "selected_angle": 0
+    },
+    {
+      "seed": 316,
+      "selected_length": 0,
+      "selected_angle": 0
+    },
+    {
+      "seed": 317,
+      "selected_length": 0,
+      "selected_angle": 0
+    }
+  ],
+  "rows": [
+    {
+      "seed": 212,
+      "actual_length": 1.8,
+      "actual_angle": 0,
+      "selected_length": 0,
+      "selected_angle": 0,
+      "holdout_mse": 3.7767092423917125e-05,
+      "baseline": 36.75884705250523,
+      "selected": 36.75884705250523,
+      "oracle": 37.87840834542918
+    },
+    {
+      "seed": 213,
+      "actual_length": 3.2,
+      "actual_angle": 30,
+      "selected_length": 0,
+      "selected_angle": 0,
+      "holdout_mse": 2.183656847321663e-05,
+      "baseline": 32.48979338518499,
+      "selected": 32.48979338518499,
+      "oracle": 34.609729263654856
+    },
+    {
+      "seed": 214,
+      "actual_length": 4.0,
+      "actual_angle": 60,
+      "selected_length": 1.8,
+      "selected_angle": 90,
+      "holdout_mse": 2.0870341973419924e-05,
+      "baseline": 31.194554039291567,
+      "selected": 31.648532432609105,
+      "oracle": 32.96241453877618
+    },
+    {
+      "seed": 215,
+      "actual_length": 1.8,
+      "actual_angle": 90,
+      "selected_length": 0,
+      "selected_angle": 0,
+      "holdout_mse": 3.8261686309721055e-05,
+      "baseline": 37.126506403130286,
+      "selected": 37.126506403130286,
+      "oracle": 38.02804458716488
+    },
+    {
+      "seed": 216,
+      "actual_length": 3.2,
+      "actual_angle": 120,
+      "selected_length": 0,
+      "selected_angle": 0,
+      "holdout_mse": 2.2751893176152874e-05,
+      "baseline": 32.91650113566101,
+      "selected": 32.91650113566101,
+      "oracle": 34.54088284485056
+    },
+    {
+      "seed": 217,
+      "actual_length": 4.0,
+      "actual_angle": 150,
+      "selected_length": 1.8,
+      "selected_angle": 0,
+      "holdout_mse": 2.0977806166087048e-05,
+      "baseline": 31.11290795033375,
+      "selected": 31.82554300917969,
+      "oracle": 33.072383127019044
+    },
+    {
+      "seed": 218,
+      "actual_length": 1.8,
+      "actual_angle": 0,
+      "selected_length": 0,
+      "selected_angle": 0,
+      "holdout_mse": 3.557282687108206e-05,
+      "baseline": 36.64952486666407,
+      "selected": 36.64952486666407,
+      "oracle": 37.889481779302365
+    },
+    {
+      "seed": 219,
+      "actual_length": 3.2,
+      "actual_angle": 30,
+      "selected_length": 0,
+      "selected_angle": 0,
+      "holdout_mse": 2.284210980588175e-05,
+      "baseline": 32.4481779321171,
+      "selected": 32.4481779321171,
+      "oracle": 34.499769105797505
+    },
+    {
+      "seed": 220,
+      "actual_length": 4.0,
+      "actual_angle": 60,
+      "selected_length": 1.8,
+      "selected_angle": 90,
+      "holdout_mse": 2.1977177837158854e-05,
+      "baseline": 31.289221420934563,
+      "selected": 31.738868098401696,
+      "oracle": 33.09162785326001
+    },
+    {
+      "seed": 221,
+      "actual_length": 1.8,
+      "actual_angle": 90,
+      "selected_length": 0,
+      "selected_angle": 0,
+      "holdout_mse": 3.53180602973211e-05,
+      "baseline": 37.16251009468094,
+      "selected": 37.16251009468094,
+      "oracle": 38.105570104013545
+    },
+    {
+      "seed": 222,
+      "actual_length": 3.2,
+      "actual_angle": 120,
+      "selected_length": 0,
+      "selected_angle": 0,
+      "holdout_mse": 2.261930639843041e-05,
+      "baseline": 32.9987145566932,
+      "selected": 32.9987145566932,
+      "oracle": 34.45832969402361
+    },
+    {
+      "seed": 223,
+      "actual_length": 4.0,
+      "actual_angle": 150,
+      "selected_length": 1.8,
+      "selected_angle": 0,
+      "holdout_mse": 2.0293354291398872e-05,
+      "baseline": 31.244893751762127,
+      "selected": 31.944508315981412,
+      "oracle": 33.187065870125345
+    }
+  ]
+}
