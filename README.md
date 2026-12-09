@@ -129,9 +129,22 @@ The existing taskbook has 32 tasks: T01–T04 passed their recorded criteria, T0
 
 - **Increment 3:** [directional PSF operator](neural/directional_psf.py) and [blind phase-holdout selection](benchmark/psf_blind_select.py). A known-PSF upper bound improved from 33.224 to 34.893 dB on six new synthetic scenes. Without the true PSF, selection improved from 33.616 to 33.809 dB on 12 separate synthetic scenes, winning four; it correctly chose no blur in six no-blur controls. See the [known-PSF report](README-directional-psf.fa.md) and [blind-selection report](README-psf-blind-select.fa.md). These are small synthetic controls, not evidence of restoration on Doomsday footage; no production path was changed.
 
+## Runnable video preview — 2026-12-09
+
+A bounded-window SDR video command now exports 2x MP4, first-track audio, a JSON report and per-frame shot/scene provenance. Install FFmpeg/ffprobe and `requirements-cpu.txt`, then run:
+
+```bash
+python restore_video.py input.mp4 output.mp4
+# Experimental motion-aware fusion (not promoted by the quality gates):
+python restore_video.py input.mp4 experiment.mp4 --method scene-fusion --context scene-context.json
+python benchmark/video_demo.py reports/local-demo
+```
+
+Bicubic remains the new command's conservative default. On 12 new synthetic clips (144 frames), scene fusion reached 28.442 dB versus archived aligned 28.283 and bicubic 28.511; it did **not** pass every fidelity/temporal gate. See the [complete measurements](reports/temporal-quality.json) and [implementation, research comparison and limitations (Persian)](docs/SCENE_RESTORATION.fa.md). No movie-quality, effective-720p-detail or GPU/VRAM claim is made. Scene/script labels are supplied metadata, not neural scene understanding. The archived T01–T32 decisions remain unchanged.
+
 ## Getting started
 
-**Public research preview:** the core experimental Python modules, VRT and FSRCNN adapters, known-phase control, taskbook and archived reports are published. The complete historical archive, datasets, model weights and remaining benchmark scripts are not included. This is not a turnkey video converter.
+**Public research preview:** the core experimental Python modules, VRT and FSRCNN adapters, known-phase control, taskbook and archived reports are published. The complete historical archive, datasets, model weights and remaining benchmark scripts are not included. The historical neural pipeline is not a turnkey converter; the separate CPU video preview above is runnable without weights.
 
 Open the repository folder in VS Code. Use Python 3.12; install the appropriate PyTorch build for your hardware. The idealized synthetic test requires no external footage or checkpoint.
 
