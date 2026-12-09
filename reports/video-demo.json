@@ -1,0 +1,122 @@
+{
+  "bicubic": {
+    "method": "bicubic",
+    "experimental": false,
+    "scope": "CPU baseline; no trained model, calibrated uncertainty or effective-resolution claim",
+    "input_sha256": "4cb12dc09cd8fe309857c228b7527ab1f88ae8c95062eaf75ee60bd1cbccb1ba",
+    "config": {
+      "radius": 2,
+      "tile": 128,
+      "photometric_sigma": 0.055,
+      "cycle_sigma": 0.8,
+      "max_exposure_offset": 0.06
+    },
+    "context": {
+      "cuts": [
+        24
+      ],
+      "segments": [
+        {
+          "start_frame": 0,
+          "end_frame": 24,
+          "scene_id": "moving-test-pattern",
+          "description": "Synthetic motion"
+        },
+        {
+          "start_frame": 24,
+          "end_frame": 48,
+          "scene_id": "color-bars",
+          "description": "Synthetic hard cut"
+        }
+      ]
+    },
+    "frames": 48,
+    "shots": 2,
+    "fps": "24",
+    "input_dimensions": [
+      640,
+      360
+    ],
+    "output_dimensions": [
+      1280,
+      720
+    ],
+    "decoded_window_limit": 5,
+    "max_unique_sources": 1,
+    "elapsed_seconds": 5.2384680050000725,
+    "audio": "first track transcoded to AAC",
+    "timeline": "normalized to average CFR; sidecar frame indices refer to this timeline",
+    "limitations": [
+      "automatic cuts are heuristic; provide explicit cuts for fades or missed transitions",
+      "SDR 8-bit RGB processing; not a color-managed cinema master",
+      "subtitles and additional audio tracks are not copied",
+      "unusual source A/V edit-list offsets need synchronization validation",
+      "GPU and real-film quality have not been benchmarked"
+    ],
+    "versions": {
+      "python": "3.12.16",
+      "numpy": "2.3.5",
+      "opencv": "5.1.0"
+    }
+  },
+  "scene-fusion": {
+    "method": "scene-fusion",
+    "experimental": true,
+    "scope": "CPU baseline; no trained model, calibrated uncertainty or effective-resolution claim",
+    "input_sha256": "4cb12dc09cd8fe309857c228b7527ab1f88ae8c95062eaf75ee60bd1cbccb1ba",
+    "config": {
+      "radius": 2,
+      "tile": 128,
+      "photometric_sigma": 0.055,
+      "cycle_sigma": 0.8,
+      "max_exposure_offset": 0.06
+    },
+    "context": {
+      "cuts": [
+        24
+      ],
+      "segments": [
+        {
+          "start_frame": 0,
+          "end_frame": 24,
+          "scene_id": "moving-test-pattern",
+          "description": "Synthetic motion"
+        },
+        {
+          "start_frame": 24,
+          "end_frame": 48,
+          "scene_id": "color-bars",
+          "description": "Synthetic hard cut"
+        }
+      ]
+    },
+    "frames": 48,
+    "shots": 2,
+    "fps": "24",
+    "input_dimensions": [
+      640,
+      360
+    ],
+    "output_dimensions": [
+      1280,
+      720
+    ],
+    "decoded_window_limit": 5,
+    "max_unique_sources": 5,
+    "elapsed_seconds": 29.201040956000043,
+    "audio": "first track transcoded to AAC",
+    "timeline": "normalized to average CFR; sidecar frame indices refer to this timeline",
+    "limitations": [
+      "automatic cuts are heuristic; provide explicit cuts for fades or missed transitions",
+      "SDR 8-bit RGB processing; not a color-managed cinema master",
+      "subtitles and additional audio tracks are not copied",
+      "unusual source A/V edit-list offsets need synchronization validation",
+      "GPU and real-film quality have not been benchmarked"
+    ],
+    "versions": {
+      "python": "3.12.16",
+      "numpy": "2.3.5",
+      "opencv": "5.1.0"
+    }
+  }
+}

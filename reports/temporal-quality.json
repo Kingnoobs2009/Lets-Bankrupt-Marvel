@@ -1,0 +1,388 @@
+{
+  "scope": "12 small synthetic clips, 144 frames; no real movie, trained model or 720p detail validation",
+  "metric_units": "luma in [0,1]; temporal metric is output temporal-change error against HR, excluding cuts",
+  "baseline_note": "archived aligned_medium uses quantized luma and its original auto-cut heuristic",
+  "gates": {
+    "mean_psnr_vs_archived": true,
+    "mean_temporal_vs_archived": false,
+    "mean_psnr_vs_bicubic": false,
+    "mean_temporal_vs_bicubic": true,
+    "worst_case_psnr_regression_under_0_15db": true
+  },
+  "promote_over_archived": false,
+  "means": {
+    "bicubic": {
+      "psnr_db": 28.511452356974285,
+      "ssim": 0.7224618047475815,
+      "temporal_reference_mae": 0.04138698956618706,
+      "high_frequency_mae": 0.08245130628347397
+    },
+    "archived_aligned": {
+      "psnr_db": 28.28334903717041,
+      "ssim": 0.6905888393521309,
+      "temporal_reference_mae": 0.04047694678107897,
+      "high_frequency_mae": 0.08396173703173797
+    },
+    "scene_fusion": {
+      "psnr_db": 28.441771507263184,
+      "ssim": 0.7065178056557974,
+      "temporal_reference_mae": 0.04051666520535946,
+      "high_frequency_mae": 0.08320883475244045
+    }
+  },
+  "rows": [
+    {
+      "kind": "clean",
+      "seed": 901,
+      "frames": 12,
+      "methods": {
+        "bicubic": {
+          "psnr_db": 29.755250930786133,
+          "ssim": 0.7976006865501404,
+          "temporal_reference_mae": 0.03631429746747017,
+          "high_frequency_mae": 0.0787038579583168
+        },
+        "archived_aligned": {
+          "psnr_db": 28.856733322143555,
+          "ssim": 0.7298179268836975,
+          "temporal_reference_mae": 0.03864468261599541,
+          "high_frequency_mae": 0.08267075568437576
+        },
+        "scene_fusion": {
+          "psnr_db": 29.110334396362305,
+          "ssim": 0.7477790713310242,
+          "temporal_reference_mae": 0.03806891292333603,
+          "high_frequency_mae": 0.08168499916791916
+        }
+      },
+      "seconds": {
+        "archived_aligned": 0.055233843999985766,
+        "scene_fusion": 0.10509935800007497
+      }
+    },
+    {
+      "kind": "clean",
+      "seed": 1207,
+      "frames": 12,
+      "methods": {
+        "bicubic": {
+          "psnr_db": 29.61823081970215,
+          "ssim": 0.7955406308174133,
+          "temporal_reference_mae": 0.03666302189230919,
+          "high_frequency_mae": 0.07890825718641281
+        },
+        "archived_aligned": {
+          "psnr_db": 28.762849807739258,
+          "ssim": 0.7299387454986572,
+          "temporal_reference_mae": 0.03894456848502159,
+          "high_frequency_mae": 0.08278369903564453
+        },
+        "scene_fusion": {
+          "psnr_db": 29.0159912109375,
+          "ssim": 0.7481176853179932,
+          "temporal_reference_mae": 0.038346465677022934,
+          "high_frequency_mae": 0.08175697922706604
+        }
+      },
+      "seconds": {
+        "archived_aligned": 0.051675401000011334,
+        "scene_fusion": 0.10176995099993746
+      }
+    },
+    {
+      "kind": "noise",
+      "seed": 901,
+      "frames": 12,
+      "methods": {
+        "bicubic": {
+          "psnr_db": 28.968154907226562,
+          "ssim": 0.7659054398536682,
+          "temporal_reference_mae": 0.04013433679938316,
+          "high_frequency_mae": 0.08077876269817352
+        },
+        "archived_aligned": {
+          "psnr_db": 28.778701782226562,
+          "ssim": 0.7309029698371887,
+          "temporal_reference_mae": 0.03896745666861534,
+          "high_frequency_mae": 0.0826408639550209
+        },
+        "scene_fusion": {
+          "psnr_db": 28.961326599121094,
+          "ssim": 0.7499504685401917,
+          "temporal_reference_mae": 0.03899861499667168,
+          "high_frequency_mae": 0.08162447065114975
+        }
+      },
+      "seconds": {
+        "archived_aligned": 0.060356533000003765,
+        "scene_fusion": 0.10046732799992242
+      }
+    },
+    {
+      "kind": "noise",
+      "seed": 1207,
+      "frames": 12,
+      "methods": {
+        "bicubic": {
+          "psnr_db": 28.844030380249023,
+          "ssim": 0.7639741897583008,
+          "temporal_reference_mae": 0.040361639112234116,
+          "high_frequency_mae": 0.08096485584974289
+        },
+        "archived_aligned": {
+          "psnr_db": 28.655160903930664,
+          "ssim": 0.7289717793464661,
+          "temporal_reference_mae": 0.039287444204092026,
+          "high_frequency_mae": 0.08283247798681259
+        },
+        "scene_fusion": {
+          "psnr_db": 28.84181785583496,
+          "ssim": 0.7485980987548828,
+          "temporal_reference_mae": 0.03927033022046089,
+          "high_frequency_mae": 0.08179900795221329
+        }
+      },
+      "seconds": {
+        "archived_aligned": 0.04666251800006194,
+        "scene_fusion": 0.10339212600001702
+      }
+    },
+    {
+      "kind": "occlusion",
+      "seed": 901,
+      "frames": 12,
+      "methods": {
+        "bicubic": {
+          "psnr_db": 29.00087547302246,
+          "ssim": 0.7706586718559265,
+          "temporal_reference_mae": 0.039682451635599136,
+          "high_frequency_mae": 0.07965822517871857
+        },
+        "archived_aligned": {
+          "psnr_db": 28.787649154663086,
+          "ssim": 0.7376900315284729,
+          "temporal_reference_mae": 0.0385642945766449,
+          "high_frequency_mae": 0.08113088458776474
+        },
+        "scene_fusion": {
+          "psnr_db": 29.006744384765625,
+          "ssim": 0.758814811706543,
+          "temporal_reference_mae": 0.038529764860868454,
+          "high_frequency_mae": 0.0801672711968422
+        }
+      },
+      "seconds": {
+        "archived_aligned": 0.04793962199994439,
+        "scene_fusion": 0.10152997000000141
+      }
+    },
+    {
+      "kind": "occlusion",
+      "seed": 1207,
+      "frames": 12,
+      "methods": {
+        "bicubic": {
+          "psnr_db": 28.89330291748047,
+          "ssim": 0.7678579688072205,
+          "temporal_reference_mae": 0.039885666221380234,
+          "high_frequency_mae": 0.07981445640325546
+        },
+        "archived_aligned": {
+          "psnr_db": 28.68909454345703,
+          "ssim": 0.7352714538574219,
+          "temporal_reference_mae": 0.03883397579193115,
+          "high_frequency_mae": 0.08130495995283127
+        },
+        "scene_fusion": {
+          "psnr_db": 28.904787063598633,
+          "ssim": 0.7563250660896301,
+          "temporal_reference_mae": 0.038764286786317825,
+          "high_frequency_mae": 0.08035149425268173
+        }
+      },
+      "seconds": {
+        "archived_aligned": 0.04773554400003377,
+        "scene_fusion": 0.10048484399999325
+      }
+    },
+    {
+      "kind": "light",
+      "seed": 901,
+      "frames": 12,
+      "methods": {
+        "bicubic": {
+          "psnr_db": 28.913772583007812,
+          "ssim": 0.7668692469596863,
+          "temporal_reference_mae": 0.04023764654994011,
+          "high_frequency_mae": 0.0813441202044487
+        },
+        "archived_aligned": {
+          "psnr_db": 28.777610778808594,
+          "ssim": 0.7401635646820068,
+          "temporal_reference_mae": 0.039119794964790344,
+          "high_frequency_mae": 0.082768015563488
+        },
+        "scene_fusion": {
+          "psnr_db": 28.922578811645508,
+          "ssim": 0.7555680274963379,
+          "temporal_reference_mae": 0.03928009793162346,
+          "high_frequency_mae": 0.08196184039115906
+        }
+      },
+      "seconds": {
+        "archived_aligned": 0.03875183599996035,
+        "scene_fusion": 0.0892545210000435
+      }
+    },
+    {
+      "kind": "light",
+      "seed": 1207,
+      "frames": 12,
+      "methods": {
+        "bicubic": {
+          "psnr_db": 28.792360305786133,
+          "ssim": 0.764814555644989,
+          "temporal_reference_mae": 0.04048185050487518,
+          "high_frequency_mae": 0.0815543681383133
+        },
+        "archived_aligned": {
+          "psnr_db": 28.655885696411133,
+          "ssim": 0.7382232546806335,
+          "temporal_reference_mae": 0.03945718705654144,
+          "high_frequency_mae": 0.08295037597417831
+        },
+        "scene_fusion": {
+          "psnr_db": 28.80107879638672,
+          "ssim": 0.7539458274841309,
+          "temporal_reference_mae": 0.0395934022963047,
+          "high_frequency_mae": 0.08212679624557495
+        }
+      },
+      "seconds": {
+        "archived_aligned": 0.03521827199995187,
+        "scene_fusion": 0.08994787599999654
+      }
+    },
+    {
+      "kind": "blur",
+      "seed": 901,
+      "frames": 12,
+      "methods": {
+        "bicubic": {
+          "psnr_db": 25.81996726989746,
+          "ssim": 0.4738868474960327,
+          "temporal_reference_mae": 0.05132641643285751,
+          "high_frequency_mae": 0.09298250824213028
+        },
+        "archived_aligned": {
+          "psnr_db": 26.030790328979492,
+          "ssim": 0.47602736949920654,
+          "temporal_reference_mae": 0.04794472083449364,
+          "high_frequency_mae": 0.09163060784339905
+        },
+        "scene_fusion": {
+          "psnr_db": 26.00666618347168,
+          "ssim": 0.4786124527454376,
+          "temporal_reference_mae": 0.04864497482776642,
+          "high_frequency_mae": 0.09193726629018784
+        }
+      },
+      "seconds": {
+        "archived_aligned": 0.048870705000013004,
+        "scene_fusion": 0.10541904100000465
+      }
+    },
+    {
+      "kind": "blur",
+      "seed": 1207,
+      "frames": 12,
+      "methods": {
+        "bicubic": {
+          "psnr_db": 25.716001510620117,
+          "ssim": 0.47273337841033936,
+          "temporal_reference_mae": 0.05151005834341049,
+          "high_frequency_mae": 0.09305743128061295
+        },
+        "archived_aligned": {
+          "psnr_db": 25.914398193359375,
+          "ssim": 0.47352126240730286,
+          "temporal_reference_mae": 0.048146963119506836,
+          "high_frequency_mae": 0.09175097942352295
+        },
+        "scene_fusion": {
+          "psnr_db": 25.89708137512207,
+          "ssim": 0.47696301341056824,
+          "temporal_reference_mae": 0.04884910583496094,
+          "high_frequency_mae": 0.09202184528112411
+        }
+      },
+      "seconds": {
+        "archived_aligned": 0.04788350800004082,
+        "scene_fusion": 0.10155564800004413
+      }
+    },
+    {
+      "kind": "cut",
+      "seed": 901,
+      "frames": 12,
+      "methods": {
+        "bicubic": {
+          "psnr_db": 28.96570587158203,
+          "ssim": 0.7655447125434875,
+          "temporal_reference_mae": 0.039901986718177795,
+          "high_frequency_mae": 0.0807448998093605
+        },
+        "archived_aligned": {
+          "psnr_db": 28.801584243774414,
+          "ssim": 0.7337605357170105,
+          "temporal_reference_mae": 0.03872492536902428,
+          "high_frequency_mae": 0.08248484879732132
+        },
+        "scene_fusion": {
+          "psnr_db": 28.973512649536133,
+          "ssim": 0.7522640228271484,
+          "temporal_reference_mae": 0.03875923901796341,
+          "high_frequency_mae": 0.08147526532411575
+        }
+      },
+      "seconds": {
+        "archived_aligned": 0.04059254100002363,
+        "scene_fusion": 0.08904974300003232
+      }
+    },
+    {
+      "kind": "cut",
+      "seed": 1207,
+      "frames": 12,
+      "methods": {
+        "bicubic": {
+          "psnr_db": 28.849775314331055,
+          "ssim": 0.7641553282737732,
+          "temporal_reference_mae": 0.040144503116607666,
+          "high_frequency_mae": 0.08090393245220184
+        },
+        "archived_aligned": {
+          "psnr_db": 28.689729690551758,
+          "ssim": 0.7327771782875061,
+          "temporal_reference_mae": 0.03908734768629074,
+          "high_frequency_mae": 0.08259237557649612
+        },
+        "scene_fusion": {
+          "psnr_db": 28.859338760375977,
+          "ssim": 0.7512751221656799,
+          "temporal_reference_mae": 0.03909478709101677,
+          "high_frequency_mae": 0.08159878104925156
+        }
+      },
+      "seconds": {
+        "archived_aligned": 0.04284578600004352,
+        "scene_fusion": 0.09742086799997196
+      }
+    }
+  ],
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "opencv": "5.1.0"
+  }
+}

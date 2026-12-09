@@ -5,7 +5,6 @@ from pathlib import Path
 import sys
 import cv2
 import numpy as np
-import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from neural.motion_inverse import Observation, restore, weight, grid
@@ -13,7 +12,6 @@ from neural.motion_inverse import Observation, restore, weight, grid
 
 def controls():
     cv2.setNumThreads(1)
-    torch.set_num_threads(2)
     rng = np.random.default_rng(4512)
     f = rng.uniform(-1, 1, (24, 32, 2)).astype('f')
     x = rng.random((48, 64), dtype=np.float32)

@@ -21,7 +21,8 @@ def inverse(anchor,obs,iterations=3):
  return x
 
 def restore(frames, cuts=(), sigma=.65, neural=None, modes=('inverse','hybrid')):
- from neural.detail_fusion import features
+ if neural is not None:
+  from neural.detail_fusion import features
  frames=np.asarray(frames,dtype=np.uint8);n,h,w=frames.shape;p=grid((h,w));c32=frames.astype('f')/255;cuts=set(cuts)
  for i,(a,b) in enumerate(zip(frames[:-1],frames[1:]),1):
   ha=cv2.calcHist([a],[0],None,[32],[0,256]);hb=cv2.calcHist([b],[0],None,[32],[0,256]);ha/=ha.sum();hb/=hb.sum()

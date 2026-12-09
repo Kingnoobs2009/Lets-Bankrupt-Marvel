@@ -52,3 +52,17 @@ python -m unittest discover -s tests -p test_plvr_evidence.py -v
 ```
 
 This increment reduces the size of intermediate fusion working arrays, not the memory footprint of full inputs and outputs. No measured RAM/VRAM gain or video-quality gain is claimed. Decoded-frame hashes detect exact duplicates only; shot IDs, alignment and visibility weights must be supplied by upstream processing. Complete provenance, subpixel registration, natural-video validation and full-pipeline integration remain open. The original taskbook statuses and default restoration path are unchanged.
+
+## Increment 4 — bounded video integration and measured non-promotion
+
+2026-12-09: `restore_video.py` exports SDR video/audio and frame-level provenance.
+`neural/video_pipeline.py` connects DIS forward/backward registration, confidence,
+shot isolation, deduplication and tiled robust RGB fusion. Explicit scene/script
+ranges remain metadata; no cross-shot semantic retrieval is implemented.
+
+The new 144-frame synthetic suite compares bicubic, the archived aligned method
+and scene fusion. Fusion improves mean PSNR over archived aligned but fails
+mean temporal parity and bicubic fidelity, so it remains opt-in. The command
+defaults to bicubic. See [measurements](../reports/temporal-quality.json) and
+[research review and usage](SCENE_RESTORATION.fa.md). No T01–T32 acceptance
+status, trained model or real-film validation is claimed.
