@@ -226,13 +226,28 @@ These results did not justify changing the default method. Historical metrics
 above remain archived observations from their original environments, not values
 to subtract from the new runtime's scores.
 
+The [licensed live-action/VFX control](docs/OPEN_FOOTAGE_VALIDATION.md) adds
+three 16-frame excerpts from one source film, with fixed area downsampling and
+the same active-picture evaluation region for every method. Its
+[FSRCNN results](reports/open-footage-fsrcnn-quality.json),
+[Real-ESRGAN results](reports/open-footage-realesrgan-quality.json) and
+[measured CPU runtimes](reports/open-footage-runtime.json) remain separate from
+the synthetic controls. A reproducible four-panel viewing copy uses identical
+1:1 center crops and slowed playback; its compressed pictures are not the metric
+inputs. These are limited controlled degradations, not captured cinema footage.
+
+The [BasicVSR comparison](reports/basicvsr-synthetic-quality.json) uses its own
+predeclared six-clip subset. [Upstream source parity](reports/basicvsr-source-parity.json)
+and [65 passing local tests](reports/release-engineering.json) establish execution
+correctness within their tested scope; they do not establish a general quality win.
+
 ### Project map
 
 | Path | Purpose |
 | --- | --- |
 | [restore_video.py](restore_video.py) | Streaming MP4/MKV export and media/provenance checks |
 | [cinemarestore/](cinemarestore/) | Installed CLI, diagnostics, actual run profiling |
-| [neural/](neural/) | Verified spatial model backends and experimental reconstruction |
+| [neural/](neural/) | Verified spatial and temporal model backends and experimental reconstruction |
 | [benchmark/](benchmark/) | Synthetic controls, pretrained regression suite, paired-video evaluation |
 | [CURRENT_STATUS.json](CURRENT_STATUS.json) | Current implementation and unresolved acceptance gates |
 | [TASK_STATUS.json](TASK_STATUS.json) | Preserved historical T01–T32 decisions |

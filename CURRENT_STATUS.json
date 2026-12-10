@@ -25,7 +25,10 @@
     "reports/runtime-versions.json",
     "reports/basicvsr-source-parity.json",
     "reports/basicvsr-synthetic-quality.json",
-    "reports/release-engineering.json"
+    "reports/release-engineering.json",
+    "reports/open-footage-realesrgan-quality.json",
+    "reports/open-footage-runtime.json",
+    "reports/viewing-comparison.json"
   ],
   "remaining_inputs": [
     "representative authorized user footage and evaluation protocol",

@@ -125,3 +125,94 @@ The [complete FSRCNN report](../reports/open-footage-fsrcnn-quality.json) record
 per-clip metrics and hashes. Its source-group confidence intervals are `null`
 because there is only one film. No task status or restoration default is
 promoted by these measurements.
+
+## Complete fixed comparison: three methods, three excerpts
+
+All three Real-ESRGAN outputs finished with the same preselected CPU FP32,
+tile-128/halo-32 configuration. No model, tile, precision, crop or evaluator
+setting was fitted to these reference scores. All three methods therefore have
+48 output frames from the same three observations. The evaluator source hash,
+reference hashes, baseline hashes and all baseline scores agree exactly between
+the FSRCNN and Real-ESRGAN reports.
+
+| Mean active-image metric | Better | Bicubic | FSRCNN x2 | Real-ESRGAN x2+ |
+| --- | --- | ---: | ---: | ---: |
+| Luma PSNR (dB) | Higher | 44.134382 | 44.395288 | 36.405798 |
+| SSIM | Higher | 0.988605 | 0.987946 | 0.959734 |
+| Luma MAE | Lower | 0.00352165 | 0.00373427 | 0.00925032 |
+| RGB MAE | Lower | 0.00422310 | 0.00449366 | 0.01144344 |
+| Chroma MAE | Lower | 0.00236622 | 0.00246726 | 0.00652955 |
+| High-frequency MAE | Lower | 0.01213760 | 0.01311959 | 0.01952802 |
+| Temporal reference MAE | Lower | 0.00418862 | 0.00406735 | 0.00846262 |
+| Motion-compensated reference MAE | Lower | 0.00279950 | 0.00298758 | 0.00575214 |
+
+FSRCNN has a mixed result. Real-ESRGAN regresses on all eight measured metrics
+in each of these three excerpts. Its mean PSNR delta is **−7.728584 dB**, with
+per-clip deltas **−6.973054**, **−6.585123** and **−9.627575 dB**. Mean
+motion-compensated error increases by **0.00295264**. No default-method promotion
+is justified by this comparison.
+
+This finding concerns one fixed, relatively clean area-downsampled condition
+from one compressed film. It does not rank the models across arbitrary natural
+degradations, establish unseen-film generalization, or measure preference in a
+blind perceptual study. The confidence intervals remain `null` because the three
+excerpts are one independent source group. Source primaries/transfer remain
+untagged, as already documented; the Real-ESRGAN outputs introduce no additional
+timing, geometry or known color-tag mismatch in this comparison.
+
+The [complete Real-ESRGAN report](../reports/open-footage-realesrgan-quality.json)
+contains every score and file hash. Its [repository-relative manifest](validation-tos-realesrgan.json)
+can reproduce the same evaluation after regenerating the fixture and outputs.
+
+## Actual CPU runtime records
+
+The [runtime report](../reports/open-footage-runtime.json) embeds all **nine
+original profiler records and nine original restoration records**, unchanged,
+plus their file hashes. Input media, output media and restoration-report hashes
+were verified against the files before aggregation. Each run contains 16 frames;
+the total is 48 unique source frames and 144 output frames across the methods.
+
+| Method | Total CPU end-to-end time for 48 frames | Aggregate throughput | Recorded model settings |
+| --- | ---: | ---: | --- |
+| Bicubic | 7.853790 s | 6.111699 frames/s | CPU; no learned model |
+| FSRCNN x2 | 12.338122 s | 3.890381 frames/s | CPU FP32; tile 128; halo 8 |
+| Real-ESRGAN x2+ | 971.251761 s | 0.049421 frames/s | CPU FP32; tile 128; halo 32 |
+
+Throughput is total frames divided by the sum of actual end-to-end elapsed
+times, not the arithmetic mean of per-run FPS. These short runs include model
+initialization, decoding, restoration and encoding. Process caches and host
+load can differ, so this is not a warmed steady-state or full-length benchmark.
+Reported RAM figures are process-lifetime high-water RSS; child maxima do not
+measure simultaneous aggregate RAM and must not be added to self RSS.
+
+Every recorded run used CPU and reports no CUDA measurement. These numbers do
+not predict RTX 6000 speed, VRAM occupancy, or whether the provisional 32 GiB
+budget passes. The exact model identities, weight hashes, backend versions,
+configuration and measured values remain available in the embedded records.
+
+## Render a viewable comparison
+
+After all three baseline, FSRCNN and Real-ESRGAN outputs exist:
+
+```bash
+python benchmark/render_comparison.py reports/local-tos/CinemaRestore-comparison.mp4 \
+  --data-dir data/validation-tos
+```
+
+The renderer refuses to start if a required input is missing. It checks matching
+native dimensions, frame counts and presentation timestamps before aligning the
+four views. Each panel is the **same center 640×360 crop at 1:1 output pixels**
+from a 1280×720 reference/output canvas. The panels are not resized. Labels stay
+outside the image pixels, and no numerical quality scores are drawn over crops.
+
+The silent H.264 CRF14 viewing copy is 1280×960 at 6 fps. All 48 source frames
+are shown once at quarter speed, with no interpolation. A two-second introduction
+and six-second source/license card make the full comparison **16 seconds**.
+The license, creator credit, full official source URL and modifications are also
+embedded in the MP4 metadata. It describes one film and three short excerpts;
+the crop montage is not a full-cinema restoration or quantitative benchmark.
+
+`--clips tos-060` explicitly selects one excerpt for internal QA. An optional
+`--poster path.png` writes one lossless PNG for layout inspection. The first-shot
+QA run verified that every panel in that poster equals its native source crop
+pixel for pixel. MP4 is a lossy viewing copy and is never used for metric scoring.

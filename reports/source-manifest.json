@@ -1,12 +1,13 @@
 {
   "schema_version": 1,
   "scope": "source, tests, configuration and documentation of the validated preview, excluding generated evidence reports",
+  "combined_sha256_encoding": "SHA256 of UTF-8 json.dumps(files_sha256, sort_keys=True, separators=(comma, colon))",
   "files_sha256": {
     ".github/workflows/codeql.yml": "035be2470c4ab4025b2951c692f0d3c0858e56b0c406fdfe067c617f5ad4b187",
-    ".github/workflows/tests.yml": "443636afaf51450c84e15bcf31ac4069a140da9dbddaa5abf681a63cbc2a51ed",
+    ".github/workflows/tests.yml": "a3f7d83784de21d54845afefa5d49da1c1429ba66ba2b08d5e78425facba5dff",
     ".gitignore": "2191593a2096adeb8cc88b320f657035a2d7f8812389e4bed86a532d0daf29a5",
     "CHANGELOG.md": "2cbeb72dc5035bf11a0bc92e7e1bc04e7768629adf14e92e0cb3c33cb1edcc52",
-    "CURRENT_STATUS.json": "17cb1ecaec7838ae2ab4b9ba4f776efbdcff998f2c03f0b958bc5f2b2788dc55",
+    "CURRENT_STATUS.json": "0c04b84c7a44e4df0e8e01fdbf22dafac62cd04358ed5b7d53438658119ebd51",
     "CinemaRestore_Neural_Restoration_Taskbook_FA.md": "6268acd6887884434802f7c77f18df4db2ad9fd08248774788e94cfc21bff56e",
     "README-T04-T05.fa.md": "a33b82242162558cc6dd5187df4a105a603b72ffd501bb907cdefac56025f8de",
     "README-T06.fa.md": "504df4c96a164aca2193e6b9c5cc73b49e2757fffedea983ecba61c7888fde9c",
@@ -14,7 +15,7 @@
     "README-directional-psf.fa.md": "8593a304cb36ac285d6231f20918800895560d5d6ed7065e0f4c203320b379bb",
     "README-motion-inverse.fa.md": "ee2f637237f34dd6f81636f1c4d0b98baabb55493849de86c64e5c68eebb08d7",
     "README-psf-blind-select.fa.md": "b6c1bf72be1b5e6ee81872f15401353bdf3c5ced1ae8eaea3aa3b6dbde671844",
-    "README.md": "74a0b907451c796afc5662b896acb007b00ddb341e96ee8f806d2795d84edbca",
+    "README.md": "0dd05d3878a1eb0bd3cca532cbba6b338a8f02aa174aa1c72f6675a04bbf932b",
     "TASK_STATUS.json": "5d44e582d4d6d46f1fbb8b98df821cd67511ffca859735293860c4c9befb7d3d",
     "assets/loki-pixel-motion.svg": "1993a2882163aac4a26d31d781b66c58a4bc0ad513d85f3cb25a69e011948d1e",
     "baseline.py": "22148be77df787175fa23449c818909f6cadb3b3fe0ecd6aa9795f6011fe9718",
@@ -26,6 +27,7 @@
     "benchmark/phase_control.py": "184a4da3af69a835cf622c5f66ea42572b5c1d422a1b7355778bb36fccab5730",
     "benchmark/prepare_validation.py": "ae8e6a441a598037683e2ca29134830f12591d74060ea37632694e8324fac247",
     "benchmark/psf_blind_select.py": "ec780ba631db93606be38b874e8bf81cce7b75d8b591da482b0ed5a08c0d0fe2",
+    "benchmark/render_comparison.py": "2e48337cdcad9b5bd4a09534700724d36cfe03d8be033e1d5560f0e809f33962",
     "benchmark/temporal_model_quality.py": "d1a72f99fa75b3285b545744a86899b5229f3c69faab9ca14f9b9baf98eab22c",
     "benchmark/temporal_quality.py": "94bf0a23909a50db70670309b67cc44bc8c9a1c25f63ba96b35d25492986b669",
     "benchmark/verify_basicvsr_source.py": "0b343ea24db5adb806db9cd478be2b066445416d7533cf46dd9e5705404f101b",
@@ -36,10 +38,10 @@
     "cinemarestore/runtime.py": "390f190d2638bea1f4b7127ab2d2783281d71aca238866e55a324f0e39340808",
     "configs/rtx-32gb.json": "cf0eb12099dc99a3930c8b7fb28c2c0d2512e2485ee3dbcc063a56d1f7d062c5",
     "configs/temporal-32gb.json": "d4444ae59d954daf391c70f8ad9e5ed8644980e1fa3048a1642bf035c7858fc1",
-    "docs/COMPLETION.fa.md": "0efdd4b8f58acbee1f747188f81733e7a88a172b671165ff4bdf1fd7bd1cc8a8",
+    "docs/COMPLETION.fa.md": "1710462d4a7af6315240c8347fb966ca6be41f3adfdcdfbfd394473fcb26c4f3",
     "docs/EVALUATION.md": "f3a3b45bd7a6445db243a37a4e484e62e5fe50eb859ebcb7689cec35360039c8",
     "docs/MODELS.md": "eb3515e8bebde3b29df8f473503d9f18939cf7e77801fe92daad73b17ef16d61",
-    "docs/OPEN_FOOTAGE_VALIDATION.md": "f43c0bf6f41c9a04f17706a0fb70196fe502d4aca59c6a1f7514a4fe4353dd47",
+    "docs/OPEN_FOOTAGE_VALIDATION.md": "de43116ec8f5c16403e22a79ca61f4f0359a2ade02e71b66e2dffa46a2e39fe0",
     "docs/PLVR_PROGRESS.md": "4958fae8a2c60a983c4eafce8809f6d10d380e91f4053f5b53599d3582facb88",
     "docs/RESEARCH_GOALS.md": "8eebe6abc2bedf7ba18518c144021a9558517c3f1802a02c019d15cf459d526f",
     "docs/RUNTIME.md": "e42876a2c6d3c6109f8a0d5cf5028fc001e2cb27e94df167ebb8e5e37408b62e",
@@ -49,6 +51,7 @@
     "docs/i18n/README.es.md": "6aea53552e1691201f798d9087ff5d3b6226a4afbe4eeb1597be4c69f5aef95c",
     "docs/i18n/README.fa.md": "37215ebb771726ce6cd6c36fa209d8dc5c3fe49347562bedf318f97a4e4edeb3",
     "docs/validation-tos-fsrcnn.json": "c2f3dac513cbe475c3159b8d472bb675929e3f6cd9caffc6e1aaa7611917c019",
+    "docs/validation-tos-realesrgan.json": "34a8877b47c1e7a26fcb7f0a06e61c4fd2fba9a5fcec195f987e87b1032b7e57",
     "licenses/BasicSR-LICENSE.txt": "5447872f21ddc29dc0dc060d5c885513c01c904e9da9931bba69898a6fb4d415",
     "licenses/FSRCNN-LICENSE.txt": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
     "licenses/MMagic-LICENSE.txt": "3e64e24e7b0ca36054e691b692477232b2ea4c40b1fcd1c567a061bcece1a074",
@@ -86,5 +89,5 @@
     "tests/test_video_io.py": "5353457b1404d7221bb299848714324db978751175f3061302c6b9ac1b1fd7ce",
     "tests/test_video_pipeline.py": "1625e9d25498912ff599c333638ea7fbf4eccdb10410fc00ca9b07b7ddae52f1"
   },
-  "combined_sha256": "fff927a2b419537aa1b98d161f9a09050fa402f1a8774024482739a7b0778e70"
+  "combined_sha256": "5a3314be51573315f31daaa17b3a2632c1adc21451e37f5f5aac9cf48a545295"
 }

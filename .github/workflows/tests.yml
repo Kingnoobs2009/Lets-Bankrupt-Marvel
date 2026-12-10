@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
       fail-fast: false
@@ -50,7 +50,7 @@ jobs:
             reports/local-models/
   neural-cpu:
     name: Verified neural models on CPU
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       OMP_NUM_THREADS: '1'

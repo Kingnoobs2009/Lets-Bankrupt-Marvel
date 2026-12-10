@@ -1,0 +1,1461 @@
+{
+  "schema_version": 1,
+  "scope": "Nine actual CPU end-to-end runs: three fixed methods on three 16-frame excerpts of one film",
+  "source_scope": "Controlled 2x area downsampling of compressed Tears of Steel live-action/VFX release; not physical cinema capture",
+  "source_groups": 1,
+  "independent_films": 1,
+  "unique_source_frames": 48,
+  "total_output_frames_across_methods": 144,
+  "input_canvas_dimensions": [
+    640,
+    360
+  ],
+  "output_canvas_dimensions": [
+    1280,
+    720
+  ],
+  "active_reference_dimensions": [
+    1280,
+    534
+  ],
+  "source_provenance": "validation-tos-provenance.json",
+  "device": "cpu",
+  "cuda_measured": false,
+  "gpu_budget_gib_provisional": 32,
+  "gpu_budget_verified": false,
+  "aggregation": "Per-method total frames divided by sum of actual end-to-end elapsed seconds; not arithmetic mean of per-run FPS",
+  "parameter_policy": "Actual recorded configurations and full model descriptors are embedded unchanged; no reference-driven tuning",
+  "scope_of_timing": "Includes model initialization, decode, restoration and encode; different runs may share process caches and host load",
+  "scope_of_memory": "Reported RSS values are process-lifetime high-water marks; child maxima are not simultaneous aggregate RAM and cannot be summed with self RSS",
+  "limitations": [
+    "Only 16 frames per clip; not a warmed steady-state or full-length endurance benchmark",
+    "CPU timings do not predict RTX 6000, CUDA, VRAM occupancy or a 32 GiB budget pass",
+    "This is one film with controlled degradation and uncertain overlap with upstream training data",
+    "Source color primaries/transfer are untagged; actual recorded decode/encode metadata is preserved",
+    "Full original profiler and restoration JSON records below are authoritative for each run"
+  ],
+  "summary": {
+    "bicubic": {
+      "runs": 3,
+      "frames": 48,
+      "elapsed_seconds_sum": 7.853789906999964,
+      "aggregate_end_to_end_frames_per_second": 6.111699010081531,
+      "per_clip_elapsed_seconds": {
+        "tos-060": 2.7964254360000496,
+        "tos-195": 2.557698013999925,
+        "tos-345": 2.4996664569999894
+      },
+      "largest_recorded_process_lifetime_peak_rss_bytes": 110317568,
+      "largest_recorded_child_max_rss_bytes": 207126528,
+      "model": null,
+      "restoration_configs": {
+        "tos-060": {
+          "radius": 2,
+          "tile": 128,
+          "photometric_sigma": 0.055,
+          "cycle_sigma": 0.8,
+          "max_exposure_offset": 0.06
+        },
+        "tos-195": {
+          "radius": 2,
+          "tile": 128,
+          "photometric_sigma": 0.055,
+          "cycle_sigma": 0.8,
+          "max_exposure_offset": 0.06
+        },
+        "tos-345": {
+          "radius": 2,
+          "tile": 128,
+          "photometric_sigma": 0.055,
+          "cycle_sigma": 0.8,
+          "max_exposure_offset": 0.06
+        }
+      }
+    },
+    "fsrcnn-x2": {
+      "runs": 3,
+      "frames": 48,
+      "elapsed_seconds_sum": 12.338122229999954,
+      "aggregate_end_to_end_frames_per_second": 3.8903812999427694,
+      "per_clip_elapsed_seconds": {
+        "tos-060": 4.349664390000044,
+        "tos-195": 3.966694846999985,
+        "tos-345": 4.021762992999925
+      },
+      "largest_recorded_process_lifetime_peak_rss_bytes": 110317568,
+      "largest_recorded_child_max_rss_bytes": 207126528,
+      "model": {
+        "model_id": "fsrcnn-x2",
+        "filename": "FSRCNN_x2.pb",
+        "sha256": "366b33f0084c7b3f2bf6724f0a2c77bca94fcec9d7b6d72389d330073b380d5c",
+        "size_bytes": 38973,
+        "url": "https://raw.githubusercontent.com/Saafke/FSRCNN_Tensorflow/6a4812c4ef1c4f5947d79beafa32a05a6eb4a94d/models/FSRCNN_x2.pb",
+        "upstream": "https://github.com/Saafke/FSRCNN_Tensorflow",
+        "license": "Apache-2.0 (upstream repository); checkpoint fetched separately",
+        "architecture": "FSRCNN d=56, s=12, m=4; luminance; TensorFlow frozen graph",
+        "scale": 2,
+        "device": "cpu",
+        "precision": "fp32",
+        "tile": 128,
+        "halo": 8,
+        "temporal_model": false,
+        "experimental": true,
+        "tiling": "halo cropped, CPU output assembly; 0 means unbounded full-frame inference",
+        "quality_status": "opt-in; no promotion over bicubic or real-film restoration claim",
+        "backend": "OpenCV DNN",
+        "input_color": "RGB; model operates on Y and bilinearly scales Cr/Cb",
+        "tile_equivalence": "finite receptive-field halo; test permits 1/255 rounding variation"
+      },
+      "restoration_configs": {
+        "tos-060": {
+          "radius": 2,
+          "tile": 128,
+          "photometric_sigma": 0.055,
+          "cycle_sigma": 0.8,
+          "max_exposure_offset": 0.06
+        },
+        "tos-195": {
+          "radius": 2,
+          "tile": 128,
+          "photometric_sigma": 0.055,
+          "cycle_sigma": 0.8,
+          "max_exposure_offset": 0.06
+        },
+        "tos-345": {
+          "radius": 2,
+          "tile": 128,
+          "photometric_sigma": 0.055,
+          "cycle_sigma": 0.8,
+          "max_exposure_offset": 0.06
+        }
+      }
+    },
+    "realesrgan-x2plus": {
+      "runs": 3,
+      "frames": 48,
+      "elapsed_seconds_sum": 971.251760527,
+      "aggregate_end_to_end_frames_per_second": 0.049420759838782954,
+      "per_clip_elapsed_seconds": {
+        "tos-060": 329.500583659,
+        "tos-195": 323.509581036,
+        "tos-345": 318.24159583200003
+      },
+      "largest_recorded_process_lifetime_peak_rss_bytes": 558596096,
+      "largest_recorded_child_max_rss_bytes": 558596096,
+      "model": {
+        "model_id": "realesrgan-x2plus",
+        "filename": "RealESRGAN_x2plus.pth",
+        "sha256": "49fafd45f8fd7aa8d31ab2a22d14d91b536c34494a5cfe31eb5d89c2fa266abb",
+        "size_bytes": 67061725,
+        "url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.1/RealESRGAN_x2plus.pth",
+        "upstream": "https://github.com/xinntao/Real-ESRGAN",
+        "license": "BSD-3-Clause (Real-ESRGAN); Apache-2.0 (BasicSR architecture)",
+        "architecture": "RRDBNet x2; 23 blocks, 64 features, 32 growth channels; params_ema",
+        "scale": 2,
+        "device": "cpu",
+        "precision": "fp32",
+        "tile": 128,
+        "halo": 32,
+        "temporal_model": false,
+        "experimental": true,
+        "tiling": "halo cropped, CPU output assembly; 0 means unbounded full-frame inference",
+        "quality_status": "opt-in; no promotion over bicubic or real-film restoration claim",
+        "backend": "PyTorch",
+        "torch_version": "2.15.0+cpu",
+        "input_color": "RGB normalized to [0,1]",
+        "tile_equivalence": "approximate: finite halo can differ from full-frame RRDB inference"
+      },
+      "restoration_configs": {
+        "tos-060": {
+          "radius": 2,
+          "tile": 128,
+          "photometric_sigma": 0.055,
+          "cycle_sigma": 0.8,
+          "max_exposure_offset": 0.06
+        },
+        "tos-195": {
+          "radius": 2,
+          "tile": 128,
+          "photometric_sigma": 0.055,
+          "cycle_sigma": 0.8,
+          "max_exposure_offset": 0.06
+        },
+        "tos-345": {
+          "radius": 2,
+          "tile": 128,
+          "photometric_sigma": 0.055,
+          "cycle_sigma": 0.8,
+          "max_exposure_offset": 0.06
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "clip_id": "tos-060",
+      "source_group": "blender-tears-of-steel-2012",
+      "method": "bicubic",
+      "profile_path": "data/validation-tos/tos-060-bicubic.profile.json",
+      "profile_sha256": "49919c61b071a6ecd24f25444a03e06ea8650418f2afac5a0450a40b9924c7b6",
+      "restoration_report_path": "data/validation-tos/tos-060-bicubic.report.json",
+      "profile": {
+        "schema_version": 1,
+        "status": "completed",
+        "scope": "One actual end-to-end run including model load, decode, restoration and encode; no quality claim",
+        "method": "bicubic",
+        "device": "cpu",
+        "source_sha256": "4fd20631c129cc76a0c83c879d685dc2504ebcad4eabeeca964d30bff398bae4",
+        "output_sha256": "baf74482b132df0334094d6cc5924b0ef8f85b21be09e9d32915948f559cdf5c",
+        "restoration_report_sha256": "28920e85d86eb20a57065b6e509ce3d02e735e172f0faf0660a90581942d98be",
+        "frames": 16,
+        "input_dimensions": [
+          640,
+          360
+        ],
+        "output_dimensions": [
+          1280,
+          720
+        ],
+        "elapsed_seconds": 2.7964254360000496,
+        "end_to_end_frames_per_second": 5.721590067813886,
+        "rss": {
+          "self_peak_rss_bytes": 103006208,
+          "child_max_rss_bytes": 206843904,
+          "scope": "Process-lifetime high-water RSS; child maximum is not simultaneous aggregate RAM"
+        },
+        "cuda": null,
+        "allocator_budget_passed": null,
+        "python": "3.12.16",
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "model": null
+      },
+      "restoration_report": {
+        "schema_version": 2,
+        "method": "bicubic",
+        "experimental": false,
+        "scope": "Executable SDR 2x restoration; model predictions are not proof of recovered detail",
+        "input_sha256": "4fd20631c129cc76a0c83c879d685dc2504ebcad4eabeeca964d30bff398bae4",
+        "output_sha256": "baf74482b132df0334094d6cc5924b0ef8f85b21be09e9d32915948f559cdf5c",
+        "trace_sha256": "5f9773a5fd55dac58191bc946fed63aa2a29f8dc4557be1ea9acd0955ffab9aa",
+        "config": {
+          "radius": 2,
+          "tile": 128,
+          "photometric_sigma": 0.055,
+          "cycle_sigma": 0.8,
+          "max_exposure_offset": 0.06
+        },
+        "context": {},
+        "model": null,
+        "frames": 16,
+        "shots": 1,
+        "fps": "24",
+        "source_average_fps": "24",
+        "duration_seconds": 0.6666666666666666,
+        "input_dimensions": [
+          640,
+          360
+        ],
+        "output_dimensions": [
+          1280,
+          720
+        ],
+        "decoded_window_limit": 1,
+        "max_unique_sources": 1,
+        "elapsed_seconds": 2.6025078689999646,
+        "processing_fps": 6.147916089163694,
+        "audio": "none in source",
+        "source_audio_tracks": 0,
+        "output_audio_tracks": 0,
+        "audio_timeline": "source timestamps minus first video timestamp; early samples trimmed, late tracks silence-padded",
+        "source_video_start_seconds": 0.0,
+        "timeline": "first video presentation normalized to zero, then explicit CFR; context uses this frame timeline",
+        "encoding": {
+          "container": "mkv",
+          "video_codec": "ffv1",
+          "pixel_format": "bgr0",
+          "lossless_rgb": true,
+          "crf": null,
+          "color": {
+            "matrix": "rgb",
+            "transfer": "bt709",
+            "primaries": "bt709",
+            "range": "pc",
+            "assumed_missing_tags": [
+              "color_transfer",
+              "color_primaries"
+            ]
+          }
+        },
+        "limitations": [
+          "automatic cuts are heuristic; provide explicit cuts for fades or missed transitions",
+          "SDR 8-bit nonlinear RGB; HDR, wide gamut and interlaced sources require preprocessing",
+          "subtitles, attachments and chapters are not copied",
+          "CFR normalization may duplicate/drop VFR source frames",
+          "scene descriptions are supplied metadata, not neural scene understanding",
+          "neural options are single-frame models; temporal quality needs held-out validation",
+          "source frame support and disagreement are not calibrated uncertainty"
+        ],
+        "versions": {
+          "python": "3.12.16",
+          "numpy": "2.3.5",
+          "opencv": "4.14.0",
+          "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+        }
+      }
+    },
+    {
+      "clip_id": "tos-195",
+      "source_group": "blender-tears-of-steel-2012",
+      "method": "bicubic",
+      "profile_path": "data/validation-tos/tos-195-bicubic.profile.json",
+      "profile_sha256": "24a208e903698746893cd8e72a1dab7aebbc046c12621a359057501e76dd5958",
+      "restoration_report_path": "data/validation-tos/tos-195-bicubic.report.json",
+      "profile": {
+        "schema_version": 1,
+        "status": "completed",
+        "scope": "One actual end-to-end run including model load, decode, restoration and encode; no quality claim",
+        "method": "bicubic",
+        "device": "cpu",
+        "source_sha256": "463b89ed09fdc53922bf6b51a11cb35b382e4190e5cbd634b74b7b3445630379",
+        "output_sha256": "826ed7d871fb5fae7d0ef80355846e8de0c9ac8d06e02af25baf7ed0a94a0d59",
+        "restoration_report_sha256": "e9200c61045f4c6113ebed35fdf113adf7db9d2198baf136de49946e688173d3",
+        "frames": 16,
+        "input_dimensions": [
+          640,
+          360
+        ],
+        "output_dimensions": [
+          1280,
+          720
+        ],
+        "elapsed_seconds": 2.557698013999925,
+        "end_to_end_frames_per_second": 6.255625141209681,
+        "rss": {
+          "self_peak_rss_bytes": 110317568,
+          "child_max_rss_bytes": 207126528,
+          "scope": "Process-lifetime high-water RSS; child maximum is not simultaneous aggregate RAM"
+        },
+        "cuda": null,
+        "allocator_budget_passed": null,
+        "python": "3.12.16",
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "model": null
+      },
+      "restoration_report": {
+        "schema_version": 2,
+        "method": "bicubic",
+        "experimental": false,
+        "scope": "Executable SDR 2x restoration; model predictions are not proof of recovered detail",
+        "input_sha256": "463b89ed09fdc53922bf6b51a11cb35b382e4190e5cbd634b74b7b3445630379",
+        "output_sha256": "826ed7d871fb5fae7d0ef80355846e8de0c9ac8d06e02af25baf7ed0a94a0d59",
+        "trace_sha256": "200133afdca9b163dae42859688a5df0c3110a3a4e4aa575d4ad59bba15eb8d3",
+        "config": {
+          "radius": 2,
+          "tile": 128,
+          "photometric_sigma": 0.055,
+          "cycle_sigma": 0.8,
+          "max_exposure_offset": 0.06
+        },
+        "context": {},
+        "model": null,
+        "frames": 16,
+        "shots": 1,
+        "fps": "24",
+        "source_average_fps": "24",
+        "duration_seconds": 0.6666666666666666,
+        "input_dimensions": [
+          640,
+          360
+        ],
+        "output_dimensions": [
+          1280,
+          720
+        ],
+        "decoded_window_limit": 1,
+        "max_unique_sources": 1,
+        "elapsed_seconds": 2.4118683020000162,
+        "processing_fps": 6.633861387345308,
+        "audio": "none in source",
+        "source_audio_tracks": 0,
+        "output_audio_tracks": 0,
+        "audio_timeline": "source timestamps minus first video timestamp; early samples trimmed, late tracks silence-padded",
+        "source_video_start_seconds": 0.0,
+        "timeline": "first video presentation normalized to zero, then explicit CFR; context uses this frame timeline",
+        "encoding": {
+          "container": "mkv",
+          "video_codec": "ffv1",
+          "pixel_format": "bgr0",
+          "lossless_rgb": true,
+          "crf": null,
+          "color": {
+            "matrix": "rgb",
+            "transfer": "bt709",
+            "primaries": "bt709",
+            "range": "pc",
+            "assumed_missing_tags": [
+              "color_transfer",
+              "color_primaries"
+            ]
+          }
+        },
+        "limitations": [
+          "automatic cuts are heuristic; provide explicit cuts for fades or missed transitions",
+          "SDR 8-bit nonlinear RGB; HDR, wide gamut and interlaced sources require preprocessing",
+          "subtitles, attachments and chapters are not copied",
+          "CFR normalization may duplicate/drop VFR source frames",
+          "scene descriptions are supplied metadata, not neural scene understanding",
+          "neural options are single-frame models; temporal quality needs held-out validation",
+          "source frame support and disagreement are not calibrated uncertainty"
+        ],
+        "versions": {
+          "python": "3.12.16",
+          "numpy": "2.3.5",
+          "opencv": "4.14.0",
+          "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+        }
+      }
+    },
+    {
+      "clip_id": "tos-345",
+      "source_group": "blender-tears-of-steel-2012",
+      "method": "bicubic",
+      "profile_path": "data/validation-tos/tos-345-bicubic.profile.json",
+      "profile_sha256": "acfd30f6a8872389bce70e627199c13a3324ea9eaf18ce8b168d73d28c427da4",
+      "restoration_report_path": "data/validation-tos/tos-345-bicubic.report.json",
+      "profile": {
+        "schema_version": 1,
+        "status": "completed",
+        "scope": "One actual end-to-end run including model load, decode, restoration and encode; no quality claim",
+        "method": "bicubic",
+        "device": "cpu",
+        "source_sha256": "eb493bcd6b03db419d6abaa8172eac15f7b9c4ba46b3bef528a184bac0670701",
+        "output_sha256": "79e853ee12f0a52142508b332a63e49ac54856ba6d19823489176c3c4c7f84b8",
+        "restoration_report_sha256": "774197d0a1393af92cfebf7253d6802f501d178239450207bce1082903c6cf47",
+        "frames": 16,
+        "input_dimensions": [
+          640,
+          360
+        ],
+        "output_dimensions": [
+          1280,
+          720
+        ],
+        "elapsed_seconds": 2.4996664569999894,
+        "end_to_end_frames_per_second": 6.400853984016184,
+        "rss": {
+          "self_peak_rss_bytes": 110317568,
+          "child_max_rss_bytes": 207126528,
+          "scope": "Process-lifetime high-water RSS; child maximum is not simultaneous aggregate RAM"
+        },
+        "cuda": null,
+        "allocator_budget_passed": null,
+        "python": "3.12.16",
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "model": null
+      },
+      "restoration_report": {
+        "schema_version": 2,
+        "method": "bicubic",
+        "experimental": false,
+        "scope": "Executable SDR 2x restoration; model predictions are not proof of recovered detail",
+        "input_sha256": "eb493bcd6b03db419d6abaa8172eac15f7b9c4ba46b3bef528a184bac0670701",
+        "output_sha256": "79e853ee12f0a52142508b332a63e49ac54856ba6d19823489176c3c4c7f84b8",
+        "trace_sha256": "383a5c7ada15c895f6e66e352a3a96cf1a5c6c9f9e80b2ae2e9b2a9c36d4798c",
+        "config": {
+          "radius": 2,
+          "tile": 128,
+          "photometric_sigma": 0.055,
+          "cycle_sigma": 0.8,
+          "max_exposure_offset": 0.06
+        },
+        "context": {},
+        "model": null,
+        "frames": 16,
+        "shots": 1,
+        "fps": "24",
+        "source_average_fps": "24",
+        "duration_seconds": 0.6666666666666666,
+        "input_dimensions": [
+          640,
+          360
+        ],
+        "output_dimensions": [
+          1280,
+          720
+        ],
+        "decoded_window_limit": 1,
+        "max_unique_sources": 1,
+        "elapsed_seconds": 2.3567916030000333,
+        "processing_fps": 6.788890447349313,
+        "audio": "none in source",
+        "source_audio_tracks": 0,
+        "output_audio_tracks": 0,
+        "audio_timeline": "source timestamps minus first video timestamp; early samples trimmed, late tracks silence-padded",
+        "source_video_start_seconds": 0.0,
+        "timeline": "first video presentation normalized to zero, then explicit CFR; context uses this frame timeline",
+        "encoding": {
+          "container": "mkv",
+          "video_codec": "ffv1",
+          "pixel_format": "bgr0",
+          "lossless_rgb": true,
+          "crf": null,
+          "color": {
+            "matrix": "rgb",
+            "transfer": "bt709",
+            "primaries": "bt709",
+            "range": "pc",
+            "assumed_missing_tags": [
+              "color_transfer",
+              "color_primaries"
+            ]
+          }
+        },
+        "limitations": [
+          "automatic cuts are heuristic; provide explicit cuts for fades or missed transitions",
+          "SDR 8-bit nonlinear RGB; HDR, wide gamut and interlaced sources require preprocessing",
+          "subtitles, attachments and chapters are not copied",
+          "CFR normalization may duplicate/drop VFR source frames",
+          "scene descriptions are supplied metadata, not neural scene understanding",
+          "neural options are single-frame models; temporal quality needs held-out validation",
+          "source frame support and disagreement are not calibrated uncertainty"
+        ],
+        "versions": {
+          "python": "3.12.16",
+          "numpy": "2.3.5",
+          "opencv": "4.14.0",
+          "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+        }
+      }
+    },
+    {
+      "clip_id": "tos-060",
+      "source_group": "blender-tears-of-steel-2012",
+      "method": "fsrcnn-x2",
+      "profile_path": "data/validation-tos/tos-060-fsrcnn-x2.profile.json",
+      "profile_sha256": "bded3836c9fa213305fded89f8ebd0d2a1ba5eab30d45831412ba0d5da2e6f16",
+      "restoration_report_path": "data/validation-tos/tos-060-fsrcnn-x2.report.json",
+      "profile": {
+        "schema_version": 1,
+        "status": "completed",
+        "scope": "One actual end-to-end run including model load, decode, restoration and encode; no quality claim",
+        "method": "fsrcnn-x2",
+        "device": "cpu",
+        "source_sha256": "4fd20631c129cc76a0c83c879d685dc2504ebcad4eabeeca964d30bff398bae4",
+        "output_sha256": "d8de12967f6198fe7f72b33b6c62045e592b21fc93bd7828faf8c70a758d6c08",
+        "restoration_report_sha256": "672c050e065ac172e007badcd766cf614e270ed8bf1513e551243cf34dad28c4",
+        "frames": 16,
+        "input_dimensions": [
+          640,
+          360
+        ],
+        "output_dimensions": [
+          1280,
+          720
+        ],
+        "elapsed_seconds": 4.349664390000044,
+        "end_to_end_frames_per_second": 3.6784447178923245,
+        "rss": {
+          "self_peak_rss_bytes": 103006208,
+          "child_max_rss_bytes": 206843904,
+          "scope": "Process-lifetime high-water RSS; child maximum is not simultaneous aggregate RAM"
+        },
+        "cuda": null,
+        "allocator_budget_passed": null,
+        "python": "3.12.16",
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "model": {
+          "model_id": "fsrcnn-x2",
+          "filename": "FSRCNN_x2.pb",
+          "sha256": "366b33f0084c7b3f2bf6724f0a2c77bca94fcec9d7b6d72389d330073b380d5c",
+          "size_bytes": 38973,
+          "url": "https://raw.githubusercontent.com/Saafke/FSRCNN_Tensorflow/6a4812c4ef1c4f5947d79beafa32a05a6eb4a94d/models/FSRCNN_x2.pb",
+          "upstream": "https://github.com/Saafke/FSRCNN_Tensorflow",
+          "license": "Apache-2.0 (upstream repository); checkpoint fetched separately",
+          "architecture": "FSRCNN d=56, s=12, m=4; luminance; TensorFlow frozen graph",
+          "scale": 2,
+          "device": "cpu",
+          "precision": "fp32",
+          "tile": 128,
+          "halo": 8,
+          "temporal_model": false,
+          "experimental": true,
+          "tiling": "halo cropped, CPU output assembly; 0 means unbounded full-frame inference",
+          "quality_status": "opt-in; no promotion over bicubic or real-film restoration claim",
+          "backend": "OpenCV DNN",
+          "input_color": "RGB; model operates on Y and bilinearly scales Cr/Cb",
+          "tile_equivalence": "finite receptive-field halo; test permits 1/255 rounding variation"
+        }
+      },
+      "restoration_report": {
+        "schema_version": 2,
+        "method": "fsrcnn-x2",
+        "experimental": true,
+        "scope": "Executable SDR 2x restoration; model predictions are not proof of recovered detail",
+        "input_sha256": "4fd20631c129cc76a0c83c879d685dc2504ebcad4eabeeca964d30bff398bae4",
+        "output_sha256": "d8de12967f6198fe7f72b33b6c62045e592b21fc93bd7828faf8c70a758d6c08",
+        "trace_sha256": "3a5a0854178b1fe30dbdef7b7f7ccdf3fae7baf9546c82f744402a5c4df6c9f5",
+        "config": {
+          "radius": 2,
+          "tile": 128,
+          "photometric_sigma": 0.055,
+          "cycle_sigma": 0.8,
+          "max_exposure_offset": 0.06
+        },
+        "context": {},
+        "model": {
+          "model_id": "fsrcnn-x2",
+          "filename": "FSRCNN_x2.pb",
+          "sha256": "366b33f0084c7b3f2bf6724f0a2c77bca94fcec9d7b6d72389d330073b380d5c",
+          "size_bytes": 38973,
+          "url": "https://raw.githubusercontent.com/Saafke/FSRCNN_Tensorflow/6a4812c4ef1c4f5947d79beafa32a05a6eb4a94d/models/FSRCNN_x2.pb",
+          "upstream": "https://github.com/Saafke/FSRCNN_Tensorflow",
+          "license": "Apache-2.0 (upstream repository); checkpoint fetched separately",
+          "architecture": "FSRCNN d=56, s=12, m=4; luminance; TensorFlow frozen graph",
+          "scale": 2,
+          "device": "cpu",
+          "precision": "fp32",
+          "tile": 128,
+          "halo": 8,
+          "temporal_model": false,
+          "experimental": true,
+          "tiling": "halo cropped, CPU output assembly; 0 means unbounded full-frame inference",
+          "quality_status": "opt-in; no promotion over bicubic or real-film restoration claim",
+          "backend": "OpenCV DNN",
+          "input_color": "RGB; model operates on Y and bilinearly scales Cr/Cb",
+          "tile_equivalence": "finite receptive-field halo; test permits 1/255 rounding variation"
+        },
+        "frames": 16,
+        "shots": 1,
+        "fps": "24",
+        "source_average_fps": "24",
+        "duration_seconds": 0.6666666666666666,
+        "input_dimensions": [
+          640,
+          360
+        ],
+        "output_dimensions": [
+          1280,
+          720
+        ],
+        "decoded_window_limit": 1,
+        "max_unique_sources": 1,
+        "elapsed_seconds": 4.1662652190000244,
+        "processing_fps": 3.8403700098190763,
+        "audio": "none in source",
+        "source_audio_tracks": 0,
+        "output_audio_tracks": 0,
+        "audio_timeline": "source timestamps minus first video timestamp; early samples trimmed, late tracks silence-padded",
+        "source_video_start_seconds": 0.0,
+        "timeline": "first video presentation normalized to zero, then explicit CFR; context uses this frame timeline",
+        "encoding": {
+          "container": "mkv",
+          "video_codec": "ffv1",
+          "pixel_format": "bgr0",
+          "lossless_rgb": true,
+          "crf": null,
+          "color": {
+            "matrix": "rgb",
+            "transfer": "bt709",
+            "primaries": "bt709",
+            "range": "pc",
+            "assumed_missing_tags": [
+              "color_transfer",
+              "color_primaries"
+            ]
+          }
+        },
+        "limitations": [
+          "automatic cuts are heuristic; provide explicit cuts for fades or missed transitions",
+          "SDR 8-bit nonlinear RGB; HDR, wide gamut and interlaced sources require preprocessing",
+          "subtitles, attachments and chapters are not copied",
+          "CFR normalization may duplicate/drop VFR source frames",
+          "scene descriptions are supplied metadata, not neural scene understanding",
+          "neural options are single-frame models; temporal quality needs held-out validation",
+          "source frame support and disagreement are not calibrated uncertainty"
+        ],
+        "versions": {
+          "python": "3.12.16",
+          "numpy": "2.3.5",
+          "opencv": "4.14.0",
+          "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+        }
+      }
+    },
+    {
+      "clip_id": "tos-195",
+      "source_group": "blender-tears-of-steel-2012",
+      "method": "fsrcnn-x2",
+      "profile_path": "data/validation-tos/tos-195-fsrcnn-x2.profile.json",
+      "profile_sha256": "2405509d8afc09c1cbe6612d5275dada8d6bf2d9da468ce394f7aa1f369a645e",
+      "restoration_report_path": "data/validation-tos/tos-195-fsrcnn-x2.report.json",
+      "profile": {
+        "schema_version": 1,
+        "status": "completed",
+        "scope": "One actual end-to-end run including model load, decode, restoration and encode; no quality claim",
+        "method": "fsrcnn-x2",
+        "device": "cpu",
+        "source_sha256": "463b89ed09fdc53922bf6b51a11cb35b382e4190e5cbd634b74b7b3445630379",
+        "output_sha256": "3e65e292b4bbf6ef3661d8bd978a17c405a89a9777c79568ddac46abdb822654",
+        "restoration_report_sha256": "9cac56b8203ac020a3d09e1e50f4d7bed2121548cbe8d8bb4ced89fe8ff5a155",
+        "frames": 16,
+        "input_dimensions": [
+          640,
+          360
+        ],
+        "output_dimensions": [
+          1280,
+          720
+        ],
+        "elapsed_seconds": 3.966694846999985,
+        "end_to_end_frames_per_second": 4.0335847896393675,
+        "rss": {
+          "self_peak_rss_bytes": 110317568,
+          "child_max_rss_bytes": 207126528,
+          "scope": "Process-lifetime high-water RSS; child maximum is not simultaneous aggregate RAM"
+        },
+        "cuda": null,
+        "allocator_budget_passed": null,
+        "python": "3.12.16",
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "model": {
+          "model_id": "fsrcnn-x2",
+          "filename": "FSRCNN_x2.pb",
+          "sha256": "366b33f0084c7b3f2bf6724f0a2c77bca94fcec9d7b6d72389d330073b380d5c",
+          "size_bytes": 38973,
+          "url": "https://raw.githubusercontent.com/Saafke/FSRCNN_Tensorflow/6a4812c4ef1c4f5947d79beafa32a05a6eb4a94d/models/FSRCNN_x2.pb",
+          "upstream": "https://github.com/Saafke/FSRCNN_Tensorflow",
+          "license": "Apache-2.0 (upstream repository); checkpoint fetched separately",
+          "architecture": "FSRCNN d=56, s=12, m=4; luminance; TensorFlow frozen graph",
+          "scale": 2,
+          "device": "cpu",
+          "precision": "fp32",
+          "tile": 128,
+          "halo": 8,
+          "temporal_model": false,
+          "experimental": true,
+          "tiling": "halo cropped, CPU output assembly; 0 means unbounded full-frame inference",
+          "quality_status": "opt-in; no promotion over bicubic or real-film restoration claim",
+          "backend": "OpenCV DNN",
+          "input_color": "RGB; model operates on Y and bilinearly scales Cr/Cb",
+          "tile_equivalence": "finite receptive-field halo; test permits 1/255 rounding variation"
+        }
+      },
+      "restoration_report": {
+        "schema_version": 2,
+        "method": "fsrcnn-x2",
+        "experimental": true,
+        "scope": "Executable SDR 2x restoration; model predictions are not proof of recovered detail",
+        "input_sha256": "463b89ed09fdc53922bf6b51a11cb35b382e4190e5cbd634b74b7b3445630379",
+        "output_sha256": "3e65e292b4bbf6ef3661d8bd978a17c405a89a9777c79568ddac46abdb822654",
+        "trace_sha256": "fd2a3b5f329ef04481f78a8c5b0997af7187779bb7326923dfaee4dc9fb8873b",
+        "config": {
+          "radius": 2,
+          "tile": 128,
+          "photometric_sigma": 0.055,
+          "cycle_sigma": 0.8,
+          "max_exposure_offset": 0.06
+        },
+        "context": {},
+        "model": {
+          "model_id": "fsrcnn-x2",
+          "filename": "FSRCNN_x2.pb",
+          "sha256": "366b33f0084c7b3f2bf6724f0a2c77bca94fcec9d7b6d72389d330073b380d5c",
+          "size_bytes": 38973,
+          "url": "https://raw.githubusercontent.com/Saafke/FSRCNN_Tensorflow/6a4812c4ef1c4f5947d79beafa32a05a6eb4a94d/models/FSRCNN_x2.pb",
+          "upstream": "https://github.com/Saafke/FSRCNN_Tensorflow",
+          "license": "Apache-2.0 (upstream repository); checkpoint fetched separately",
+          "architecture": "FSRCNN d=56, s=12, m=4; luminance; TensorFlow frozen graph",
+          "scale": 2,
+          "device": "cpu",
+          "precision": "fp32",
+          "tile": 128,
+          "halo": 8,
+          "temporal_model": false,
+          "experimental": true,
+          "tiling": "halo cropped, CPU output assembly; 0 means unbounded full-frame inference",
+          "quality_status": "opt-in; no promotion over bicubic or real-film restoration claim",
+          "backend": "OpenCV DNN",
+          "input_color": "RGB; model operates on Y and bilinearly scales Cr/Cb",
+          "tile_equivalence": "finite receptive-field halo; test permits 1/255 rounding variation"
+        },
+        "frames": 16,
+        "shots": 1,
+        "fps": "24",
+        "source_average_fps": "24",
+        "duration_seconds": 0.6666666666666666,
+        "input_dimensions": [
+          640,
+          360
+        ],
+        "output_dimensions": [
+          1280,
+          720
+        ],
+        "decoded_window_limit": 1,
+        "max_unique_sources": 1,
+        "elapsed_seconds": 3.807617822000111,
+        "processing_fps": 4.202102403122835,
+        "audio": "none in source",
+        "source_audio_tracks": 0,
+        "output_audio_tracks": 0,
+        "audio_timeline": "source timestamps minus first video timestamp; early samples trimmed, late tracks silence-padded",
+        "source_video_start_seconds": 0.0,
+        "timeline": "first video presentation normalized to zero, then explicit CFR; context uses this frame timeline",
+        "encoding": {
+          "container": "mkv",
+          "video_codec": "ffv1",
+          "pixel_format": "bgr0",
+          "lossless_rgb": true,
+          "crf": null,
+          "color": {
+            "matrix": "rgb",
+            "transfer": "bt709",
+            "primaries": "bt709",
+            "range": "pc",
+            "assumed_missing_tags": [
+              "color_transfer",
+              "color_primaries"
+            ]
+          }
+        },
+        "limitations": [
+          "automatic cuts are heuristic; provide explicit cuts for fades or missed transitions",
+          "SDR 8-bit nonlinear RGB; HDR, wide gamut and interlaced sources require preprocessing",
+          "subtitles, attachments and chapters are not copied",
+          "CFR normalization may duplicate/drop VFR source frames",
+          "scene descriptions are supplied metadata, not neural scene understanding",
+          "neural options are single-frame models; temporal quality needs held-out validation",
+          "source frame support and disagreement are not calibrated uncertainty"
+        ],
+        "versions": {
+          "python": "3.12.16",
+          "numpy": "2.3.5",
+          "opencv": "4.14.0",
+          "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+        }
+      }
+    },
+    {
+      "clip_id": "tos-345",
+      "source_group": "blender-tears-of-steel-2012",
+      "method": "fsrcnn-x2",
+      "profile_path": "data/validation-tos/tos-345-fsrcnn-x2.profile.json",
+      "profile_sha256": "88bb3d6295f41bc451884d99f611985b21cad13424c951cb0b7896951c0bbc58",
+      "restoration_report_path": "data/validation-tos/tos-345-fsrcnn-x2.report.json",
+      "profile": {
+        "schema_version": 1,
+        "status": "completed",
+        "scope": "One actual end-to-end run including model load, decode, restoration and encode; no quality claim",
+        "method": "fsrcnn-x2",
+        "device": "cpu",
+        "source_sha256": "eb493bcd6b03db419d6abaa8172eac15f7b9c4ba46b3bef528a184bac0670701",
+        "output_sha256": "8ae9cc155bd75846332ca3f3dfdd4f6303f58156e4a7e4eeef16e8c04bd26364",
+        "restoration_report_sha256": "d7e1271c2bf49eb4c32b36aa6e122460a4457e03beffafa4818ba9a6743e51f8",
+        "frames": 16,
+        "input_dimensions": [
+          640,
+          360
+        ],
+        "output_dimensions": [
+          1280,
+          720
+        ],
+        "elapsed_seconds": 4.021762992999925,
+        "end_to_end_frames_per_second": 3.978354773229746,
+        "rss": {
+          "self_peak_rss_bytes": 110317568,
+          "child_max_rss_bytes": 207126528,
+          "scope": "Process-lifetime high-water RSS; child maximum is not simultaneous aggregate RAM"
+        },
+        "cuda": null,
+        "allocator_budget_passed": null,
+        "python": "3.12.16",
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "model": {
+          "model_id": "fsrcnn-x2",
+          "filename": "FSRCNN_x2.pb",
+          "sha256": "366b33f0084c7b3f2bf6724f0a2c77bca94fcec9d7b6d72389d330073b380d5c",
+          "size_bytes": 38973,
+          "url": "https://raw.githubusercontent.com/Saafke/FSRCNN_Tensorflow/6a4812c4ef1c4f5947d79beafa32a05a6eb4a94d/models/FSRCNN_x2.pb",
+          "upstream": "https://github.com/Saafke/FSRCNN_Tensorflow",
+          "license": "Apache-2.0 (upstream repository); checkpoint fetched separately",
+          "architecture": "FSRCNN d=56, s=12, m=4; luminance; TensorFlow frozen graph",
+          "scale": 2,
+          "device": "cpu",
+          "precision": "fp32",
+          "tile": 128,
+          "halo": 8,
+          "temporal_model": false,
+          "experimental": true,
+          "tiling": "halo cropped, CPU output assembly; 0 means unbounded full-frame inference",
+          "quality_status": "opt-in; no promotion over bicubic or real-film restoration claim",
+          "backend": "OpenCV DNN",
+          "input_color": "RGB; model operates on Y and bilinearly scales Cr/Cb",
+          "tile_equivalence": "finite receptive-field halo; test permits 1/255 rounding variation"
+        }
+      },
+      "restoration_report": {
+        "schema_version": 2,
+        "method": "fsrcnn-x2",
+        "experimental": true,
+        "scope": "Executable SDR 2x restoration; model predictions are not proof of recovered detail",
+        "input_sha256": "eb493bcd6b03db419d6abaa8172eac15f7b9c4ba46b3bef528a184bac0670701",
+        "output_sha256": "8ae9cc155bd75846332ca3f3dfdd4f6303f58156e4a7e4eeef16e8c04bd26364",
+        "trace_sha256": "8b3358cb86f145cf29a0a5f1bbd89cbd7b8d557f306567338a58b517fae9e24b",
+        "config": {
+          "radius": 2,
+          "tile": 128,
+          "photometric_sigma": 0.055,
+          "cycle_sigma": 0.8,
+          "max_exposure_offset": 0.06
+        },
+        "context": {},
+        "model": {
+          "model_id": "fsrcnn-x2",
+          "filename": "FSRCNN_x2.pb",
+          "sha256": "366b33f0084c7b3f2bf6724f0a2c77bca94fcec9d7b6d72389d330073b380d5c",
+          "size_bytes": 38973,
+          "url": "https://raw.githubusercontent.com/Saafke/FSRCNN_Tensorflow/6a4812c4ef1c4f5947d79beafa32a05a6eb4a94d/models/FSRCNN_x2.pb",
+          "upstream": "https://github.com/Saafke/FSRCNN_Tensorflow",
+          "license": "Apache-2.0 (upstream repository); checkpoint fetched separately",
+          "architecture": "FSRCNN d=56, s=12, m=4; luminance; TensorFlow frozen graph",
+          "scale": 2,
+          "device": "cpu",
+          "precision": "fp32",
+          "tile": 128,
+          "halo": 8,
+          "temporal_model": false,
+          "experimental": true,
+          "tiling": "halo cropped, CPU output assembly; 0 means unbounded full-frame inference",
+          "quality_status": "opt-in; no promotion over bicubic or real-film restoration claim",
+          "backend": "OpenCV DNN",
+          "input_color": "RGB; model operates on Y and bilinearly scales Cr/Cb",
+          "tile_equivalence": "finite receptive-field halo; test permits 1/255 rounding variation"
+        },
+        "frames": 16,
+        "shots": 1,
+        "fps": "24",
+        "source_average_fps": "24",
+        "duration_seconds": 0.6666666666666666,
+        "input_dimensions": [
+          640,
+          360
+        ],
+        "output_dimensions": [
+          1280,
+          720
+        ],
+        "decoded_window_limit": 1,
+        "max_unique_sources": 1,
+        "elapsed_seconds": 3.864632226000026,
+        "processing_fps": 4.140109346591132,
+        "audio": "none in source",
+        "source_audio_tracks": 0,
+        "output_audio_tracks": 0,
+        "audio_timeline": "source timestamps minus first video timestamp; early samples trimmed, late tracks silence-padded",
+        "source_video_start_seconds": 0.0,
+        "timeline": "first video presentation normalized to zero, then explicit CFR; context uses this frame timeline",
+        "encoding": {
+          "container": "mkv",
+          "video_codec": "ffv1",
+          "pixel_format": "bgr0",
+          "lossless_rgb": true,
+          "crf": null,
+          "color": {
+            "matrix": "rgb",
+            "transfer": "bt709",
+            "primaries": "bt709",
+            "range": "pc",
+            "assumed_missing_tags": [
+              "color_transfer",
+              "color_primaries"
+            ]
+          }
+        },
+        "limitations": [
+          "automatic cuts are heuristic; provide explicit cuts for fades or missed transitions",
+          "SDR 8-bit nonlinear RGB; HDR, wide gamut and interlaced sources require preprocessing",
+          "subtitles, attachments and chapters are not copied",
+          "CFR normalization may duplicate/drop VFR source frames",
+          "scene descriptions are supplied metadata, not neural scene understanding",
+          "neural options are single-frame models; temporal quality needs held-out validation",
+          "source frame support and disagreement are not calibrated uncertainty"
+        ],
+        "versions": {
+          "python": "3.12.16",
+          "numpy": "2.3.5",
+          "opencv": "4.14.0",
+          "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+        }
+      }
+    },
+    {
+      "clip_id": "tos-060",
+      "source_group": "blender-tears-of-steel-2012",
+      "method": "realesrgan-x2plus",
+      "profile_path": "data/validation-tos/tos-060-realesrgan-x2plus.profile.json",
+      "profile_sha256": "e59290609ffd2dd6383cad5c880b7324a4754b336c4163ccb454a7de453e6809",
+      "restoration_report_path": "data/validation-tos/tos-060-realesrgan-x2plus.report.json",
+      "profile": {
+        "schema_version": 1,
+        "status": "completed",
+        "scope": "One actual end-to-end run including model load, decode, restoration and encode; no quality claim",
+        "method": "realesrgan-x2plus",
+        "device": "cpu",
+        "source_sha256": "4fd20631c129cc76a0c83c879d685dc2504ebcad4eabeeca964d30bff398bae4",
+        "output_sha256": "0fe29dc6918efb3a4fefa4a948d631929a2fe7b87a471e0b198c7323fe146546",
+        "restoration_report_sha256": "e94a6eb2bab7fd437f387714e75d399a42391c6e0101890df6f73211af754b93",
+        "frames": 16,
+        "input_dimensions": [
+          640,
+          360
+        ],
+        "output_dimensions": [
+          1280,
+          720
+        ],
+        "elapsed_seconds": 329.500583659,
+        "end_to_end_frames_per_second": 0.04855833583760323,
+        "rss": {
+          "self_peak_rss_bytes": 523857920,
+          "child_max_rss_bytes": 523857920,
+          "scope": "Process-lifetime high-water RSS; child maximum is not simultaneous aggregate RAM"
+        },
+        "cuda": null,
+        "allocator_budget_passed": null,
+        "python": "3.12.16",
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "model": {
+          "model_id": "realesrgan-x2plus",
+          "filename": "RealESRGAN_x2plus.pth",
+          "sha256": "49fafd45f8fd7aa8d31ab2a22d14d91b536c34494a5cfe31eb5d89c2fa266abb",
+          "size_bytes": 67061725,
+          "url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.1/RealESRGAN_x2plus.pth",
+          "upstream": "https://github.com/xinntao/Real-ESRGAN",
+          "license": "BSD-3-Clause (Real-ESRGAN); Apache-2.0 (BasicSR architecture)",
+          "architecture": "RRDBNet x2; 23 blocks, 64 features, 32 growth channels; params_ema",
+          "scale": 2,
+          "device": "cpu",
+          "precision": "fp32",
+          "tile": 128,
+          "halo": 32,
+          "temporal_model": false,
+          "experimental": true,
+          "tiling": "halo cropped, CPU output assembly; 0 means unbounded full-frame inference",
+          "quality_status": "opt-in; no promotion over bicubic or real-film restoration claim",
+          "backend": "PyTorch",
+          "torch_version": "2.15.0+cpu",
+          "input_color": "RGB normalized to [0,1]",
+          "tile_equivalence": "approximate: finite halo can differ from full-frame RRDB inference"
+        }
+      },
+      "restoration_report": {
+        "schema_version": 2,
+        "method": "realesrgan-x2plus",
+        "experimental": true,
+        "scope": "Executable SDR 2x restoration; model predictions are not proof of recovered detail",
+        "input_sha256": "4fd20631c129cc76a0c83c879d685dc2504ebcad4eabeeca964d30bff398bae4",
+        "output_sha256": "0fe29dc6918efb3a4fefa4a948d631929a2fe7b87a471e0b198c7323fe146546",
+        "trace_sha256": "8dc11f9e095df066a2c81d826317505574072ac0565e8b5813fd92493f1af139",
+        "config": {
+          "radius": 2,
+          "tile": 128,
+          "photometric_sigma": 0.055,
+          "cycle_sigma": 0.8,
+          "max_exposure_offset": 0.06
+        },
+        "context": {},
+        "model": {
+          "model_id": "realesrgan-x2plus",
+          "filename": "RealESRGAN_x2plus.pth",
+          "sha256": "49fafd45f8fd7aa8d31ab2a22d14d91b536c34494a5cfe31eb5d89c2fa266abb",
+          "size_bytes": 67061725,
+          "url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.1/RealESRGAN_x2plus.pth",
+          "upstream": "https://github.com/xinntao/Real-ESRGAN",
+          "license": "BSD-3-Clause (Real-ESRGAN); Apache-2.0 (BasicSR architecture)",
+          "architecture": "RRDBNet x2; 23 blocks, 64 features, 32 growth channels; params_ema",
+          "scale": 2,
+          "device": "cpu",
+          "precision": "fp32",
+          "tile": 128,
+          "halo": 32,
+          "temporal_model": false,
+          "experimental": true,
+          "tiling": "halo cropped, CPU output assembly; 0 means unbounded full-frame inference",
+          "quality_status": "opt-in; no promotion over bicubic or real-film restoration claim",
+          "backend": "PyTorch",
+          "torch_version": "2.15.0+cpu",
+          "input_color": "RGB normalized to [0,1]",
+          "tile_equivalence": "approximate: finite halo can differ from full-frame RRDB inference"
+        },
+        "frames": 16,
+        "shots": 1,
+        "fps": "24",
+        "source_average_fps": "24",
+        "duration_seconds": 0.6666666666666666,
+        "input_dimensions": [
+          640,
+          360
+        ],
+        "output_dimensions": [
+          1280,
+          720
+        ],
+        "decoded_window_limit": 1,
+        "max_unique_sources": 1,
+        "elapsed_seconds": 328.28588121200005,
+        "processing_fps": 0.04873800828999874,
+        "audio": "none in source",
+        "source_audio_tracks": 0,
+        "output_audio_tracks": 0,
+        "audio_timeline": "source timestamps minus first video timestamp; early samples trimmed, late tracks silence-padded",
+        "source_video_start_seconds": 0.0,
+        "timeline": "first video presentation normalized to zero, then explicit CFR; context uses this frame timeline",
+        "encoding": {
+          "container": "mkv",
+          "video_codec": "ffv1",
+          "pixel_format": "bgr0",
+          "lossless_rgb": true,
+          "crf": null,
+          "color": {
+            "matrix": "rgb",
+            "transfer": "bt709",
+            "primaries": "bt709",
+            "range": "pc",
+            "assumed_missing_tags": [
+              "color_transfer",
+              "color_primaries"
+            ]
+          }
+        },
+        "limitations": [
+          "automatic cuts are heuristic; provide explicit cuts for fades or missed transitions",
+          "SDR 8-bit nonlinear RGB; HDR, wide gamut and interlaced sources require preprocessing",
+          "subtitles, attachments and chapters are not copied",
+          "CFR normalization may duplicate/drop VFR source frames",
+          "scene descriptions are supplied metadata, not neural scene understanding",
+          "neural options are single-frame models; temporal quality needs held-out validation",
+          "source frame support and disagreement are not calibrated uncertainty"
+        ],
+        "versions": {
+          "python": "3.12.16",
+          "numpy": "2.3.5",
+          "opencv": "4.14.0",
+          "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+        }
+      }
+    },
+    {
+      "clip_id": "tos-195",
+      "source_group": "blender-tears-of-steel-2012",
+      "method": "realesrgan-x2plus",
+      "profile_path": "data/validation-tos/tos-195-realesrgan-x2plus.profile.json",
+      "profile_sha256": "da9b0d3ee142238f58ce1b17d448f22e7246237098576ac3babfea4be13e6488",
+      "restoration_report_path": "data/validation-tos/tos-195-realesrgan-x2plus.report.json",
+      "profile": {
+        "schema_version": 1,
+        "status": "completed",
+        "scope": "One actual end-to-end run including model load, decode, restoration and encode; no quality claim",
+        "method": "realesrgan-x2plus",
+        "device": "cpu",
+        "source_sha256": "463b89ed09fdc53922bf6b51a11cb35b382e4190e5cbd634b74b7b3445630379",
+        "output_sha256": "a23fdd55daeb1d483a0d30c2fccbedb8cad21c0afceab9b9dad55de77cededcc",
+        "restoration_report_sha256": "ce35ea23503bd7954b418733c631f4197adc081ff3d48eedb6866e489e1ba20a",
+        "frames": 16,
+        "input_dimensions": [
+          640,
+          360
+        ],
+        "output_dimensions": [
+          1280,
+          720
+        ],
+        "elapsed_seconds": 323.509581036,
+        "end_to_end_frames_per_second": 0.04945757695571782,
+        "rss": {
+          "self_peak_rss_bytes": 558415872,
+          "child_max_rss_bytes": 558415872,
+          "scope": "Process-lifetime high-water RSS; child maximum is not simultaneous aggregate RAM"
+        },
+        "cuda": null,
+        "allocator_budget_passed": null,
+        "python": "3.12.16",
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "model": {
+          "model_id": "realesrgan-x2plus",
+          "filename": "RealESRGAN_x2plus.pth",
+          "sha256": "49fafd45f8fd7aa8d31ab2a22d14d91b536c34494a5cfe31eb5d89c2fa266abb",
+          "size_bytes": 67061725,
+          "url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.1/RealESRGAN_x2plus.pth",
+          "upstream": "https://github.com/xinntao/Real-ESRGAN",
+          "license": "BSD-3-Clause (Real-ESRGAN); Apache-2.0 (BasicSR architecture)",
+          "architecture": "RRDBNet x2; 23 blocks, 64 features, 32 growth channels; params_ema",
+          "scale": 2,
+          "device": "cpu",
+          "precision": "fp32",
+          "tile": 128,
+          "halo": 32,
+          "temporal_model": false,
+          "experimental": true,
+          "tiling": "halo cropped, CPU output assembly; 0 means unbounded full-frame inference",
+          "quality_status": "opt-in; no promotion over bicubic or real-film restoration claim",
+          "backend": "PyTorch",
+          "torch_version": "2.15.0+cpu",
+          "input_color": "RGB normalized to [0,1]",
+          "tile_equivalence": "approximate: finite halo can differ from full-frame RRDB inference"
+        }
+      },
+      "restoration_report": {
+        "schema_version": 2,
+        "method": "realesrgan-x2plus",
+        "experimental": true,
+        "scope": "Executable SDR 2x restoration; model predictions are not proof of recovered detail",
+        "input_sha256": "463b89ed09fdc53922bf6b51a11cb35b382e4190e5cbd634b74b7b3445630379",
+        "output_sha256": "a23fdd55daeb1d483a0d30c2fccbedb8cad21c0afceab9b9dad55de77cededcc",
+        "trace_sha256": "cd653d02744bb9265ac28978373c41bc82b01529843d9e2e6d4e655e36a94a53",
+        "config": {
+          "radius": 2,
+          "tile": 128,
+          "photometric_sigma": 0.055,
+          "cycle_sigma": 0.8,
+          "max_exposure_offset": 0.06
+        },
+        "context": {},
+        "model": {
+          "model_id": "realesrgan-x2plus",
+          "filename": "RealESRGAN_x2plus.pth",
+          "sha256": "49fafd45f8fd7aa8d31ab2a22d14d91b536c34494a5cfe31eb5d89c2fa266abb",
+          "size_bytes": 67061725,
+          "url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.1/RealESRGAN_x2plus.pth",
+          "upstream": "https://github.com/xinntao/Real-ESRGAN",
+          "license": "BSD-3-Clause (Real-ESRGAN); Apache-2.0 (BasicSR architecture)",
+          "architecture": "RRDBNet x2; 23 blocks, 64 features, 32 growth channels; params_ema",
+          "scale": 2,
+          "device": "cpu",
+          "precision": "fp32",
+          "tile": 128,
+          "halo": 32,
+          "temporal_model": false,
+          "experimental": true,
+          "tiling": "halo cropped, CPU output assembly; 0 means unbounded full-frame inference",
+          "quality_status": "opt-in; no promotion over bicubic or real-film restoration claim",
+          "backend": "PyTorch",
+          "torch_version": "2.15.0+cpu",
+          "input_color": "RGB normalized to [0,1]",
+          "tile_equivalence": "approximate: finite halo can differ from full-frame RRDB inference"
+        },
+        "frames": 16,
+        "shots": 1,
+        "fps": "24",
+        "source_average_fps": "24",
+        "duration_seconds": 0.6666666666666666,
+        "input_dimensions": [
+          640,
+          360
+        ],
+        "output_dimensions": [
+          1280,
+          720
+        ],
+        "decoded_window_limit": 1,
+        "max_unique_sources": 1,
+        "elapsed_seconds": 323.0638803769999,
+        "processing_fps": 0.04952580889367383,
+        "audio": "none in source",
+        "source_audio_tracks": 0,
+        "output_audio_tracks": 0,
+        "audio_timeline": "source timestamps minus first video timestamp; early samples trimmed, late tracks silence-padded",
+        "source_video_start_seconds": 0.0,
+        "timeline": "first video presentation normalized to zero, then explicit CFR; context uses this frame timeline",
+        "encoding": {
+          "container": "mkv",
+          "video_codec": "ffv1",
+          "pixel_format": "bgr0",
+          "lossless_rgb": true,
+          "crf": null,
+          "color": {
+            "matrix": "rgb",
+            "transfer": "bt709",
+            "primaries": "bt709",
+            "range": "pc",
+            "assumed_missing_tags": [
+              "color_transfer",
+              "color_primaries"
+            ]
+          }
+        },
+        "limitations": [
+          "automatic cuts are heuristic; provide explicit cuts for fades or missed transitions",
+          "SDR 8-bit nonlinear RGB; HDR, wide gamut and interlaced sources require preprocessing",
+          "subtitles, attachments and chapters are not copied",
+          "CFR normalization may duplicate/drop VFR source frames",
+          "scene descriptions are supplied metadata, not neural scene understanding",
+          "neural options are single-frame models; temporal quality needs held-out validation",
+          "source frame support and disagreement are not calibrated uncertainty"
+        ],
+        "versions": {
+          "python": "3.12.16",
+          "numpy": "2.3.5",
+          "opencv": "4.14.0",
+          "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+        }
+      }
+    },
+    {
+      "clip_id": "tos-345",
+      "source_group": "blender-tears-of-steel-2012",
+      "method": "realesrgan-x2plus",
+      "profile_path": "data/validation-tos/tos-345-realesrgan-x2plus.profile.json",
+      "profile_sha256": "6331d9bbeb1fd8e0e8cecd956ee813ccbffa4e0a9c320ab4957c0e12b3a6256d",
+      "restoration_report_path": "data/validation-tos/tos-345-realesrgan-x2plus.report.json",
+      "profile": {
+        "schema_version": 1,
+        "status": "completed",
+        "scope": "One actual end-to-end run including model load, decode, restoration and encode; no quality claim",
+        "method": "realesrgan-x2plus",
+        "device": "cpu",
+        "source_sha256": "eb493bcd6b03db419d6abaa8172eac15f7b9c4ba46b3bef528a184bac0670701",
+        "output_sha256": "dc5ace14c6c249da81365121c94ef234bda9fdf78d76682303d6f737fc5b8613",
+        "restoration_report_sha256": "73e37d024b150c690f817d0bd8769c71f49964dd993a7b9b503b16e432a9a4b4",
+        "frames": 16,
+        "input_dimensions": [
+          640,
+          360
+        ],
+        "output_dimensions": [
+          1280,
+          720
+        ],
+        "elapsed_seconds": 318.24159583200003,
+        "end_to_end_frames_per_second": 0.05027626875163865,
+        "rss": {
+          "self_peak_rss_bytes": 558596096,
+          "child_max_rss_bytes": 558596096,
+          "scope": "Process-lifetime high-water RSS; child maximum is not simultaneous aggregate RAM"
+        },
+        "cuda": null,
+        "allocator_budget_passed": null,
+        "python": "3.12.16",
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "model": {
+          "model_id": "realesrgan-x2plus",
+          "filename": "RealESRGAN_x2plus.pth",
+          "sha256": "49fafd45f8fd7aa8d31ab2a22d14d91b536c34494a5cfe31eb5d89c2fa266abb",
+          "size_bytes": 67061725,
+          "url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.1/RealESRGAN_x2plus.pth",
+          "upstream": "https://github.com/xinntao/Real-ESRGAN",
+          "license": "BSD-3-Clause (Real-ESRGAN); Apache-2.0 (BasicSR architecture)",
+          "architecture": "RRDBNet x2; 23 blocks, 64 features, 32 growth channels; params_ema",
+          "scale": 2,
+          "device": "cpu",
+          "precision": "fp32",
+          "tile": 128,
+          "halo": 32,
+          "temporal_model": false,
+          "experimental": true,
+          "tiling": "halo cropped, CPU output assembly; 0 means unbounded full-frame inference",
+          "quality_status": "opt-in; no promotion over bicubic or real-film restoration claim",
+          "backend": "PyTorch",
+          "torch_version": "2.15.0+cpu",
+          "input_color": "RGB normalized to [0,1]",
+          "tile_equivalence": "approximate: finite halo can differ from full-frame RRDB inference"
+        }
+      },
+      "restoration_report": {
+        "schema_version": 2,
+        "method": "realesrgan-x2plus",
+        "experimental": true,
+        "scope": "Executable SDR 2x restoration; model predictions are not proof of recovered detail",
+        "input_sha256": "eb493bcd6b03db419d6abaa8172eac15f7b9c4ba46b3bef528a184bac0670701",
+        "output_sha256": "dc5ace14c6c249da81365121c94ef234bda9fdf78d76682303d6f737fc5b8613",
+        "trace_sha256": "31a5b711861f538cb67a56fa056a139829cb4dd40ce3267db766a00486dcc0ff",
+        "config": {
+          "radius": 2,
+          "tile": 128,
+          "photometric_sigma": 0.055,
+          "cycle_sigma": 0.8,
+          "max_exposure_offset": 0.06
+        },
+        "context": {},
+        "model": {
+          "model_id": "realesrgan-x2plus",
+          "filename": "RealESRGAN_x2plus.pth",
+          "sha256": "49fafd45f8fd7aa8d31ab2a22d14d91b536c34494a5cfe31eb5d89c2fa266abb",
+          "size_bytes": 67061725,
+          "url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.1/RealESRGAN_x2plus.pth",
+          "upstream": "https://github.com/xinntao/Real-ESRGAN",
+          "license": "BSD-3-Clause (Real-ESRGAN); Apache-2.0 (BasicSR architecture)",
+          "architecture": "RRDBNet x2; 23 blocks, 64 features, 32 growth channels; params_ema",
+          "scale": 2,
+          "device": "cpu",
+          "precision": "fp32",
+          "tile": 128,
+          "halo": 32,
+          "temporal_model": false,
+          "experimental": true,
+          "tiling": "halo cropped, CPU output assembly; 0 means unbounded full-frame inference",
+          "quality_status": "opt-in; no promotion over bicubic or real-film restoration claim",
+          "backend": "PyTorch",
+          "torch_version": "2.15.0+cpu",
+          "input_color": "RGB normalized to [0,1]",
+          "tile_equivalence": "approximate: finite halo can differ from full-frame RRDB inference"
+        },
+        "frames": 16,
+        "shots": 1,
+        "fps": "24",
+        "source_average_fps": "24",
+        "duration_seconds": 0.6666666666666666,
+        "input_dimensions": [
+          640,
+          360
+        ],
+        "output_dimensions": [
+          1280,
+          720
+        ],
+        "decoded_window_limit": 1,
+        "max_unique_sources": 1,
+        "elapsed_seconds": 317.74135294999996,
+        "processing_fps": 0.050355422268620394,
+        "audio": "none in source",
+        "source_audio_tracks": 0,
+        "output_audio_tracks": 0,
+        "audio_timeline": "source timestamps minus first video timestamp; early samples trimmed, late tracks silence-padded",
+        "source_video_start_seconds": 0.0,
+        "timeline": "first video presentation normalized to zero, then explicit CFR; context uses this frame timeline",
+        "encoding": {
+          "container": "mkv",
+          "video_codec": "ffv1",
+          "pixel_format": "bgr0",
+          "lossless_rgb": true,
+          "crf": null,
+          "color": {
+            "matrix": "rgb",
+            "transfer": "bt709",
+            "primaries": "bt709",
+            "range": "pc",
+            "assumed_missing_tags": [
+              "color_transfer",
+              "color_primaries"
+            ]
+          }
+        },
+        "limitations": [
+          "automatic cuts are heuristic; provide explicit cuts for fades or missed transitions",
+          "SDR 8-bit nonlinear RGB; HDR, wide gamut and interlaced sources require preprocessing",
+          "subtitles, attachments and chapters are not copied",
+          "CFR normalization may duplicate/drop VFR source frames",
+          "scene descriptions are supplied metadata, not neural scene understanding",
+          "neural options are single-frame models; temporal quality needs held-out validation",
+          "source frame support and disagreement are not calibrated uncertainty"
+        ],
+        "versions": {
+          "python": "3.12.16",
+          "numpy": "2.3.5",
+          "opencv": "4.14.0",
+          "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+        }
+      }
+    }
+  ]
+}
