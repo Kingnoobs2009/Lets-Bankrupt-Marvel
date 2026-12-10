@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "profile_name": "provisional-32gib",
+  "status": "configuration_only_not_a_measured_gpu_result",
+  "hardware_note": "The target GPU was described provisionally as RTX 6000 with a 32 GiB budget. Detect the actual GPU and available VRAM before execution.",
+  "method": "realesrgan-x2plus",
+  "device": "cuda",
+  "precision": "fp32",
+  "tile": 128,
+  "halo": 32,
+  "radius": 2,
+  "vram_budget_gib": 32,
+  "notes": [
+    "Single-frame neural upscaling; this profile does not activate a trained video or scene-memory model.",
+    "Tiling bounds accelerator working tiles, not total decoded-frame or output host memory.",
+    "Run cinemarestore profile on representative footage; record actual CUDA peaks and end-to-end speed.",
+    "Allocator peaks exclude driver/context and other processes, so leave additional headroom.",
+    "A successful profile does not demonstrate recovered detail or temporal quality."
+  ]
+}

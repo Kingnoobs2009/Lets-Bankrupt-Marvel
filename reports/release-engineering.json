@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "measured_on": "2026-12-10",
+  "scope": "current CPU engineering validation before remote CI; separate from image-quality and GPU acceptance",
+  "engineering_passed": true,
+  "experimental_synthetic_promotion_passed": false,
+  "unit_test_summary": "----------------------------------------------------------------------\nRan 65 tests in 18.333s\n\nOK",
+  "checks": [
+    {
+      "name": "doctor",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 1.977669264999804
+    },
+    {
+      "name": "unit-integration",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 19.42934249300015
+    },
+    {
+      "name": "motion-controls",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 0.38034082200010744
+    },
+    {
+      "name": "phase-control",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 1.6406980220001515
+    },
+    {
+      "name": "experimental-quality",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 2.680432627999835
+    }
+  ],
+  "actual_neural_weights_present": [
+    "fsrcnn-x2",
+    "realesrgan-x2plus",
+    "basicvsr-reds4-x2"
+  ],
+  "gpu_tested": false,
+  "python": "3.12.16",
+  "note": "unit tests include actual registered pretrained CPU checkpoints; current source fingerprint is recorded separately"
+}

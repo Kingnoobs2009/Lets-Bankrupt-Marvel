@@ -4,6 +4,7 @@ This baseline denoises aligned evidence before bicubic 2x resizing. It does
 not claim recovery of missing frequencies, semantic recognition or deblurring.
 """
 from collections import deque
+import copy
 from dataclasses import dataclass
 import hashlib
 import operator
@@ -12,6 +13,11 @@ import cv2
 import numpy as np
 
 from neural.plvr_evidence import fuse_tiled
+
+SPATIAL_MODELS = ('fsrcnn-x2', 'realesrgan-x2plus')
+TEMPORAL_MODELS = ('basicvsr-reds4-x2',)
+NEURAL_METHODS = SPATIAL_MODELS + TEMPORAL_MODELS
+METHODS = ('bicubic', 'scene-fusion') + NEURAL_METHODS
 
 
 @dataclass(frozen=True)
@@ -23,9 +29,9 @@ class Config:
     max_exposure_offset: float = .06
 
     def __post_init__(self):
-        if not 0 <= operator.index(self.radius) <= 9:
+        if isinstance(self.radius, bool) or not 0 <= operator.index(self.radius) <= 9:
             raise ValueError('radius must be an integer from 0 to 9')
-        if operator.index(self.tile) < 1:
+        if isinstance(self.tile, bool) or operator.index(self.tile) < 1:
             raise ValueError('tile must be a positive integer')
         for value in (self.photometric_sigma, self.cycle_sigma):
             if not np.isfinite(value) or value <= 0:
@@ -58,7 +64,7 @@ def validate_context(context):
         if not isinstance(segment.get('description', ''), str):
             raise ValueError('description must be text')
         end = stop
-    return context
+    return copy.deepcopy(context)
 
 
 def scene_at(index, context):
@@ -144,28 +150,56 @@ def restore_window(frames, anchor, frame_indices, config=Config()):
     }
 
 
-def restore_stream(frames, *, config=Config(), context=None, method='scene-fusion'):
+def restore_stream(frames, *, config=Config(), context=None, method='scene-fusion', enhancer=None):
     """Yield (RGB output, provenance) with at most 2*radius+1 source frames.
 
     Adjacent frames are segmented before restoration. Matching semantic scene
     labels never permit evidence to cross a cut. No recursive restored history
     is used, avoiding unbounded drift and repeated interpolation of history.
     """
-    context = validate_context(context or {})
-    if method not in ('bicubic', 'scene-fusion'):
+    context = validate_context({} if context is None else context)
+    neural_method = method in NEURAL_METHODS
+    temporal_method = method in TEMPORAL_MODELS
+    if method not in METHODS:
         raise ValueError('unknown restoration method')
+    if neural_method != (enhancer is not None):
+        raise ValueError('neural methods require exactly one verified enhancer')
+    if temporal_method and config.radius > 2:
+        raise ValueError('the validated temporal backend accepts radius 0..2 (at most five frames)')
     cuts = set(context.get('cuts', []))
     boundaries = {s[k] for s in context.get('segments', []) for k in ('start_frame', 'end_frame')}
     queue, shot, next_output, shape, previous = deque(), 0, 0, None, None
+    last_emitted_shot = None
+    # Single-frame models need no lookahead or decoded history. This does not
+    # turn their spatial prediction into temporally conditioned reconstruction.
+    radius = config.radius if method == 'scene-fusion' or temporal_method else 0
 
     def emit(index):
+        nonlocal last_emitted_shot
         center = next(item for item in queue if item[0] == index)
         chosen = [item for item in queue if item[2] == center[2] and abs(item[0] - index) <= config.radius]
-        if method == 'bicubic':
+        if method == 'bicubic' or method in SPATIAL_MODELS:
             chosen = [center]
         local = next(i for i, item in enumerate(chosen) if item[0] == index)
-        result, diagnostics = restore_window([item[1] for item in chosen], local,
-                                             [item[0] for item in chosen], config)
+        if neural_method:
+            if center[2] != last_emitted_shot:
+                enhancer.reset()
+            if temporal_method:
+                result = enhancer.enhance_window(np.stack([item[1] for item in chosen]), local)
+            else:
+                result = enhancer.enhance(center[1])
+            h, w = center[1].shape[:2]
+            if not isinstance(result, np.ndarray) or result.dtype != np.uint8 or result.shape != (2*h, 2*w, 3):
+                raise ValueError('enhancer must return uint8 RGB at exactly 2x input dimensions')
+            diagnostics = {'source_frames': [item[0] for item in chosen],
+                           'effective_samples_mean': None if temporal_method else 1.,
+                           'uncertainty_calibrated': False, 'neural_model': method,
+                           'temporal_model': temporal_method,
+                           'support_note': 'input frame support is not independent evidence or calibrated confidence'}
+        else:
+            result, diagnostics = restore_window([item[1] for item in chosen], local,
+                                                 [item[0] for item in chosen], config)
+        last_emitted_shot = center[2]
         scene, description = scene_at(index, context)
         diagnostics.update(frame_index=index, shot_id=center[2], scene_id=scene,
                            description=description, source_sha256=hashlib.sha256(center[1].tobytes()).hexdigest())
@@ -182,13 +216,13 @@ def restore_stream(frames, *, config=Config(), context=None, method='scene-fusio
             shot += 1
         queue.append((index, frame.copy(), shot))
         previous = queue[-1][1]
-        if index >= config.radius:
+        if index >= radius:
             yield emit(next_output)
             next_output += 1
-            while queue and queue[0][0] < next_output - config.radius:
+            while queue and queue[0][0] < next_output - radius:
                 queue.popleft()
     while queue and next_output <= queue[-1][0]:
         yield emit(next_output)
         next_output += 1
-        while queue and queue[0][0] < next_output - config.radius:
+        while queue and queue[0][0] < next_output - radius:
             queue.popleft()

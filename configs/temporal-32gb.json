@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "profile_name": "provisional-temporal-32gib",
+  "status": "configuration_only_not_a_measured_gpu_result",
+  "hardware_note": "The target GPU was described provisionally as RTX 6000 with a 32 GiB budget. Detect the actual GPU and available VRAM before execution.",
+  "method": "basicvsr-reds4-x2",
+  "device": "cuda",
+  "precision": "fp32",
+  "tile": 128,
+  "halo": 32,
+  "radius": 2,
+  "vram_budget_gib": 32,
+  "notes": [
+    "Pretrained BasicVSR v1, at most5 shot-isolated source frames; not BasicVSR++ or a custom CinemaRestore model.",
+    "Native4x output is area-averaged to2x before quantization.",
+    "FP32 only. Tiled flow and short windows differ from full-frame/full-shot upstream inference.",
+    "Configuration only; run on the actual GPU to record allocated/reserved memory and end-to-end speed.",
+    "32GiB is provisional; leave driver/context and other-process headroom."
+  ]
+}

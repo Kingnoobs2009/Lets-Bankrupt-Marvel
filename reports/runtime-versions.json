@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "measured_on": "2026-12-10",
+  "python": "3.12.16",
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "opencv-python-headless": "4.14.0.94",
+    "torch": "2.15.0+cpu",
+    "setuptools": "84.2.1"
+  },
+  "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "cuda_available": false,
+  "scope": "versions observed in the CPU validation environment; not a lockfile or GPU benchmark"
+}

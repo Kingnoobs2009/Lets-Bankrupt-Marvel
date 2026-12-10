@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "created_on": "2026-12-10",
+  "scope": "Silent compressed viewing comparison; not an input to quantitative evaluation",
+  "output_filename": "CinemaRestore-v0.2-comparison.mp4",
+  "file_size_bytes": 4844349,
+  "sha256": "74b9a2832a461caa1254bd25e14729994babcee891165e6ffd1695fdd5109273",
+  "width": 1280,
+  "height": 960,
+  "fps": "6/1",
+  "encoded_frames": 96,
+  "duration_seconds": 16.0,
+  "codec": "h264",
+  "audio_streams": 0,
+  "source_frames": 48,
+  "clips": [
+    "tos-060",
+    "tos-195",
+    "tos-345"
+  ],
+  "source_groups": 1,
+  "panel_order": [
+    "reference",
+    "bicubic",
+    "fsrcnn-x2",
+    "realesrgan-x2plus"
+  ],
+  "crop_xywh": [
+    320,
+    180,
+    640,
+    360
+  ],
+  "crop_sampling": "direct copy at 1:1 output pixels before final H264 encoding",
+  "source_fps": 24,
+  "playback_speed": 0.25,
+  "frame_interpolation": false,
+  "intro_seconds": 2,
+  "credits_seconds": 6,
+  "crf": 14,
+  "input_provenance": "reports/validation-tos-provenance.json",
+  "metric_reports": [
+    "reports/open-footage-fsrcnn-quality.json",
+    "reports/open-footage-realesrgan-quality.json"
+  ],
+  "renderer": "benchmark/render_comparison.py",
+  "renderer_sha256": "2e48337cdcad9b5bd4a09534700724d36cfe03d8be033e1d5560f0e809f33962",
+  "reproduction_command": "python benchmark/render_comparison.py reports/local-tos/CinemaRestore-v0.2-comparison.mp4 --data-dir data/validation-tos",
+  "attribution_metadata_verified": true,
+  "encoded_geometry_timing_audio_verified": true,
+  "poster_qa": "Every panel of the pre-encode first-frame poster exactly equals its source crop; layout visually inspected.",
+  "metadata": {
+    "major_brand": "isom",
+    "minor_version": "512",
+    "compatible_brands": "isomiso2avc1mp41",
+    "title": "CinemaRestore - Tears of Steel fixed-crop comparison",
+    "artist": "Tears of Steel (2012) \u2014 (CC) Blender Foundation | mango.blender.org; directed by Ian Hubert",
+    "copyright": "Tears of Steel (2012): (CC) Blender Foundation | mango.blender.org",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "source_url": "https://download.blender.org/demo/movies/ToS/tears_of_steel_720p.mov",
+    "description": "One film, 3 short excerpts, 48 original source frames. Controlled 2x area downsampling of the compressed 1280x534 live-action/VFX release. 1280x720 reference/output canvases; identical center crop x=320,y=180,w=640,h=360 shown at1:1 pixels. 24fps source played at6fps (0.25x), no interpolation, no audio. Changes: extracts, letterbox, downsampling, model reconstruction, crops, slowed playback and H.264 viewing encode. Not full cinema restoration; no crop quality scores; no filmmaker endorsement.",
+    "comment": "Source and full filmmaker credits: https://mango.blender.org/about/",
+    "encoder": "Lavf61.7.103"
+  }
+}

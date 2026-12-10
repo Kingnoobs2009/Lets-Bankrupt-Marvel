@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "source_commit": "0a560bba9b79ebe78574e1d4cbbdd0e798e63568",
+  "source_hashes": {
+    "mmagic/models/editors/basicvsr/basicvsr_net.py": "fbe7f1c5add38df66458a54ed4d6f1da9ef623708705a97e026a72453f9ec8a0",
+    "mmagic/models/utils/flow_warp.py": "f87e93eb830818a80572a7c2b492150a42b1e9eb9a2cd7deecba2abdbacf18fa",
+    "mmagic/models/archs/sr_backbone.py": "ad0ca58da2093bc14f00afc64825631c0fabb1d12431f93ebe0cd4be9c2b7a51",
+    "mmagic/models/archs/upsample.py": "32201c70d3857c03e0d3ba10ad0f9c4ab75a6e81e7b812283aeb98b7e88b2d52"
+  },
+  "checkpoint_sha256": "0e59967787d309cee4f126c38e08ec644ca35933430996a7014954a45e373a31",
+  "state_tensor_count": 316,
+  "scope": "original native 4x forward parity on two small CPU inputs; not temporal-window quality or GPU validation",
+  "wrappers": "original forward methods; no-norm Conv/ReLU wrapper and framework-free BaseModule; training initialization omitted before strict weight load",
+  "torch_version": "2.15.0+cpu",
+  "precision": "fp32",
+  "device": "cpu",
+  "threads": 2,
+  "cases": [
+    {
+      "case": "three_independent_frames",
+      "input_shape": [
+        1,
+        3,
+        3,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        3,
+        3,
+        256,
+        256
+      ],
+      "max_absolute_float32_error": 0.0,
+      "seconds": 3.2824179379999805
+    },
+    {
+      "case": "four_mirror_extended_frames",
+      "input_shape": [
+        1,
+        4,
+        3,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        4,
+        3,
+        256,
+        256
+      ],
+      "max_absolute_float32_error": 0.0,
+      "seconds": 3.0217090570000664
+    }
+  ],
+  "passed": true
+}
