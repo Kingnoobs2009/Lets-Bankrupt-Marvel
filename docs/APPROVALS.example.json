@@ -1,0 +1,12 @@
+{
+  "approvals": [
+    {
+      "source_id": "commons:REPLACE_WITH_REVIEWED_SOURCE_PAGE_ID",
+      "license_id": "CC0-1.0",
+      "reviewer": "REPLACE_WITH_REVIEWER_ID",
+      "rights_checked": false,
+      "people_voice_checked": false,
+      "training_use_ok": false
+    }
+  ]
+}
