@@ -180,7 +180,8 @@ class PoliteClient:
 
 
 def strip_markup(value):
-    text = re.sub(r'<[^>]+>', ' ', str(value or ''))    return re.sub(r'\s+', ' ', html.unescape(text)).strip()[:600]
+    text = re.sub(r'<[^>]+>', ' ', str(value or ''))
+    return re.sub(r'\s+', ' ', html.unescape(text)).strip()[:600]
 
 
 def license_id(url: str, label=''):
