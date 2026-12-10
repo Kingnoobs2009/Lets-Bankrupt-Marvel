@@ -184,7 +184,8 @@ def _predict_tiled(model,frames,*,device,tile=160,halo=8):
                 xa=max(0,x-halo); xb=min(w,x2+halo)
                 sample=np.stack([f[ya:yb,xa:xb] for f in frames])
                 t=torch.from_numpy(np.ascontiguousarray(sample)).permute(3,0,1,2).unsqueeze(0)
-                t=t.to(device=device,dtype=torch.float32)/255.                patch=model(t)[0].permute(1,2,0).cpu().numpy()
+                t=t.to(device=device,dtype=torch.float32)/255.
+                patch=model(t)[0].permute(1,2,0).cpu().numpy()
                 patch=patch[(y-ya):(y2-ya),(x-xa):(x2-xa)]
                 output[y:y2,x:x2]=np.clip(np.rint(patch*255),0,255).astype('uint8')
     return output
