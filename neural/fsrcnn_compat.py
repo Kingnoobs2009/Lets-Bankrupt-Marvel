@@ -45,13 +45,21 @@ def shuffle(x,s):
     h,w=x.shape[2:];return x[0].reshape(s,s,h,w).transpose(2,0,3,1).reshape(h*s,w*s)
 class FSRCNN:
     def __init__(self,path,scale):
+        if scale not in HASHES:raise ValueError('unsupported FSRCNN scale')
         self.factor=scale;b=Path(path).read_bytes();self.weight_hash=hashlib.sha256(b).hexdigest()
         if self.weight_hash!=HASHES[scale]:raise ValueError('unexpected weights')
+        if not hasattr(cv2.dnn,'readNetFromTensorflow'):
+            raise RuntimeError('FSRCNN needs OpenCV 4.x TensorFlow importer; install opencv-python-headless>=4.8,<5')
         self.backend='OpenCV DNN conv8 + explicit TF depth-to-space'
         self.bias=final_bias(b)
         self.net=cv2.dnn.readNetFromTensorflow(np.frombuffer(trim(b),np.uint8))
+        self.net.setPreferableBackend(cv2.dnn.DNN_BACKEND_OPENCV)
+        self.net.setPreferableTarget(cv2.dnn.DNN_TARGET_CPU)
         self.flow_engine=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM);self.flow_engine.setFinestScale(0)
     def enhance(self,rgb):
+        rgb=np.asarray(rgb)
+        if rgb.dtype!=np.uint8 or rgb.ndim!=3 or rgb.shape[-1]!=3 or min(rgb.shape[:2])<1:
+            raise ValueError('expected nonempty uint8 RGB input')
         ycc=cv2.cvtColor(rgb.astype(np.float32)/255,cv2.COLOR_RGB2YCrCb)
         self.net.setInput(np.ascontiguousarray(ycc[:,:,0][None,None]))
         y=shuffle(self.net.forward('conv8'),self.factor)+self.bias

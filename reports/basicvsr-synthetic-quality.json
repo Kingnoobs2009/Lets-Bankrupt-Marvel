@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "measured_on": "2026-12-10",
+  "scope": "predeclared subset of existing published synthetic fixtures: 6 clips / 72 frames, 72x48 to 144x96, CPU only",
+  "subset_reason": "declared before observing quality, based on measured small-window CPU cost; clean/noise/cut both seeds all12frames",
+  "not_evaluated": [
+    "blur",
+    "light",
+    "occlusion",
+    "real footage",
+    "720p temporal restoration",
+    "GPU"
+  ],
+  "fixture_role": "fixed regression subset, not unseen held-out footage",
+  "inference_access": "degraded RGB and declared cuts only; reference used only in metrics",
+  "kinds": [
+    "clean",
+    "noise",
+    "cut"
+  ],
+  "seeds": [
+    901,
+    1207
+  ],
+  "methods": [
+    "bicubic",
+    "scene-fusion",
+    "basicvsr-reds4-x2"
+  ],
+  "model": {
+    "model_id": "basicvsr-reds4-x2",
+    "filename": "basicvsr_reds4_20120409-0e599677.pth",
+    "sha256": "0e59967787d309cee4f126c38e08ec644ca35933430996a7014954a45e373a31",
+    "size_bytes": 25229171,
+    "url": "https://download.openmmlab.com/mmediting/restorers/basicvsr/basicvsr_reds4_20120409-0e599677.pth",
+    "upstream": "https://github.com/open-mmlab/mmagic/tree/0a560bba9b79ebe78574e1d4cbbdd0e798e63568/configs/basicvsr",
+    "license": "Apache-2.0 (OpenMMLab MMagic); checkpoint fetched separately",
+    "architecture": "BasicVSR REDS4; SPyNet + 30 residual blocks per direction; native 4x area-reduced to 2x",
+    "scale": 2,
+    "device": "cpu",
+    "precision": "fp32",
+    "tile": 128,
+    "halo": 32,
+    "temporal_model": true,
+    "experimental": true,
+    "tiling": "halo cropped, CPU output assembly; 0 means unbounded full-frame inference",
+    "quality_status": "opt-in; no promotion over bicubic or real-film restoration claim",
+    "backend": "PyTorch BasicVSR/SPyNet",
+    "torch_version": "2.15.0+cpu",
+    "max_window": 5,
+    "native_scale": 4,
+    "output_scale": 2,
+    "scale_conversion": "native 4x float output area-averaged to 2x before uint8 quantization",
+    "source_commit": "0a560bba9b79ebe78574e1d4cbbdd0e798e63568",
+    "source_sha256": "fbe7f1c5add38df66458a54ed4d6f1da9ef623708705a97e026a72453f9ec8a0",
+    "checkpoint_prefix_removed": "generator.",
+    "window_contract": "caller must isolate shot; 1..5 frames; recurrent state resets on every window",
+    "spatial_padding": "patches smaller than 64 pixels are reflection padded and cropped",
+    "tile_equivalence": "approximate: tiled flow and propagation can differ from full-frame inference",
+    "single_frame_policy": "zero-length flow sequence; no duplicated observations",
+    "limitations": [
+      "pretrained on REDS BIx4, not trained for blind cinema restoration or native 2x",
+      "bounded windows differ from full-shot recurrent inference",
+      "no learned semantic scene conditioning or calibrated uncertainty"
+    ]
+  },
+  "radius": 2,
+  "metric_units": "luma[0,1], four-pixel crop; mean per-frame PSNR; temporal consecutive reference error excluding cuts",
+  "means": {
+    "bicubic": {
+      "psnr_db": 29.317638715108234,
+      "ssim": 0.7785821159680685,
+      "temporal_reference_mae": 0.03851021764179071,
+      "high_frequency_mae": 0.07942938804626465
+    },
+    "scene-fusion": {
+      "psnr_db": 29.10344950358073,
+      "ssim": 0.7528919279575348,
+      "temporal_reference_mae": 0.03835491898159186,
+      "high_frequency_mae": 0.08086736251910527
+    },
+    "basicvsr-reds4-x2": {
+      "psnr_db": 29.052274703979492,
+      "ssim": 0.8346347709496816,
+      "temporal_reference_mae": 0.04269924946129322,
+      "high_frequency_mae": 0.09334706018368404
+    }
+  },
+  "candidate_minus_bicubic": {
+    "psnr_db": -0.2653640111287423,
+    "ssim": 0.05605265498161316,
+    "temporal_reference_mae": 0.00418903181950251,
+    "high_frequency_mae": 0.013917672137419387
+  },
+  "rows": [
+    {
+      "kind": "clean",
+      "seed": 901,
+      "frames": 12,
+      "cuts": [],
+      "source_sha256": "5a5faa9ea40b261981e40c5859298d7d961539a0e0bf6a139150a9d672031743",
+      "reference_float32_sha256": "a9957bb12968eb6b84d31ce7c6f8f0b54dd5503bc343d69cb8fd3b6c602de02b",
+      "methods": {
+        "bicubic": {
+          "psnr_db": 29.953222274780273,
+          "ssim": 0.8017229437828064,
+          "temporal_reference_mae": 0.03579803183674812,
+          "high_frequency_mae": 0.07784639298915863
+        },
+        "scene-fusion": {
+          "psnr_db": 29.281511306762695,
+          "ssim": 0.7521918416023254,
+          "temporal_reference_mae": 0.03757786378264427,
+          "high_frequency_mae": 0.08077416568994522
+        },
+        "basicvsr-reds4-x2": {
+          "psnr_db": 30.627687454223633,
+          "ssim": 0.8904209733009338,
+          "temporal_reference_mae": 0.03627031669020653,
+          "high_frequency_mae": 0.0848330557346344
+        }
+      },
+      "seconds": {
+        "bicubic": 0.023594874999957938,
+        "scene-fusion": 0.11628586599999835,
+        "basicvsr-reds4-x2": 26.865149634999966
+      }
+    },
+    {
+      "kind": "clean",
+      "seed": 1207,
+      "frames": 12,
+      "cuts": [],
+      "source_sha256": "5886e93b79d24d816ba9d9841c5e3fa8065a78c29759aae381dd9f70e941a2e1",
+      "reference_float32_sha256": "78f3a9ebb15c00371ef00d0890b0d5f52385c8b429c8072aeca5a61f64896f4e",
+      "methods": {
+        "bicubic": {
+          "psnr_db": 29.758338928222656,
+          "ssim": 0.7975707054138184,
+          "temporal_reference_mae": 0.036359235644340515,
+          "high_frequency_mae": 0.07827790081501007
+        },
+        "scene-fusion": {
+          "psnr_db": 29.137922286987305,
+          "ssim": 0.7501824498176575,
+          "temporal_reference_mae": 0.03802324831485748,
+          "high_frequency_mae": 0.08108135312795639
+        },
+        "basicvsr-reds4-x2": {
+          "psnr_db": 30.564977645874023,
+          "ssim": 0.8928974270820618,
+          "temporal_reference_mae": 0.03612901642918587,
+          "high_frequency_mae": 0.08397073298692703
+        }
+      },
+      "seconds": {
+        "bicubic": 0.015019488000007186,
+        "scene-fusion": 0.10043573099994774,
+        "basicvsr-reds4-x2": 24.986088090000067
+      }
+    },
+    {
+      "kind": "noise",
+      "seed": 901,
+      "frames": 12,
+      "cuts": [],
+      "source_sha256": "bce15c8cb9e419b95f321e7c979fa6830097aeeae740a6b4fd5d328bc83fbf96",
+      "reference_float32_sha256": "a9957bb12968eb6b84d31ce7c6f8f0b54dd5503bc343d69cb8fd3b6c602de02b",
+      "methods": {
+        "bicubic": {
+          "psnr_db": 29.134424209594727,
+          "ssim": 0.7701491713523865,
+          "temporal_reference_mae": 0.03963262960314751,
+          "high_frequency_mae": 0.079923614859581
+        },
+        "scene-fusion": {
+          "psnr_db": 29.12579345703125,
+          "ssim": 0.7542222142219543,
+          "temporal_reference_mae": 0.038512539118528366,
+          "high_frequency_mae": 0.08072858303785324
+        },
+        "basicvsr-reds4-x2": {
+          "psnr_db": 28.309310913085938,
+          "ssim": 0.807765007019043,
+          "temporal_reference_mae": 0.04605989530682564,
+          "high_frequency_mae": 0.09784645587205887
+        }
+      },
+      "seconds": {
+        "bicubic": 0.015815438999993603,
+        "scene-fusion": 0.10296514899994236,
+        "basicvsr-reds4-x2": 26.309480943999915
+      }
+    },
+    {
+      "kind": "noise",
+      "seed": 1207,
+      "frames": 12,
+      "cuts": [],
+      "source_sha256": "b39b4ea105c49c6c623b38d7cb6ce7b39ce48a147fc781eb01eeadfb2d19b10b",
+      "reference_float32_sha256": "78f3a9ebb15c00371ef00d0890b0d5f52385c8b429c8072aeca5a61f64896f4e",
+      "methods": {
+        "bicubic": {
+          "psnr_db": 28.958845138549805,
+          "ssim": 0.7659958004951477,
+          "temporal_reference_mae": 0.04005633667111397,
+          "high_frequency_mae": 0.08034123480319977
+        },
+        "scene-fusion": {
+          "psnr_db": 28.95599365234375,
+          "ssim": 0.7506093978881836,
+          "temporal_reference_mae": 0.03896520659327507,
+          "high_frequency_mae": 0.08110733330249786
+        },
+        "basicvsr-reds4-x2": {
+          "psnr_db": 28.18345832824707,
+          "ssim": 0.8056886792182922,
+          "temporal_reference_mae": 0.04678311198949814,
+          "high_frequency_mae": 0.0990806445479393
+        }
+      },
+      "seconds": {
+        "bicubic": 0.014903223000146681,
+        "scene-fusion": 0.10003297699995528,
+        "basicvsr-reds4-x2": 25.07989135699995
+      }
+    },
+    {
+      "kind": "cut",
+      "seed": 901,
+      "frames": 12,
+      "cuts": [
+        6
+      ],
+      "source_sha256": "d8271d8ec9220bf36bca76c73ee383691fdc37659af061675b4440902b0da5fc",
+      "reference_float32_sha256": "a33d05e353b9290b8c7fa224f490c9cf9f1ce0133a1f008afc6aa56145cf2c3d",
+      "methods": {
+        "bicubic": {
+          "psnr_db": 29.136056900024414,
+          "ssim": 0.76995849609375,
+          "temporal_reference_mae": 0.03937916457653046,
+          "high_frequency_mae": 0.07987673580646515
+        },
+        "scene-fusion": {
+          "psnr_db": 29.144567489624023,
+          "ssim": 0.7567572593688965,
+          "temporal_reference_mae": 0.03825875371694565,
+          "high_frequency_mae": 0.08057251572608948
+        },
+        "basicvsr-reds4-x2": {
+          "psnr_db": 28.35662078857422,
+          "ssim": 0.8060390949249268,
+          "temporal_reference_mae": 0.045316748321056366,
+          "high_frequency_mae": 0.0966138020157814
+        }
+      },
+      "seconds": {
+        "bicubic": 0.016220818999954645,
+        "scene-fusion": 0.0941402339999513,
+        "basicvsr-reds4-x2": 22.45133316800002
+      }
+    },
+    {
+      "kind": "cut",
+      "seed": 1207,
+      "frames": 12,
+      "cuts": [
+        6
+      ],
+      "source_sha256": "213c204c5b6b1396cf8d67523d69663408df7f4c5d89e4fbad15d20ab2877e0d",
+      "reference_float32_sha256": "0aa3907ab6ec3ec9eb0f08d852b98a4730c64fd04a9893dbfed5866387c0da9e",
+      "methods": {
+        "bicubic": {
+          "psnr_db": 28.96494483947754,
+          "ssim": 0.7660955786705017,
+          "temporal_reference_mae": 0.03983590751886368,
+          "high_frequency_mae": 0.08031044900417328
+        },
+        "scene-fusion": {
+          "psnr_db": 28.97490882873535,
+          "ssim": 0.7533884048461914,
+          "temporal_reference_mae": 0.038791902363300323,
+          "high_frequency_mae": 0.08094022423028946
+        },
+        "basicvsr-reds4-x2": {
+          "psnr_db": 28.27159309387207,
+          "ssim": 0.804997444152832,
+          "temporal_reference_mae": 0.045636408030986786,
+          "high_frequency_mae": 0.09773766994476318
+        }
+      },
+      "seconds": {
+        "bicubic": 0.015040893000104916,
+        "scene-fusion": 0.09618081700000403,
+        "basicvsr-reds4-x2": 24.32952447499997
+      }
+    }
+  ],
+  "total_seconds": 150.83166439900015,
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "opencv": "4.14.0",
+    "torch": "2.15.0+cpu"
+  },
+  "threads": {
+    "opencv": 1,
+    "torch": 2
+  },
+  "gpu_tested": false,
+  "promotion_decision": "none; default remains bicubic",
+  "limitations": [
+    "BIx4 pretrained model is explicitly area-reduced to2x",
+    "five-frame windows reset recurrent state and differ from full-shot inference",
+    "this subset cannot establish broad quality or temporal stability"
+  ]
+}

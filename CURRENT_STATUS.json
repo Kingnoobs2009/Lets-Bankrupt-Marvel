@@ -1,0 +1,298 @@
+{
+  "schema_version": 1,
+  "updated_on": "2026-12-10",
+  "version": "0.2.0",
+  "release_class": "research_preview",
+  "research_complete": false,
+  "completion_percentage": null,
+  "completion_note": "No numeric completion score substitutes for the original acceptance gates. A working CPU/GPU-capable interface is not a validated trained CinemaRestore engine.",
+  "historical_ledger": "TASK_STATUS.json",
+  "historical_ledger_modified": false,
+  "acceptance_definition": "CinemaRestore_Neural_Restoration_Taskbook_FA.md",
+  "default_method": "bicubic",
+  "new_models_opt_in": true,
+  "hardware": {
+    "requested_budget_gib": 32,
+    "target_name_provisional": "RTX6000",
+    "actual_cuda_available": false,
+    "gpu_benchmarked": false
+  },
+  "current_evidence": [
+    "reports/pretrained-smoke.json",
+    "reports/pretrained-synthetic-quality.json",
+    "reports/validation-tos-provenance.json",
+    "reports/open-footage-fsrcnn-quality.json",
+    "reports/runtime-versions.json",
+    "reports/basicvsr-source-parity.json",
+    "reports/basicvsr-synthetic-quality.json",
+    "reports/release-engineering.json"
+  ],
+  "remaining_inputs": [
+    "representative authorized user footage and evaluation protocol",
+    "actual target CUDA hardware access",
+    "source-separated licensed training/validation/test data for custom model training"
+  ],
+  "remaining_engineering_research": [
+    "custom trained multi-scale temporal backbone and calibrated regional decisions",
+    "deformable/second-order propagation, learned correction and stopping",
+    "independent full ablation, effective-detail validation and full-length execution"
+  ],
+  "tasks": [
+    {
+      "task_id": "T01",
+      "title": "### T01 — ثبت نسخه پایه و ساخت دفتر اجرای تسک‌ها [P0]",
+      "archived_status": "PASSED",
+      "implementation_state": "implemented",
+      "current_evidence_summary": "New run hashes, model identities, environment records and release logs exist; historical ledger and available reports are preserved.",
+      "remaining_acceptance": "Reproduce every historical artifact required by the original baseline ledger."
+    },
+    {
+      "task_id": "T02",
+      "title": "### T02 — استانداردسازی رابط مدل‌های عصبی [P0] | وابستگی T01",
+      "archived_status": "PASSED",
+      "implementation_state": "implemented",
+      "current_evidence_summary": "Three verified neural backend contracts and streaming shot/window validation are executable.",
+      "remaining_acceptance": "Complete the original multi-model contract/parity matrix, including all requested upstream models."
+    },
+    {
+      "task_id": "T03",
+      "title": "### T03 — ساخت داده و خرابی کنترل‌شده [P0] | T01",
+      "archived_status": "PASSED",
+      "implementation_state": "partial",
+      "current_evidence_summary": "Deterministic synthetic stress fixtures and controlled degradation of licensed live-action footage exist.",
+      "remaining_acceptance": "A representative, source-separated training/validation/test dataset with capture-specific degradations."
+    },
+    {
+      "task_id": "T04",
+      "title": "### T04 — Benchmark ثابت و معیار رزولوشن مؤثر [P0] | T02,T03",
+      "archived_status": "PASSED",
+      "implementation_state": "partial",
+      "current_evidence_summary": "Paired output evaluator checks geometry/timing and measures spatial/color/temporal error with source-group statistics.",
+      "remaining_acceptance": "Effective-resolution targets, independent held-out sources, perceptual assessment and complete historical benchmark reproduction."
+    },
+    {
+      "task_id": "T05",
+      "title": "### T05 — اجرای مدل‌های مرجع واقعی [P0] | T02,T04",
+      "archived_status": "BLOCKED",
+      "implementation_state": "partial",
+      "current_evidence_summary": "Pinned FSRCNN, Real-ESRGAN and BasicVSR v1 checkpoints execute on CPU; explicit model fetch and profiling are available.",
+      "remaining_acceptance": "Requested BasicVSR++, RealBasicVSR, SwinIR, VRT and RVRT executions, upstream parity coverage and target-GPU measurements. BasicVSR v1 is not BasicVSR++."
+    },
+    {
+      "task_id": "T06",
+      "title": "### T06 — تخمین خرابی تصویر [P0] | T02,T03,T04",
+      "archived_status": "FAILED",
+      "implementation_state": "historical_gate_failed",
+      "current_evidence_summary": "The historical degradation-estimation failure remains recorded.",
+      "remaining_acceptance": "Train and validate regional degradation estimates that improve downstream quality rather than only estimator scores."
+    },
+    {
+      "task_id": "T07",
+      "title": "### T07 — پاک‌سازی یادگرفتنی پیش از انتشار زمانی [P0] | T06",
+      "archived_status": "PENDING",
+      "implementation_state": "not_implemented",
+      "current_evidence_summary": "No custom learned pre-cleaner is claimed.",
+      "remaining_acceptance": "Validated learned pre-cleaning integrated into the temporal path."
+    },
+    {
+      "task_id": "T08",
+      "title": "### T08 — استخراج ویژگی مشترک چندمقیاسی [P0] | T07",
+      "archived_status": "PENDING",
+      "implementation_state": "partial",
+      "current_evidence_summary": "Upstream pretrained backbones provide their own features.",
+      "remaining_acceptance": "A shared trained multi-scale CinemaRestore feature encoder with its required ablation."
+    },
+    {
+      "task_id": "T09",
+      "title": "### T09 — جریان نوری عصبی و کنترل پوشیدگی [P0] | T08",
+      "archived_status": "PENDING",
+      "implementation_state": "partial",
+      "current_evidence_summary": "Verified BasicVSR contains learned SPyNet flow; classical scene fusion has DIS/cycle confidence.",
+      "remaining_acceptance": "The specified neural motion/occlusion confidence and target-domain validation."
+    },
+    {
+      "task_id": "T10",
+      "title": "### T10 — هم‌ترازی تغییرشکل‌پذیر هدایت‌شده [P0] | T09",
+      "archived_status": "PENDING",
+      "implementation_state": "not_implemented",
+      "current_evidence_summary": "BasicVSR v1 uses ordinary flow warping.",
+      "remaining_acceptance": "Flow-guided deformable alignment with trained parameters and validated behavior."
+    },
+    {
+      "task_id": "T11",
+      "title": "### T11 — انتشار دوطرفه مرتبه دوم [P0] | T10",
+      "archived_status": "PENDING",
+      "implementation_state": "partial",
+      "current_evidence_summary": "BasicVSR v1 performs pretrained first-order forward/backward recurrence inside isolated bounded windows.",
+      "remaining_acceptance": "The specified trained second-order propagation and its independent comparison."
+    },
+    {
+      "task_id": "T12",
+      "title": "### T12 — بازیابی واقعی جزئیات از زیرپیکسل‌ها [P0] | T10,T11",
+      "archived_status": "PENDING",
+      "implementation_state": "partial",
+      "current_evidence_summary": "Idealized inverse/phase controls and explicit evidence deduplication are executable.",
+      "remaining_acceptance": "Authentic subpixel recovery gains under unknown real capture degradations."
+    },
+    {
+      "task_id": "T13",
+      "title": "### T13 — decoder و افزایش رزولوشن هدفمند [P0] | T11,T12",
+      "archived_status": "PENDING",
+      "implementation_state": "partial",
+      "current_evidence_summary": "Verified external decoders generate exact 2x output geometry; BasicVSR native4x is explicitly reduced to2x.",
+      "remaining_acceptance": "A trained selective CinemaRestore decoder integrated with the proposed temporal/evidence backbone."
+    },
+    {
+      "task_id": "T14",
+      "title": "### T14 — شاخه RRDB و بازیابی بافت [P1] | T08,T13",
+      "archived_status": "PENDING",
+      "implementation_state": "partial",
+      "current_evidence_summary": "Official pretrained Real-ESRGAN RRDB inference is connected to video export.",
+      "remaining_acceptance": "A trained regional RRDB branch and measured integration benefit, including fidelity protection."
+    },
+    {
+      "task_id": "T15",
+      "title": "### T15 — شاخه مکانی Swin [P1] | T08,T13",
+      "archived_status": "PENDING",
+      "implementation_state": "not_implemented",
+      "current_evidence_summary": "No Swin branch is represented as executed.",
+      "remaining_acceptance": "Verified Swin branch, training/integration and comparative measurements."
+    },
+    {
+      "task_id": "T16",
+      "title": "### T16 — شاخه توجه زمانی VRT [P1] | T10,T11,T13",
+      "archived_status": "PENDING",
+      "implementation_state": "not_validated",
+      "current_evidence_summary": "The historical checksum-constrained VRT adapter remains separate.",
+      "remaining_acceptance": "Execution and temporal-attention integration with its verified checkpoint and acceptance suite."
+    },
+    {
+      "task_id": "T17",
+      "title": "### T17 — حافظه طولانی RVRT [P1] | T16",
+      "archived_status": "PENDING",
+      "implementation_state": "not_implemented",
+      "current_evidence_summary": "No RVRT long-term memory has been added.",
+      "remaining_acceptance": "Validated long-memory implementation and controlled resets/occlusions."
+    },
+    {
+      "task_id": "T18",
+      "title": "### T18 — محافظت از چهره، نوشته و اجسام متحرک [P1] | T13,T14,T16",
+      "archived_status": "PENDING",
+      "implementation_state": "not_implemented",
+      "current_evidence_summary": "Cut isolation is tested; it is not face or text preservation.",
+      "remaining_acceptance": "Region-aware protection and independent face/text/moving-object quality evidence."
+    },
+    {
+      "task_id": "T19",
+      "title": "### T19 — مرجع خارجی و کلیدفریم معتبر [P1] | T10,T12,T18",
+      "archived_status": "PENDING",
+      "implementation_state": "not_implemented",
+      "current_evidence_summary": "Scene IDs/descriptions are supplied metadata only.",
+      "remaining_acceptance": "Verified same-object/reference retrieval and evidence-constrained transfer."
+    },
+    {
+      "task_id": "T20",
+      "title": "### T20 — شاخه ناحیه‌ای و تشخیص عدم قطعیت [P1] | T14–T19",
+      "archived_status": "PENDING",
+      "implementation_state": "partial",
+      "current_evidence_summary": "Source support and disagreement are recorded without calling them probabilities.",
+      "remaining_acceptance": "Calibrated regional uncertainty and validation against actual errors."
+    },
+    {
+      "task_id": "T21",
+      "title": "### T21 — تولید چند فرضیه مستقل [P1] | T20",
+      "archived_status": "PENDING",
+      "implementation_state": "partial",
+      "current_evidence_summary": "Several verified models can be selected explicitly.",
+      "remaining_acceptance": "Independent candidate generation, correlation controls and provenance-aware regional routing."
+    },
+    {
+      "task_id": "T22",
+      "title": "### T22 — ادغام مقاوم چند نامزد [P1] | T21",
+      "archived_status": "PENDING",
+      "implementation_state": "partial",
+      "current_evidence_summary": "Robust aligned fusion is implemented but remains experimental after mixed/failed quality gates.",
+      "remaining_acceptance": "Validated candidate fusion that beats a strong selected baseline without erasing its detail."
+    },
+    {
+      "task_id": "T23",
+      "title": "### T23 — تصحیح تکراری متصل به ورودی اصلی [P0] | T22",
+      "archived_status": "PENDING",
+      "implementation_state": "not_implemented",
+      "current_evidence_summary": "Standalone inverse controls exist; no trained iterative end-to-end correction is claimed.",
+      "remaining_acceptance": "Trained corrections bound to original observations and a validated degradation operator."
+    },
+    {
+      "task_id": "T24",
+      "title": "### T24 — توقف هوشمند و برگشت به بهترین دور [P0] | T23",
+      "archived_status": "PENDING",
+      "implementation_state": "not_implemented",
+      "current_evidence_summary": "Execution cancellation and transactional outputs are operational controls, not learned stopping.",
+      "remaining_acceptance": "Validated stopping/rollback based on calibrated inference-time evidence without HR access."
+    },
+    {
+      "task_id": "T25",
+      "title": "### T25 — پالایش زمانی و کنترل رنگ/نور [P1] | T11,T24",
+      "archived_status": "PENDING",
+      "implementation_state": "partial",
+      "current_evidence_summary": "Classical photometric correction and measured temporal/color metrics are available.",
+      "remaining_acceptance": "Validated temporal/color refinement of the proposed trained model."
+    },
+    {
+      "task_id": "T26",
+      "title": "### T26 — شاخه مولد اختیاری (پژوهشی) [P2] | T18,T22,T24",
+      "archived_status": "PENDING",
+      "implementation_state": "not_implemented",
+      "current_evidence_summary": "Real-ESRGAN is an opt-in spatial GAN prior, not the requested video generative branch.",
+      "remaining_acceptance": "Separate permitted video generative model, regional labeling and independent fidelity assessment."
+    },
+    {
+      "task_id": "T27",
+      "title": "### T27 — آموزش مرحله‌ای مدل اختصاصی [P0] | T03,T13,T20,T23",
+      "archived_status": "PENDING",
+      "implementation_state": "not_implemented",
+      "current_evidence_summary": "Only upstream pretrained weights are used.",
+      "remaining_acceptance": "Actual staged training of a custom CinemaRestore network on authorized split data, checkpoints and locked-test results."
+    },
+    {
+      "task_id": "T28",
+      "title": "### T28 — آزمایش تفکیکی کامل (Ablation) [P0] | T05,T25,T27",
+      "archived_status": "PENDING",
+      "implementation_state": "partial",
+      "current_evidence_summary": "Reproducible baseline/model comparisons and fixed regression controls are executable.",
+      "remaining_acceptance": "Full component ablations of the trained custom network on independent validation/test sources."
+    },
+    {
+      "task_id": "T29",
+      "title": "### T29 — آزمون ضبط واقعی و حالات شکست [P0] | T28",
+      "archived_status": "PENDING",
+      "implementation_state": "partial",
+      "current_evidence_summary": "Three short licensed live-action excerpts provide controlled-downsample validation and failure reporting.",
+      "remaining_acceptance": "Representative physical display/cinema captures, longer shots and blinded comparison; the user project clip is still needed."
+    },
+    {
+      "task_id": "T30",
+      "title": "### T30 — اجرای تکرار 144p و 360p تا نقطه بهینه [P0] | T28,T29",
+      "archived_status": "PENDING",
+      "implementation_state": "not_implemented",
+      "current_evidence_summary": "The present streaming command targets2x only.",
+      "remaining_acceptance": "The specified144p/360p and multiple target/iteration experiments after the trained stopping path is available."
+    },
+    {
+      "task_id": "T31",
+      "title": "### T31 — کیفیت حداکثری و پایداری اجرای کامل [P1] | T24,T27,T28",
+      "archived_status": "PENDING",
+      "implementation_state": "partial",
+      "current_evidence_summary": "Bounded windows/tiles, full streaming export, CPU profiling, cancellation and no-overwrite controls are implemented.",
+      "remaining_acceptance": "Full-length endurance, real target GPU memory/runtime, FP32 acceptance and any lower-precision validation."
+    },
+    {
+      "task_id": "T32",
+      "title": "### T32 — انتشار نسخه و بستن تمام تسک‌ها [P0] | همه تسک‌های قبل",
+      "archived_status": "PENDING",
+      "implementation_state": "partial",
+      "current_evidence_summary": "Installable research preview, CLI, guides, model provenance, comparisons and CI are available.",
+      "remaining_acceptance": "Close necessary research gates before a final release; no100%completion is certified."
+    }
+  ]
+}

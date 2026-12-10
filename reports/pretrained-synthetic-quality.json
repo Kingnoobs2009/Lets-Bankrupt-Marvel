@@ -1,0 +1,728 @@
+{
+  "schema_version": 1,
+  "measured_on": "2026-12-10",
+  "scope": "12 previously published synthetic clips / 144 frames, 72x48 to 144x96; CPU only",
+  "fixture_role": "fixed regression suite; not an unseen test set or a real-footage evaluation",
+  "methods_declared_before_run": [
+    "bicubic",
+    "scene-fusion",
+    "fsrcnn-x2",
+    "realesrgan-x2plus"
+  ],
+  "kinds": [
+    "clean",
+    "noise",
+    "occlusion",
+    "light",
+    "blur",
+    "cut"
+  ],
+  "seeds": [
+    901,
+    1207
+  ],
+  "inference_access": "degraded RGB source frames and declared cuts only; no HR to model inference",
+  "model_settings": {
+    "fsrcnn-x2": {
+      "model_id": "fsrcnn-x2",
+      "filename": "FSRCNN_x2.pb",
+      "sha256": "366b33f0084c7b3f2bf6724f0a2c77bca94fcec9d7b6d72389d330073b380d5c",
+      "size_bytes": 38973,
+      "url": "https://raw.githubusercontent.com/Saafke/FSRCNN_Tensorflow/6a4812c4ef1c4f5947d79beafa32a05a6eb4a94d/models/FSRCNN_x2.pb",
+      "upstream": "https://github.com/Saafke/FSRCNN_Tensorflow",
+      "license": "Apache-2.0 (upstream repository); checkpoint fetched separately",
+      "architecture": "FSRCNN d=56, s=12, m=4; luminance; TensorFlow frozen graph",
+      "scale": 2,
+      "device": "cpu",
+      "precision": "fp32",
+      "tile": 128,
+      "halo": 8,
+      "temporal_model": false,
+      "experimental": true,
+      "tiling": "halo cropped, CPU output assembly; 0 means unbounded full-frame inference",
+      "quality_status": "opt-in; no promotion over bicubic or real-film restoration claim",
+      "backend": "OpenCV DNN",
+      "input_color": "RGB; model operates on Y and bilinearly scales Cr/Cb",
+      "tile_equivalence": "finite receptive-field halo; test permits 1/255 rounding variation"
+    },
+    "realesrgan-x2plus": {
+      "model_id": "realesrgan-x2plus",
+      "filename": "RealESRGAN_x2plus.pth",
+      "sha256": "49fafd45f8fd7aa8d31ab2a22d14d91b536c34494a5cfe31eb5d89c2fa266abb",
+      "size_bytes": 67061725,
+      "url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.1/RealESRGAN_x2plus.pth",
+      "upstream": "https://github.com/xinntao/Real-ESRGAN",
+      "license": "BSD-3-Clause (Real-ESRGAN); Apache-2.0 (BasicSR architecture)",
+      "architecture": "RRDBNet x2; 23 blocks, 64 features, 32 growth channels; params_ema",
+      "scale": 2,
+      "device": "cpu",
+      "precision": "fp32",
+      "tile": 128,
+      "halo": 32,
+      "temporal_model": false,
+      "experimental": true,
+      "tiling": "halo cropped, CPU output assembly; 0 means unbounded full-frame inference",
+      "quality_status": "opt-in; no promotion over bicubic or real-film restoration claim",
+      "backend": "PyTorch",
+      "torch_version": "2.15.0+cpu",
+      "input_color": "RGB normalized to [0,1]",
+      "tile_equivalence": "approximate: finite halo can differ from full-frame RRDB inference"
+    }
+  },
+  "baseline_note": "all four methods use production restore_stream uint8 output; bicubic is quantized like candidates",
+  "metric_units": "luma in [0,1], four-pixel crop; temporal metric compares consecutive HR-relative errors excluding cuts",
+  "aggregation": "equal clip weight, mean per-frame PSNR; no confidence interval or generalization claim",
+  "means": {
+    "bicubic": {
+      "psnr_db": 28.646131833394367,
+      "ssim": 0.7253308296203613,
+      "temporal_reference_mae": 0.04098153548936049,
+      "high_frequency_mae": 0.08172385953366756
+    },
+    "scene-fusion": {
+      "psnr_db": 28.57309166590373,
+      "ssim": 0.7094709600011507,
+      "temporal_reference_mae": 0.04011219646781683,
+      "high_frequency_mae": 0.08243224831918876
+    },
+    "fsrcnn-x2": {
+      "psnr_db": 28.588685830434162,
+      "ssim": 0.7208962564667066,
+      "temporal_reference_mae": 0.04083830863237381,
+      "high_frequency_mae": 0.08240323389569919
+    },
+    "realesrgan-x2plus": {
+      "psnr_db": 24.826058705647785,
+      "ssim": 0.34715256343285245,
+      "temporal_reference_mae": 0.04840626691778501,
+      "high_frequency_mae": 0.0934667270630598
+    }
+  },
+  "candidate_minus_bicubic": {
+    "scene-fusion": {
+      "psnr_db": -0.07304016749063891,
+      "ssim": -0.015859869619210598,
+      "temporal_reference_mae": -0.0008693390215436594,
+      "high_frequency_mae": 0.000708388785521194
+    },
+    "fsrcnn-x2": {
+      "psnr_db": -0.05744600296020508,
+      "ssim": -0.004434573153654697,
+      "temporal_reference_mae": -0.0001432268569866793,
+      "high_frequency_mae": 0.0006793743620316234
+    },
+    "realesrgan-x2plus": {
+      "psnr_db": -3.820073127746582,
+      "ssim": -0.3781782661875089,
+      "temporal_reference_mae": 0.007424731428424522,
+      "high_frequency_mae": 0.011742867529392242
+    }
+  },
+  "total_inference_seconds": {
+    "bicubic": 0.19092241900023055,
+    "scene-fusion": 1.2100403949997371,
+    "fsrcnn-x2": 0.2836917129999392,
+    "realesrgan-x2plus": 37.764431215999934
+  },
+  "rows": [
+    {
+      "kind": "clean",
+      "seed": 901,
+      "frames": 12,
+      "cuts": [],
+      "input_dimensions": [
+        72,
+        48
+      ],
+      "reference_dimensions": [
+        144,
+        96
+      ],
+      "source_sha256": "5a5faa9ea40b261981e40c5859298d7d961539a0e0bf6a139150a9d672031743",
+      "reference_float32_sha256": "a9957bb12968eb6b84d31ce7c6f8f0b54dd5503bc343d69cb8fd3b6c602de02b",
+      "methods": {
+        "bicubic": {
+          "psnr_db": 29.953222274780273,
+          "ssim": 0.8017229437828064,
+          "temporal_reference_mae": 0.03579803183674812,
+          "high_frequency_mae": 0.07784639298915863
+        },
+        "scene-fusion": {
+          "psnr_db": 29.281511306762695,
+          "ssim": 0.7521918416023254,
+          "temporal_reference_mae": 0.03757786378264427,
+          "high_frequency_mae": 0.08077416568994522
+        },
+        "fsrcnn-x2": {
+          "psnr_db": 29.8591365814209,
+          "ssim": 0.796181857585907,
+          "temporal_reference_mae": 0.03556754067540169,
+          "high_frequency_mae": 0.078506700694561
+        },
+        "realesrgan-x2plus": {
+          "psnr_db": 24.82076072692871,
+          "ssim": 0.34889647364616394,
+          "temporal_reference_mae": 0.04823208972811699,
+          "high_frequency_mae": 0.09380366653203964
+        }
+      },
+      "seconds": {
+        "bicubic": 0.017139077000024372,
+        "scene-fusion": 0.11347829300007106,
+        "fsrcnn-x2": 0.022457959000007577,
+        "realesrgan-x2plus": 3.317004470000029
+      }
+    },
+    {
+      "kind": "clean",
+      "seed": 1207,
+      "frames": 12,
+      "cuts": [],
+      "input_dimensions": [
+        72,
+        48
+      ],
+      "reference_dimensions": [
+        144,
+        96
+      ],
+      "source_sha256": "5886e93b79d24d816ba9d9841c5e3fa8065a78c29759aae381dd9f70e941a2e1",
+      "reference_float32_sha256": "78f3a9ebb15c00371ef00d0890b0d5f52385c8b429c8072aeca5a61f64896f4e",
+      "methods": {
+        "bicubic": {
+          "psnr_db": 29.758338928222656,
+          "ssim": 0.7975707054138184,
+          "temporal_reference_mae": 0.036359235644340515,
+          "high_frequency_mae": 0.07827790081501007
+        },
+        "scene-fusion": {
+          "psnr_db": 29.137922286987305,
+          "ssim": 0.7501824498176575,
+          "temporal_reference_mae": 0.03802324831485748,
+          "high_frequency_mae": 0.08108135312795639
+        },
+        "fsrcnn-x2": {
+          "psnr_db": 29.69733428955078,
+          "ssim": 0.7937902808189392,
+          "temporal_reference_mae": 0.036017026752233505,
+          "high_frequency_mae": 0.0787639394402504
+        },
+        "realesrgan-x2plus": {
+          "psnr_db": 24.77425193786621,
+          "ssim": 0.34313008189201355,
+          "temporal_reference_mae": 0.04860665649175644,
+          "high_frequency_mae": 0.09422862529754639
+        }
+      },
+      "seconds": {
+        "bicubic": 0.01447345500002939,
+        "scene-fusion": 0.09891578499991738,
+        "fsrcnn-x2": 0.027489932999969824,
+        "realesrgan-x2plus": 3.190191476999985
+      }
+    },
+    {
+      "kind": "noise",
+      "seed": 901,
+      "frames": 12,
+      "cuts": [],
+      "input_dimensions": [
+        72,
+        48
+      ],
+      "reference_dimensions": [
+        144,
+        96
+      ],
+      "source_sha256": "bce15c8cb9e419b95f321e7c979fa6830097aeeae740a6b4fd5d328bc83fbf96",
+      "reference_float32_sha256": "a9957bb12968eb6b84d31ce7c6f8f0b54dd5503bc343d69cb8fd3b6c602de02b",
+      "methods": {
+        "bicubic": {
+          "psnr_db": 29.134424209594727,
+          "ssim": 0.7701491713523865,
+          "temporal_reference_mae": 0.03963262960314751,
+          "high_frequency_mae": 0.079923614859581
+        },
+        "scene-fusion": {
+          "psnr_db": 29.12579345703125,
+          "ssim": 0.7542222142219543,
+          "temporal_reference_mae": 0.038512539118528366,
+          "high_frequency_mae": 0.08072858303785324
+        },
+        "fsrcnn-x2": {
+          "psnr_db": 29.053197860717773,
+          "ssim": 0.76419597864151,
+          "temporal_reference_mae": 0.03941601887345314,
+          "high_frequency_mae": 0.0808829590678215
+        },
+        "realesrgan-x2plus": {
+          "psnr_db": 24.8126220703125,
+          "ssim": 0.3460906744003296,
+          "temporal_reference_mae": 0.04830940067768097,
+          "high_frequency_mae": 0.09377525001764297
+        }
+      },
+      "seconds": {
+        "bicubic": 0.015022942999962652,
+        "scene-fusion": 0.10408308399996713,
+        "fsrcnn-x2": 0.020971759000076418,
+        "realesrgan-x2plus": 2.799119702999974
+      }
+    },
+    {
+      "kind": "noise",
+      "seed": 1207,
+      "frames": 12,
+      "cuts": [],
+      "input_dimensions": [
+        72,
+        48
+      ],
+      "reference_dimensions": [
+        144,
+        96
+      ],
+      "source_sha256": "b39b4ea105c49c6c623b38d7cb6ce7b39ce48a147fc781eb01eeadfb2d19b10b",
+      "reference_float32_sha256": "78f3a9ebb15c00371ef00d0890b0d5f52385c8b429c8072aeca5a61f64896f4e",
+      "methods": {
+        "bicubic": {
+          "psnr_db": 28.958845138549805,
+          "ssim": 0.7659958004951477,
+          "temporal_reference_mae": 0.04005633667111397,
+          "high_frequency_mae": 0.08034123480319977
+        },
+        "scene-fusion": {
+          "psnr_db": 28.95599365234375,
+          "ssim": 0.7506093978881836,
+          "temporal_reference_mae": 0.03896520659327507,
+          "high_frequency_mae": 0.08110733330249786
+        },
+        "fsrcnn-x2": {
+          "psnr_db": 28.905914306640625,
+          "ssim": 0.7616179585456848,
+          "temporal_reference_mae": 0.039826031774282455,
+          "high_frequency_mae": 0.08116307109594345
+        },
+        "realesrgan-x2plus": {
+          "psnr_db": 24.7808837890625,
+          "ssim": 0.33994534611701965,
+          "temporal_reference_mae": 0.048667553812265396,
+          "high_frequency_mae": 0.09412350505590439
+        }
+      },
+      "seconds": {
+        "bicubic": 0.014607795999950213,
+        "scene-fusion": 0.10259955799995168,
+        "fsrcnn-x2": 0.020379605000016454,
+        "realesrgan-x2plus": 2.727206074000037
+      }
+    },
+    {
+      "kind": "occlusion",
+      "seed": 901,
+      "frames": 12,
+      "cuts": [],
+      "input_dimensions": [
+        72,
+        48
+      ],
+      "reference_dimensions": [
+        144,
+        96
+      ],
+      "source_sha256": "e94648bcd3ea10fe9f54a022e0af80ccdfbbbca19a38eb9ce72e6c4a294a951f",
+      "reference_float32_sha256": "b8988773d5e146dc8bbcba54b15c69342234d805162b53c8bb00f181e46cdfd8",
+      "methods": {
+        "bicubic": {
+          "psnr_db": 29.16389274597168,
+          "ssim": 0.7747533917427063,
+          "temporal_reference_mae": 0.03914012014865875,
+          "high_frequency_mae": 0.07885269820690155
+        },
+        "scene-fusion": {
+          "psnr_db": 29.16887855529785,
+          "ssim": 0.7628851532936096,
+          "temporal_reference_mae": 0.03800085932016373,
+          "high_frequency_mae": 0.07932611554861069
+        },
+        "fsrcnn-x2": {
+          "psnr_db": 29.100923538208008,
+          "ssim": 0.7696652412414551,
+          "temporal_reference_mae": 0.038915589451789856,
+          "high_frequency_mae": 0.0796106830239296
+        },
+        "realesrgan-x2plus": {
+          "psnr_db": 25.13884162902832,
+          "ssim": 0.3837244510650635,
+          "temporal_reference_mae": 0.04730917513370514,
+          "high_frequency_mae": 0.09087737649679184
+        }
+      },
+      "seconds": {
+        "bicubic": 0.015142953000008674,
+        "scene-fusion": 0.10295221699993817,
+        "fsrcnn-x2": 0.021442167000031986,
+        "realesrgan-x2plus": 3.3702500039998995
+      }
+    },
+    {
+      "kind": "occlusion",
+      "seed": 1207,
+      "frames": 12,
+      "cuts": [],
+      "input_dimensions": [
+        72,
+        48
+      ],
+      "reference_dimensions": [
+        144,
+        96
+      ],
+      "source_sha256": "770db6148be5a29020236af3807c46ff419377c7b2f4ad4ba373f754054d7893",
+      "reference_float32_sha256": "d7211c4e030489d8f2423f264256d456cc36fde6a41744e7580ba19c5790cacf",
+      "methods": {
+        "bicubic": {
+          "psnr_db": 28.997289657592773,
+          "ssim": 0.7696463465690613,
+          "temporal_reference_mae": 0.03954490274190903,
+          "high_frequency_mae": 0.07927980273962021
+        },
+        "scene-fusion": {
+          "psnr_db": 29.010053634643555,
+          "ssim": 0.7582166790962219,
+          "temporal_reference_mae": 0.038404375314712524,
+          "high_frequency_mae": 0.07973932474851608
+        },
+        "fsrcnn-x2": {
+          "psnr_db": 28.964553833007812,
+          "ssim": 0.7662975788116455,
+          "temporal_reference_mae": 0.03927890956401825,
+          "high_frequency_mae": 0.07985515892505646
+        },
+        "realesrgan-x2plus": {
+          "psnr_db": 25.033706665039062,
+          "ssim": 0.3705933392047882,
+          "temporal_reference_mae": 0.04750188812613487,
+          "high_frequency_mae": 0.09128298610448837
+        }
+      },
+      "seconds": {
+        "bicubic": 0.014785264000011011,
+        "scene-fusion": 0.10005134499999713,
+        "fsrcnn-x2": 0.02049538999995093,
+        "realesrgan-x2plus": 3.339196926999989
+      }
+    },
+    {
+      "kind": "light",
+      "seed": 901,
+      "frames": 12,
+      "cuts": [],
+      "input_dimensions": [
+        72,
+        48
+      ],
+      "reference_dimensions": [
+        144,
+        96
+      ],
+      "source_sha256": "6ae054bf3bf21523305effa4f1f2747da8791ad0ef2419db64e1e5135e4526f0",
+      "reference_float32_sha256": "865b6f2b099af46fb2056a34db8a755ccb5b6a47964a79107a3d75222058452f",
+      "methods": {
+        "bicubic": {
+          "psnr_db": 29.07570457458496,
+          "ssim": 0.7711058259010315,
+          "temporal_reference_mae": 0.03974548354744911,
+          "high_frequency_mae": 0.08052124828100204
+        },
+        "scene-fusion": {
+          "psnr_db": 29.088403701782227,
+          "ssim": 0.7598914504051208,
+          "temporal_reference_mae": 0.03878122940659523,
+          "high_frequency_mae": 0.08110155910253525
+        },
+        "fsrcnn-x2": {
+          "psnr_db": 29.006227493286133,
+          "ssim": 0.765247642993927,
+          "temporal_reference_mae": 0.03953073173761368,
+          "high_frequency_mae": 0.08136164397001266
+        },
+        "realesrgan-x2plus": {
+          "psnr_db": 24.776649475097656,
+          "ssim": 0.3513025939464569,
+          "temporal_reference_mae": 0.04869578033685684,
+          "high_frequency_mae": 0.09411188960075378
+        }
+      },
+      "seconds": {
+        "bicubic": 0.01528008000002501,
+        "scene-fusion": 0.07917638300000363,
+        "fsrcnn-x2": 0.021037817999967956,
+        "realesrgan-x2plus": 3.1121996319999425
+      }
+    },
+    {
+      "kind": "light",
+      "seed": 1207,
+      "frames": 12,
+      "cuts": [],
+      "input_dimensions": [
+        72,
+        48
+      ],
+      "reference_dimensions": [
+        144,
+        96
+      ],
+      "source_sha256": "adafa83f73e391076d92364acd45542f41b7ec0910d46531ebdc70e7e5038b54",
+      "reference_float32_sha256": "f123b140d76cd2e92ed81c4a345208c8194a54becd5a6954368670ef019db527",
+      "methods": {
+        "bicubic": {
+          "psnr_db": 28.903993606567383,
+          "ssim": 0.7667531371116638,
+          "temporal_reference_mae": 0.04017721489071846,
+          "high_frequency_mae": 0.08095891028642654
+        },
+        "scene-fusion": {
+          "psnr_db": 28.91343879699707,
+          "ssim": 0.7559307217597961,
+          "temporal_reference_mae": 0.03928404673933983,
+          "high_frequency_mae": 0.08149827271699905
+        },
+        "fsrcnn-x2": {
+          "psnr_db": 28.859926223754883,
+          "ssim": 0.7624135613441467,
+          "temporal_reference_mae": 0.03994081914424896,
+          "high_frequency_mae": 0.08161713927984238
+        },
+        "realesrgan-x2plus": {
+          "psnr_db": 24.75548553466797,
+          "ssim": 0.3443950116634369,
+          "temporal_reference_mae": 0.04893827810883522,
+          "high_frequency_mae": 0.094268299639225
+        }
+      },
+      "seconds": {
+        "bicubic": 0.015299178000077518,
+        "scene-fusion": 0.09402803599994058,
+        "fsrcnn-x2": 0.023590415000057874,
+        "realesrgan-x2plus": 2.9566840910000565
+      }
+    },
+    {
+      "kind": "blur",
+      "seed": 901,
+      "frames": 12,
+      "cuts": [],
+      "input_dimensions": [
+        72,
+        48
+      ],
+      "reference_dimensions": [
+        144,
+        96
+      ],
+      "source_sha256": "878ac4a30beacf460f698215a7659e03e62e0326d85c05b6eb04b742f154cbbf",
+      "reference_float32_sha256": "a9957bb12968eb6b84d31ce7c6f8f0b54dd5503bc343d69cb8fd3b6c602de02b",
+      "methods": {
+        "bicubic": {
+          "psnr_db": 25.905181884765625,
+          "ssim": 0.47537875175476074,
+          "temporal_reference_mae": 0.0509335994720459,
+          "high_frequency_mae": 0.09211808443069458
+        },
+        "scene-fusion": {
+          "psnr_db": 26.09417724609375,
+          "ssim": 0.48034510016441345,
+          "temporal_reference_mae": 0.048217616975307465,
+          "high_frequency_mae": 0.09100047498941422
+        },
+        "fsrcnn-x2": {
+          "psnr_db": 25.87921714782715,
+          "ssim": 0.4731605052947998,
+          "temporal_reference_mae": 0.05092087760567665,
+          "high_frequency_mae": 0.09248435497283936
+        },
+        "realesrgan-x2plus": {
+          "psnr_db": 24.649839401245117,
+          "ssim": 0.3263375461101532,
+          "temporal_reference_mae": 0.04895728453993797,
+          "high_frequency_mae": 0.09382150322198868
+        }
+      },
+      "seconds": {
+        "bicubic": 0.014966156000014053,
+        "scene-fusion": 0.10413949499991304,
+        "fsrcnn-x2": 0.023195007999902373,
+        "realesrgan-x2plus": 3.0259771329999694
+      }
+    },
+    {
+      "kind": "blur",
+      "seed": 1207,
+      "frames": 12,
+      "cuts": [],
+      "input_dimensions": [
+        72,
+        48
+      ],
+      "reference_dimensions": [
+        144,
+        96
+      ],
+      "source_sha256": "cbfe7c29a09d9ba47e5b495869d2c38c4d213f9682233d92b6b102997aad5958",
+      "reference_float32_sha256": "78f3a9ebb15c00371ef00d0890b0d5f52385c8b429c8072aeca5a61f64896f4e",
+      "methods": {
+        "bicubic": {
+          "psnr_db": 25.801687240600586,
+          "ssim": 0.47483980655670166,
+          "temporal_reference_mae": 0.0511757992208004,
+          "high_frequency_mae": 0.09237924218177795
+        },
+        "scene-fusion": {
+          "psnr_db": 25.9814510345459,
+          "ssim": 0.4790308475494385,
+          "temporal_reference_mae": 0.04852871596813202,
+          "high_frequency_mae": 0.0913170576095581
+        },
+        "fsrcnn-x2": {
+          "psnr_db": 25.77838134765625,
+          "ssim": 0.47253087162971497,
+          "temporal_reference_mae": 0.05117075517773628,
+          "high_frequency_mae": 0.09275012463331223
+        },
+        "realesrgan-x2plus": {
+          "psnr_db": 24.672264099121094,
+          "ssim": 0.32453933358192444,
+          "temporal_reference_mae": 0.04939192160964012,
+          "high_frequency_mae": 0.094232939183712
+        }
+      },
+      "seconds": {
+        "bicubic": 0.016097591000061584,
+        "scene-fusion": 0.10772258899999088,
+        "fsrcnn-x2": 0.0212560749999966,
+        "realesrgan-x2plus": 2.9611215940000193
+      }
+    },
+    {
+      "kind": "cut",
+      "seed": 901,
+      "frames": 12,
+      "cuts": [
+        6
+      ],
+      "input_dimensions": [
+        72,
+        48
+      ],
+      "reference_dimensions": [
+        144,
+        96
+      ],
+      "source_sha256": "d8271d8ec9220bf36bca76c73ee383691fdc37659af061675b4440902b0da5fc",
+      "reference_float32_sha256": "a33d05e353b9290b8c7fa224f490c9cf9f1ce0133a1f008afc6aa56145cf2c3d",
+      "methods": {
+        "bicubic": {
+          "psnr_db": 29.136056900024414,
+          "ssim": 0.76995849609375,
+          "temporal_reference_mae": 0.03937916457653046,
+          "high_frequency_mae": 0.07987673580646515
+        },
+        "scene-fusion": {
+          "psnr_db": 29.144567489624023,
+          "ssim": 0.7567572593688965,
+          "temporal_reference_mae": 0.03825875371694565,
+          "high_frequency_mae": 0.08057251572608948
+        },
+        "fsrcnn-x2": {
+          "psnr_db": 29.051605224609375,
+          "ssim": 0.7642377018928528,
+          "temporal_reference_mae": 0.039517100900411606,
+          "high_frequency_mae": 0.08073548227548599
+        },
+        "realesrgan-x2plus": {
+          "psnr_db": 24.88182258605957,
+          "ssim": 0.3471618592739105,
+          "temporal_reference_mae": 0.047971613705158234,
+          "high_frequency_mae": 0.09334492683410645
+        }
+      },
+      "seconds": {
+        "bicubic": 0.018940922000069804,
+        "scene-fusion": 0.10472122900000613,
+        "fsrcnn-x2": 0.03824754599997959,
+        "realesrgan-x2plus": 3.4446606410000413
+      }
+    },
+    {
+      "kind": "cut",
+      "seed": 1207,
+      "frames": 12,
+      "cuts": [
+        6
+      ],
+      "input_dimensions": [
+        72,
+        48
+      ],
+      "reference_dimensions": [
+        144,
+        96
+      ],
+      "source_sha256": "213c204c5b6b1396cf8d67523d69663408df7f4c5d89e4fbad15d20ab2877e0d",
+      "reference_float32_sha256": "0aa3907ab6ec3ec9eb0f08d852b98a4730c64fd04a9893dbfed5866387c0da9e",
+      "methods": {
+        "bicubic": {
+          "psnr_db": 28.96494483947754,
+          "ssim": 0.7660955786705017,
+          "temporal_reference_mae": 0.03983590751886368,
+          "high_frequency_mae": 0.08031044900417328
+        },
+        "scene-fusion": {
+          "psnr_db": 28.97490882873535,
+          "ssim": 0.7533884048461914,
+          "temporal_reference_mae": 0.038791902363300323,
+          "high_frequency_mae": 0.08094022423028946
+        },
+        "fsrcnn-x2": {
+          "psnr_db": 28.907812118530273,
+          "ssim": 0.7614158987998962,
+          "temporal_reference_mae": 0.039958301931619644,
+          "high_frequency_mae": 0.08110754936933517
+        },
+        "realesrgan-x2plus": {
+          "psnr_db": 24.815576553344727,
+          "ssim": 0.33971405029296875,
+          "temporal_reference_mae": 0.04829356074333191,
+          "high_frequency_mae": 0.09372975677251816
+        }
+      },
+      "seconds": {
+        "bicubic": 0.019167003999996268,
+        "scene-fusion": 0.09817238100004033,
+        "fsrcnn-x2": 0.023128037999981643,
+        "realesrgan-x2plus": 3.520819469999992
+      }
+    }
+  ],
+  "elapsed_seconds": 39.694878906999975,
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "opencv": "4.14.0",
+    "torch": "2.15.0+cpu"
+  },
+  "threads": {
+    "opencv": 1,
+    "torch": 2
+  },
+  "promotion_decision": "none; default remains bicubic",
+  "gpu_tested": false,
+  "limitations": [
+    "not real footage, not 720p detail validation, and no perceptual preference assessment",
+    "FSRCNN and Real-ESRGAN are single-frame pretrained models without learned temporal conditioning",
+    "GAN reconstruction may invent or suppress detail; dimensions do not prove recovered frequencies",
+    "model/runtime choices were not tuned using these reference metrics"
+  ]
+}

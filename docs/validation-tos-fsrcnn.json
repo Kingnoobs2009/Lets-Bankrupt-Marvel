@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "split": "validation",
+  "selection_frozen": true,
+  "scope_note": "Controlled downsampling of compressed live-action/VFX release; one source film, training independence unknown",
+  "provenance": "../reports/validation-tos-provenance.json",
+  "clips": [
+    {
+      "id": "tos-060",
+      "group": "blender-tears-of-steel-2012",
+      "scope": "real",
+      "reference": "../data/validation-tos/tos-060-reference.mkv",
+      "baseline": "../data/validation-tos/tos-060-bicubic.mkv",
+      "candidate": "../data/validation-tos/tos-060-fsrcnn-x2.mkv",
+      "cuts": [],
+      "roi": [0, 93, 1280, 534]
+    },
+    {
+      "id": "tos-195",
+      "group": "blender-tears-of-steel-2012",
+      "scope": "real",
+      "reference": "../data/validation-tos/tos-195-reference.mkv",
+      "baseline": "../data/validation-tos/tos-195-bicubic.mkv",
+      "candidate": "../data/validation-tos/tos-195-fsrcnn-x2.mkv",
+      "cuts": [],
+      "roi": [0, 93, 1280, 534]
+    },
+    {
+      "id": "tos-345",
+      "group": "blender-tears-of-steel-2012",
+      "scope": "real",
+      "reference": "../data/validation-tos/tos-345-reference.mkv",
+      "baseline": "../data/validation-tos/tos-345-bicubic.mkv",
+      "candidate": "../data/validation-tos/tos-345-fsrcnn-x2.mkv",
+      "cuts": [],
+      "roi": [0, 93, 1280, 534]
+    }
+  ]
+}

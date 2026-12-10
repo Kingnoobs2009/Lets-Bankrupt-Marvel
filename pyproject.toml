@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cinemarestore"
+version = "0.2.0"
+description = "Measured, shot-aware video restoration research tools"
+readme = "README.md"
+requires-python = ">=3.11"
+license-files = ["licenses/*.txt", "licenses/NOTICE.md"]
+dependencies = [
+  "numpy>=1.26,<3",
+  "scipy>=1.11,<2",
+  "opencv-python-headless>=4.8,<5",
+]
+
+[project.optional-dependencies]
+neural = ["torch>=2.6,<3"]
+
+[project.scripts]
+cinemarestore = "cinemarestore.cli:main"
+
+[project.urls]
+Repository = "https://github.com/Kingnoobs2009/Lets-Bankrupt-Marvel"
+
+[tool.setuptools]
+py-modules = ["restore_video", "run_model", "baseline"]
+
+[tool.setuptools.packages.find]
+include = ["cinemarestore*", "neural*", "benchmark*"]
+exclude = ["tests*"]

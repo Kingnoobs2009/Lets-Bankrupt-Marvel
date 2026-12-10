@@ -129,48 +129,121 @@ The existing taskbook has 32 tasks: T01–T04 passed their recorded criteria, T0
 
 - **Increment 3:** [directional PSF operator](neural/directional_psf.py) and [blind phase-holdout selection](benchmark/psf_blind_select.py). A known-PSF upper bound improved from 33.224 to 34.893 dB on six new synthetic scenes. Without the true PSF, selection improved from 33.616 to 33.809 dB on 12 separate synthetic scenes, winning four; it correctly chose no blur in six no-blur controls. See the [known-PSF report](README-directional-psf.fa.md) and [blind-selection report](README-psf-blind-select.fa.md). These are small synthetic controls, not evidence of restoration on Doomsday footage; no production path was changed.
 
-## Runnable video preview — 2026-12-09
+## Runnable restoration preview — 2026-12-10
 
-A bounded-window SDR video command now exports 2x MP4, first-track audio, a JSON report and per-frame shot/scene provenance. Install FFmpeg/ffprobe and `requirements-cpu.txt`, then run:
+The project now has an installable, end-to-end video path, three checksum-verified
+pretrained models, lossless output, explicit audio alignment, independent video
+evaluation and actual CPU profiling. This is version **0.2.0, research preview**.
+The full T01–T32 trained temporal reconstruction program is still incomplete;
+see the [current completion ledger](CURRENT_STATUS.json) and
+[Persian implementation/remaining-work review](docs/COMPLETION.fa.md).
 
-```bash
-python restore_video.py input.mp4 output.mp4
-# Experimental motion-aware fusion (not promoted by the quality gates):
-python restore_video.py input.mp4 experiment.mp4 --method scene-fusion --context scene-context.json
-python benchmark/video_demo.py reports/local-demo
-```
+| Method | Actual implementation | Default / scope |
+| --- | --- | --- |
+| `bicubic` | Conservative 2× RGB interpolation | Default; does not recover missing detail |
+| `scene-fusion` | Shot-local DIS alignment, visibility weighting and robust fusion | Experimental; failed overall quality promotion |
+| `fsrcnn-x2` | Verified pretrained FSRCNN, CPU OpenCV DNN, tiled luminance inference | Opt-in spatial neural method |
+| `realesrgan-x2plus` | Verified pretrained RRDB x2, PyTorch CPU/CUDA, tiled RGB inference | Opt-in perceptual spatial model; not temporally trained |
+| `basicvsr-reds4-x2` | Verified BasicVSR v1 + learned SPyNet flow, up to five shot-isolated frames; native 4× area-reduced to 2× | Opt-in trained temporal baseline; FP32; not BasicVSR++ |
 
-Bicubic remains the new command's conservative default. On 12 new synthetic clips (144 frames), scene fusion reached 28.442 dB versus archived aligned 28.283 and bicubic 28.511; it did **not** pass every fidelity/temporal gate. See the [complete measurements](reports/temporal-quality.json) and [implementation, research comparison and limitations (Persian)](docs/SCENE_RESTORATION.fa.md). No movie-quality, effective-720p-detail or GPU/VRAM claim is made. Scene/script labels are supplied metadata, not neural scene understanding. The archived T01–T32 decisions remain unchanged.
+### Install and run
 
-## Getting started
-
-**Public research preview:** the core experimental Python modules, VRT and FSRCNN adapters, known-phase control, taskbook and archived reports are published. The complete historical archive, datasets, model weights and remaining benchmark scripts are not included. The historical neural pipeline is not a turnkey converter; the separate CPU video preview above is runnable without weights.
-
-Open the repository folder in VS Code. Use Python 3.12; install the appropriate PyTorch build for your hardware. The idealized synthetic test requires no external footage or checkpoint.
+Use Python 3.11+ and install FFmpeg/ffprobe on `PATH`:
 
 ```bash
 python -m venv .venv
 # Linux / macOS: source .venv/bin/activate
 # Windows PowerShell: .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python benchmark/phase_control.py reports/local-phase-control
+python -m pip install .
+cinemarestore doctor
+cinemarestore restore input.mp4 output.mp4 --progress
+
+# Actual pretrained CPU model; downloading is an explicit separate operation.
+cinemarestore fetch-model fsrcnn-x2
+cinemarestore restore input.mp4 fsrcnn.mp4 \
+  --method fsrcnn-x2 --weights models/FSRCNN_x2.pb
+
+# Lossless RGB FFV1, all audio tracks, and normalized CFR provenance.
+cinemarestore restore input.mp4 archival.mkv --audio all
 ```
 
-The phase control was re-run locally: 16.057 dB bicubic / repeated-frame control, 48.723 dB known-phase inverse. This is an idealized test of complementary samples, not a result on real cinema footage.
+The CPU package does not require PyTorch. The historical `requirements.txt`
+includes optional PyTorch; `requirements-cpu.txt` and `pip install .` are the
+small CPU installation. OpenCV is pinned below 5 because the frozen FSRCNN graph
+requires its TensorFlow importer. Neural inference never downloads weights
+implicitly and refuses a missing or mismatched checkpoint.
+
+MP4 is an H.264/AAC viewing output. MKV preserves the processed 8-bit RGB pixels
+losslessly with FFV1 and uses FLAC for selected audio. Original files and existing
+outputs are protected. Every completed run includes `.report.json` and
+`.frames.jsonl` sidecars with hashes, method/model settings, shot IDs, normalized
+frame timestamps and evidence support. Audio is aligned to the first video
+presentation, including sources with delayed audio or shifted absolute clocks.
+CFR conversion is explicit and can duplicate/drop variable-rate source frames.
+See [media contracts and limitations](docs/VIDEO_IO.md).
+
+### Models, target GPU and measurements
+
+The [model guide](docs/MODELS.md) records exact official URLs, SHA256 identities,
+licenses, tile geometry and device/precision contracts. It explains how to
+install the appropriate PyTorch build and fetch Real-ESRGAN. The provisional
+32 GiB configuration is executable:
+
+```bash
+cinemarestore fetch-model realesrgan-x2plus
+cinemarestore doctor --require-cuda
+cinemarestore profile input.mp4 measured.mp4 \
+  --preset configs/rtx-32gb.json \
+  --weights models/RealESRGAN_x2plus.pth
+```
+
+A CPU run has been measured; a CUDA run has **not** been measured in this
+environment. GPU requests fail when CUDA is unavailable. The profile records the
+actual detected hardware and peak PyTorch allocated/reserved memory when run on
+a CUDA host. A 32 GiB budget is a provisional constraint, not a claim about an RTX
+6000 variant. See [runtime and profiling](docs/RUNTIME.md).
+
+### Reproduce quality evidence
+
+```bash
+python scripts/validate_release.py --output reports/local-validation \
+  --include-experimental-quality
+python benchmark/model_quality.py --help
+python -m benchmark.evaluate_video paired-test.json \
+  --output reports/local-evaluation/test.json
+```
+
+The evaluator reads previously rendered reference, baseline and candidate files
+symmetrically. It checks geometry, frame counts and timestamps; reports spatial,
+reference-relative temporal and motion-compensated errors; and keeps real and
+synthetic populations separate. Related shots share one statistical source
+group. It does not expose HR to inference or promote a model automatically.
+Read the [evaluation contract](docs/EVALUATION.md).
+
+New evidence includes [actual pretrained CPU execution](reports/pretrained-smoke.json)
+and the [12-clip / 144-frame pretrained synthetic comparison](reports/pretrained-synthetic-quality.json).
+These results did not justify changing the default method. Historical metrics
+above remain archived observations from their original environments, not values
+to subtract from the new runtime's scores.
+
+### Project map
 
 | Path | Purpose |
 | --- | --- |
-| [neural/](neural/) | Experimental reconstruction, degradation and model adapters |
-| [benchmark/phase_control.py](benchmark/phase_control.py) | Reproducible known-phase control |
-| [TASK_STATUS.json](TASK_STATUS.json) | Archived T01–T32 status and acceptance gates |
-| [Taskbook (Persian)](CinemaRestore_Neural_Restoration_Taskbook_FA.md) | Archived neural research plan |
-| [Detail pilot report](README-detail-pilot.fa.md) | Methodology and measured results |
-| [Motion-inverse report](README-motion-inverse.fa.md) | Latest archived inverse experiment; not all reproduction files published |
-| [Directional PSF pilot](README-directional-psf.fa.md) | Reproducible known-blur synthetic upper bound |
-| [Blind PSF selection](README-psf-blind-select.fa.md) | Held-out low-resolution selection and independent synthetic evaluation |
+| [restore_video.py](restore_video.py) | Streaming MP4/MKV export and media/provenance checks |
+| [cinemarestore/](cinemarestore/) | Installed CLI, diagnostics, actual run profiling |
+| [neural/](neural/) | Verified spatial model backends and experimental reconstruction |
+| [benchmark/](benchmark/) | Synthetic controls, pretrained regression suite, paired-video evaluation |
+| [CURRENT_STATUS.json](CURRENT_STATUS.json) | Current implementation and unresolved acceptance gates |
+| [TASK_STATUS.json](TASK_STATUS.json) | Preserved historical T01–T32 decisions |
+| [Taskbook (Persian)](CinemaRestore_Neural_Restoration_Taskbook_FA.md) | Full research acceptance criteria |
 | [Research goals](docs/RESEARCH_GOALS.md) | Proposed PLVR architecture and release gates |
 
-`run_model.py` requires separately obtained, verified VRT source and weights. The full benchmark commands in the archived reports refer to the original archive, not all of which is published here. No trained weights or film footage are distributed in this preview.
+The older `run_model.py` VRT adapter still requires its separately verified
+upstream source/checkpoint. It is not the installed default video command. The
+full historical archive is not reproduced by adding the new execution path.
+Scene/script labels remain metadata, not neural scene understanding. BasicVSR has upstream pretrained temporal weights; no custom
+CinemaRestore network has been trained by this increment.
 
 ## Join the pixel rebellion
 

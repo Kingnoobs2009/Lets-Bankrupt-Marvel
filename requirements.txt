@@ -1,4 +1,2 @@
-numpy
-scipy
-opencv-python
-torch
+-r requirements-cpu.txt
+torch>=2.6,<3
