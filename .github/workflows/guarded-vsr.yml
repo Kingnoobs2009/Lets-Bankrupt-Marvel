@@ -1,0 +1,27 @@
+name: CinemaRestore guarded video restoration
+on:
+  push:
+    paths:
+      - 'cinemarestore/guarded_vsr.py'
+      - 'tests/test_guarded_vsr.py'
+      - '.github/workflows/guarded-vsr.yml'
+  pull_request:
+    paths:
+      - 'cinemarestore/guarded_vsr.py'
+      - 'tests/test_guarded_vsr.py'
+      - '.github/workflows/guarded-vsr.yml'
+jobs:
+  guard:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python-version: ['3.11', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: python -m pip install -e .
+      - run: python -m compileall -q cinemarestore tests
+      - run: python -m unittest discover -s tests -p 'test_guarded_vsr.py' -v
