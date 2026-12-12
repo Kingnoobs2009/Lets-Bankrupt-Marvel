@@ -57,7 +57,10 @@ def read_jsonl(path, max_records=3000):
             if len(line)>200_000:
                 raise ValueError('Oversized candidate record')
             if line.strip():
-                yield json.loads(line)
+                record=json.loads(line)
+                if not isinstance(record,dict):
+                    raise ValueError(f'Expected an object at line {n}')
+                yield record
 
 
 def approvals_map(path):
@@ -142,8 +145,11 @@ def _get_own_files(directory, max_items=100):
 def parse_candidate(record):
     names={f.name for f in fields(Candidate)}
     fields_in={k:record[k] for k in names if k in record}
-    c=Candidate(**fields_in)
-    if (c.provider not in ('commons','archive') or not c.source_id or
+    try:
+        c=Candidate(**fields_in)
+    except TypeError as exc:
+        raise ValueError('Missing candidate fields') from exc
+    if (c.provider not in ('commons','archive') or not isinstance(c.source_id,str) or not c.source_id or not isinstance(c.group_id,str) or
             len(c.source_id)>350 or not isinstance(c.expected_bytes,int) or
             isinstance(c.expected_bytes,bool) or c.expected_bytes<0 or
             c.license_id not in ALLOWED_LICENSES or c.license_id != license_id(c.license_url)):
@@ -155,12 +161,12 @@ def parse_candidate(record):
 
 def curate_external(candidate, root, client, approved, seen_hash, seen_visual,
                     coverage, *, max_file_bytes=128*1024*1024, min_quality=.48,
-                    min_short_edge=720, download=False, fps=12,frames=24, annotate=False,
+                    min_short_edge=720, download=False, fps=12,frames=24, width=1280,height=720, annotate=False,
                     skip_asr=False,skip_ocr=False,asr_language=None):
     record={'source_id':candidate.source_id,'provider':candidate.provider,
             'title':candidate.title,'source_url':candidate.page_url,
             'license_id':candidate.license_id,'license_url':candidate.license_url,
-            'author':candidate.author,'group_id':candidate.group_id,
+            'author':candidate.author,'group_id':candidate.group_id or candidate.source_id,
             'status':'review','reason':'not_processed'}
     approval=approved.get(candidate.source_id)
     if approval and approval['license_id'] != candidate.license_id:
@@ -199,7 +205,7 @@ def curate_external(candidate, root, client, approved, seen_hash, seen_visual,
         pair_id=hashlib.sha256(candidate.source_id.encode()).hexdigest()[:20]
         pair_root=root/'pairs'/pair_id
         try:
-            valid=reference_pair(tmp,pair_root,fps=fps,frames=frames)
+            valid=reference_pair(tmp,pair_root,fps=fps,frames=frames,width=width,height=height)
         except (ValueError,OSError,RuntimeError) as exc:
             record.update(status='rejected',reason='pair_generation_failed',error=str(exc)[:240])
             return record,None
@@ -224,7 +230,7 @@ def curate_external(candidate, root, client, approved, seen_hash, seen_visual,
                       pair_validation=valid,
                       approved_by=approval['reviewer'],weak_annotations=annotation_result)
         pair={'id':pair_id,'source_id':candidate.source_id,'origin':candidate.provider,
-              'group_id':candidate.group_id,'reference':str((pair_root/'reference.mkv').relative_to(root)),
+              'group_id':candidate.group_id or candidate.source_id,'reference':str((pair_root/'reference.mkv').relative_to(root)),
               'input':str((pair_root/'degraded.mp4').relative_to(root)),
               'reference_sha256':hash_file(pair_root/'reference.mkv'),
               'input_sha256':hash_file(pair_root/'degraded.mp4'),
@@ -238,7 +244,7 @@ def curate_external(candidate, root, client, approved, seen_hash, seen_visual,
 
 
 def curate_owned(source, root, seen_hash, seen_visual, coverage, *, min_quality=.48,
-                 min_short_edge=720, fps=12,frames=24, annotate=False,
+                 min_short_edge=720, fps=12,frames=24, width=1280,height=720, annotate=False,
                  skip_asr=False,skip_ocr=False,asr_language=None):
     source=Path(source).resolve()
     record={'source_id':'owned:'+source.name,'provider':'local-owned',
@@ -252,7 +258,7 @@ def curate_owned(source, root, seen_hash, seen_visual, coverage, *, min_quality=
         return record,None
     pair_id='ownlocal-'+result['sha256'][:18]
     pair_root=root/'pairs'/pair_id
-    valid=reference_pair(source,pair_root,fps=fps,frames=frames)
+    valid=reference_pair(source,pair_root,fps=fps,frames=frames,width=width,height=height)
     value=quality_value(result,coverage)
     annotation_result=None
     if annotate:
@@ -295,7 +301,7 @@ def forge(*, output, candidates=None, approvals=None, download=False,
     """
     if (synthetic_fill<0 or synthetic_fill>40 or not 0<=min_quality<=1 or
             min_short_edge<128 or max_file_bytes<1024 or
-            width%2 or height%2 or width<128 or height<72 or frames<6):
+            width%4 or height%4 or min(width,height)<128 or not 1<=fps<=60 or not 6<=frames<=240):
         raise ValueError('Invalid forge limits')
     if own_media_dir and not assert_ownership:
         raise ValueError('Owned-media import requires explicit --assert-ownership')
@@ -309,14 +315,14 @@ def forge(*, output, candidates=None, approvals=None, download=False,
         approved=approvals_map(approvals)
         if client is None and download:
             client=PoliteClient(budget_bytes=512*1024*1024,max_requests=250)
-        records=[]; pairs=[]; errors=[];coverage=Counter();seen_hash=set();seen_visual=[]
+        records=[]; pairs=[];coverage=Counter();seen_hash=set();seen_visual=[]
         if candidates:
             for item in read_jsonl(candidates):
                 try:
                     c=parse_candidate(item)
                     record,pair=curate_external(c,root,client,approved,seen_hash,seen_visual,
                          coverage,max_file_bytes=max_file_bytes,min_quality=min_quality,
-                         min_short_edge=min_short_edge,download=download,fps=fps,frames=frames,
+                         min_short_edge=min_short_edge,download=download,fps=fps,frames=frames,width=width,height=height,
                          annotate=annotate,skip_asr=skip_asr,skip_ocr=skip_ocr,asr_language=asr_language)
                     records.append(record)
                     if pair: pairs.append(pair)
@@ -328,7 +334,7 @@ def forge(*, output, candidates=None, approvals=None, download=False,
             for source in _get_own_files(own_media_dir):
                 try:
                     record,pair=curate_owned(source,root,seen_hash,seen_visual,coverage,
-                        min_quality=min_quality,min_short_edge=min_short_edge,fps=fps,frames=frames,
+                        min_quality=min_quality,min_short_edge=min_short_edge,fps=fps,frames=frames,width=width,height=height,
                         annotate=annotate,skip_asr=skip_asr,skip_ocr=skip_ocr,asr_language=asr_language)
                     records.append(record)
                     if pair:pairs.append(pair)
@@ -337,7 +343,6 @@ def forge(*, output, candidates=None, approvals=None, download=False,
                                     'reason':'owned_file_invalid','error':str(exc)[:240]})
         # Use synthetic material to fill weak categories, NOT to validate real performance.
         synthetic=[]
-        desired=set(DEFAULT_COVERAGE)
         coverage_alias={'fast_motion':'motion','shot_cut':'scene_cut_candidate'}
         needs=[x for x in DEFAULT_COVERAGE if coverage[coverage_alias.get(x,x)]==0]
         for n,scenario in enumerate(needs[:synthetic_fill]):
@@ -366,7 +371,7 @@ def forge(*, output, candidates=None, approvals=None, download=False,
                                     f"Author: {record.get('author','')}",
                                     f"License: {record.get('license_id','')} ({record.get('license_url','')})",''])
         (root/'ATTRIBUTIONS.txt').write_text('\n'.join(attribution)+'\n',encoding='utf-8')
-        remaining=sorted(desired-set(coverage))
+        remaining=sorted(tag for tag in DEFAULT_COVERAGE if not (coverage[tag] or coverage[coverage_alias.get(tag, tag)]))
         audit={'schema_version':1,'external_discovered':len([x for x in records if x.get('provider') in ('commons','archive')]),
                'accepted_real':len([x for x in records if x['status']=='accepted']),
                'review_needed':len([x for x in records if x['status']=='review']),
@@ -407,31 +412,55 @@ def discover(*,query,providers=('commons','archive'),limit=12,output,client=None
 def audit_existing(root, *, check_media=False):
     root=Path(root).resolve()
     pairs=list(read_jsonl(root/'train_pairs.jsonl'))
-    groups={}; hashes={};errors=[]
-    for pair in pairs:
-        group=pair.get('group_id','')
+    groups = {}
+    sources = {}
+    hashes = {}
+    ids = set()
+    errors = []
+    for index,pair in enumerate(pairs,1):
+        key=pair.get('id')
+        source=pair.get('source_id')
+        group=pair.get('group_id') or source
+        if not all(isinstance(value,str) and value.strip() for value in (key,source,group)):
+            errors.append(f'invalid_identity:row{index}')
+            continue
+        if key in ids:
+            errors.append('duplicate_id:'+key)
+        ids.add(key)
         split=pair.get('split')
-        if group in groups and groups[group]!=split:
+        if split not in ('train','val','test'):
+            errors.append('unknown_split:'+key)
+        if groups.setdefault(group,split)!=split or sources.setdefault(source,split)!=split:
             errors.append('source_leakage:'+group)
-        groups[group]=split
         if pair.get('origin')=='synthetic' and split!='train':
-            errors.append('synthetic_holdout_leakage:'+pair['id'])
-        for key in ('reference','input'):
-            rel=Path(pair[key])
-            if rel.is_absolute() or '..' in rel.parts:
-                errors.append('path_escape:'+pair['id'])
+            errors.append('synthetic_holdout_leakage:'+key)
+        paths={}
+        for kind in ('reference','input'):
+            name=pair.get(kind)
+            if not isinstance(name,str) or not name:
+                errors.append(f'missing_media:{key}:{kind}')
                 continue
-            resolved=(root/rel).resolve()
-            if not resolved.is_relative_to(root) or not resolved.is_file():
-                errors.append('missing_media:'+pair['id']+':'+key)
+            rel=Path(name)
+            path=(root/rel).resolve()
+            if rel.is_absolute() or '..' in rel.parts or not path.is_relative_to(root):
+                errors.append('path_escape:'+key)
+                continue
+            if not path.is_file():
+                errors.append(f'missing_media:{key}:{kind}')
                 continue
             if check_media:
-                sha=hash_file(resolved)
-                if sha!=pair.get(key+'_sha256'):
-                    errors.append('hash_mismatch:'+pair['id']+':'+key)
-        if check_media:
-            try:validate_pair(root/pair['reference'],root/pair['input'])
-            except (ValueError,OSError) as exc:errors.append('invalid_pair:'+pair['id']+':'+str(exc))
+                digest=hash_file(path)
+                if hashes.setdefault(digest,split)!=split:
+                    errors.append(f'cross_split_duplicate:{key}:{kind}')
+                if digest!=pair.get(kind+'_sha256'):
+                    errors.append(f'hash_mismatch:{key}:{kind}')
+                    continue
+            paths[kind]=path
+        if check_media and len(paths)==2:
+            try:
+                validate_pair(paths['reference'],paths['input'])
+            except (ValueError,OSError) as exc:
+                errors.append(f'invalid_pair:{key}:{exc}')
     return {'count':len(pairs),'errors':errors,'passed':not errors}
 
 

@@ -22,7 +22,10 @@ import torch
 from torch import nn
 
 from .dataset_forge import audit_existing, read_jsonl
-from .dataset_quality import run, video_probe
+from .media_contract import inspect_video, restore_audio
+from .publish import publish_new
+from .video_io import reader,writer
+from neural.video_pipeline import is_cut
 
 
 class TemporalRefiner(nn.Module):
@@ -67,7 +70,9 @@ def _frames(path, *, max_frames=36):
 def _load_pair(root,pair):
     hr=_frames(root/pair['reference'])
     lr=_frames(root/pair['input'])
-    n=min(len(hr),len(lr))
+    if len(hr)!=len(lr):
+        raise ValueError('Training frames are not aligned')
+    n=len(hr)
     if n<3:
         raise ValueError('Too few frames')
     height,width=hr[0].shape[:2]
@@ -110,6 +115,10 @@ def train(dataset, output, *, epochs=1,steps_per_epoch=8,patch=64,
           channels=12,learning_rate=3.e-4,device='cpu',seed=111):
     if not 1<=epochs<=200 or not 1<=steps_per_epoch<=100000 or not 16<=patch<=512:
         raise ValueError('Training budget invalid')
+    output=Path(output).absolute()
+    report_path=output.with_suffix('.train.json')
+    if any(p.exists() or p.is_symlink() for p in (output,report_path)):
+        raise FileExistsError('Checkpoint or report already exists')
     root=Path(dataset).resolve()
     check=audit_existing(root,check_media=True)
     if not check['passed']:
@@ -117,7 +126,7 @@ def train(dataset, output, *, epochs=1,steps_per_epoch=8,patch=64,
     pairs=[p for p in read_jsonl(root/'train_pairs.jsonl') if p.get('split')=='train']
     if not pairs:
         raise ValueError('No training pairs available')
-    if any(p.get('origin')!='synthetic' and not p.get('people_voice_reviewed') for p in pairs):
+    if any(p.get('origin')!='synthetic' and p.get('people_voice_reviewed') is not True for p in pairs):
         raise ValueError('Missing rights/privacy review')
     random.seed(seed);np.random.seed(seed);torch.manual_seed(seed)
     rng=random.Random(seed)
@@ -149,27 +158,22 @@ def train(dataset, output, *, epochs=1,steps_per_epoch=8,patch=64,
             opt.step()
             running+=float(loss.detach().cpu())
         history.append({'epoch':epoch+1,'mean_training_loss':round(running/steps_per_epoch,7)})
-    output=Path(output).resolve()
-    if output.exists():
-        raise FileExistsError('Refusing to overwrite checkpoint')
     output.parent.mkdir(parents=True,exist_ok=True)
     used_synthetic=all(p.get('origin')=='synthetic' for p in pairs)
     payload={'state_dict':model.cpu().state_dict(), 'channels':channels,
              'max_correction':.10, 'training_history':history,
              'synthetic_only':used_synthetic,'training_samples':len(pairs),
              'independent_real_validation':False, 'training_pipeline_version':1}
-    with tempfile.NamedTemporaryFile(dir=output.parent,suffix='.pt',delete=False) as t:
-        tmp=Path(t.name)
-    try:
-        torch.save(payload,tmp)
-        os.replace(tmp,output)
-    finally:
-        if tmp.exists():tmp.unlink()
     report={'checkpoint':str(output),'history':history,
             'trained_on_synthetic_only':used_synthetic,
             'independent_real_validation':False,'production_ready':False,
             'disclaimer':'Training loss is not evidence of better real-world video quality'}
-    output.with_suffix('.train.json').write_text(json.dumps(report,indent=2))
+    with tempfile.TemporaryDirectory(dir=output.parent) as temp:
+        weights=Path(temp)/'weights.pt'
+        summary=Path(temp)/'report.json'
+        torch.save(payload,weights)
+        summary.write_text(json.dumps(report,indent=2),encoding='utf-8')
+        publish_new((summary,report_path),(weights,output))
     return report
 
 
@@ -184,7 +188,8 @@ def _predict_tiled(model,frames,*,device,tile=160,halo=8):
                 xa=max(0,x-halo); xb=min(w,x2+halo)
                 sample=np.stack([f[ya:yb,xa:xb] for f in frames])
                 t=torch.from_numpy(np.ascontiguousarray(sample)).permute(3,0,1,2).unsqueeze(0)
-                t=t.to(device=device,dtype=torch.float32)/255.                patch=model(t)[0].permute(1,2,0).cpu().numpy()
+                t=t.to(device=device,dtype=torch.float32)/255.
+                patch=model(t)[0].permute(1,2,0).cpu().numpy()
                 patch=patch[(y-ya):(y2-ya),(x-xa):(x2-xa)]
                 output[y:y2,x:x2]=np.clip(np.rint(patch*255),0,255).astype('uint8')
     return output
@@ -192,63 +197,43 @@ def _predict_tiled(model,frames,*,device,tile=160,halo=8):
 
 def infer(video, output, checkpoint, *, device='cpu',tile=160,allow_unvalidated=False):
     """2x sliding-window inference with original audio and bounded tile memory."""
-    src=Path(video).resolve();dst=Path(output).resolve();ckpt=Path(checkpoint).resolve()
-    if not src.is_file() or dst.exists() or dst.suffix!='.mp4':
+    src=Path(video).resolve();dst=Path(output).absolute();ckpt=Path(checkpoint).resolve()
+    if not src.is_file() or dst.exists() or dst.is_symlink() or dst.suffix!='.mp4':
         raise ValueError('Input missing, output exists or output is not MP4')
     if tile<32 or tile>1024:
         raise ValueError('Invalid tile size')
-    meta=video_probe(src)
+    meta=inspect_video(src)
     payload=torch.load(ckpt,map_location='cpu',weights_only=True)
     if not allow_unvalidated and not payload.get('independent_real_validation'):
         raise ValueError('Checkpoint lacks independent real-video validation; opt in explicitly')
     model=TemporalRefiner(payload['channels'],payload.get('max_correction',.10)).to(device).eval()
     model.load_state_dict(payload['state_dict'],strict=True)
-    cap=cv2.VideoCapture(str(src))
-    if not cap.isOpened():raise ValueError('Could not decode source video')
-    w=meta['width']*2;h=meta['height']*2
-    fps=meta['fps'];dst.parent.mkdir(parents=True,exist_ok=True)
+    w,h=meta.width*2,meta.height*2
+    dst.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='.refine-',dir=dst.parent) as tmp:
         intermediate=Path(tmp)/'video.mp4'
-        cmd=['ffmpeg','-nostdin','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24',
-             '-s:v',f'{w}x{h}','-r',fps,'-i','pipe:0','-an',
-             '-c:v','libx264','-preset','veryfast','-crf','15','-pix_fmt','yuv420p',str(intermediate)]
-        ff=subprocess.Popen(cmd,stdin=subprocess.PIPE,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
-        def read_scaled():
-            ok,f=cap.read()
-            if not ok:return None
-            return cv2.resize(cv2.cvtColor(f,cv2.COLOR_BGR2RGB),(w,h),interpolation=cv2.INTER_CUBIC)
-        prev=read_scaled();n=0
-        try:
-            if prev is None:raise ValueError('Empty video')
-            cur=prev
-            nxt=read_scaled()
-            while True:
-                n+=1
-                pred=_predict_tiled(model,[prev,cur,nxt if nxt is not None else cur],device=device,tile=tile)
-                ff.stdin.write(cv2.cvtColor(pred,cv2.COLOR_RGB2BGR).tobytes())
-                if nxt is None:
-                    break
-                prev,cur=cur,nxt
+        with reader(src) as cap,writer(intermediate,w,h,meta.fps) as stream:
+            def read_scaled():
+                ok,frame=cap.read()
+                if not ok:
+                    return None
+                return cv2.resize(cv2.cvtColor(frame,cv2.COLOR_BGR2RGB),(w,h),interpolation=cv2.INTER_CUBIC)
+            cur=read_scaled()
+            prev=cur
+            n=0
+            while cur is not None:
                 nxt=read_scaled()
-            ff.stdin.close();err=ff.stderr.read();ff.stderr.close()
-            if ff.wait(timeout=240):
-                raise RuntimeError('Video encoding failed: '+err.decode('utf-8','replace')[-1000:])
-        except BaseException:
-            if ff.poll() is None:ff.kill()
-            ff.wait()
-            ff.stderr.close()
-            raise
-        finally:
-            cap.release()
+                cut=nxt is None or is_cut(cur,nxt)
+                window=[prev,cur,cur if cut else nxt]
+                pred=_predict_tiled(model,window,device=device,tile=tile)
+                stream.write(cv2.cvtColor(pred,cv2.COLOR_RGB2BGR).tobytes())
+                n+=1
+                prev,cur=(nxt if cut else cur),nxt
         final=Path(tmp)/'final.mp4'
-        run(['ffmpeg','-nostdin','-v','error','-i',str(intermediate),'-i',str(src),
-             '-map','0:v:0','-map','1:a?','-c:v','copy','-c:a','aac','-b:a','192k',
-             '-movflags','+faststart',str(final)],timeout=240)
-        from .adaptive_restoration import ffprobe
-        got=ffprobe(final)
-        if got['frames']!=n or got['width']!=w or got['height']!=h:
-            raise RuntimeError('Restored video failed frame count / geometry validation')
-        os.replace(final,dst)
+        if meta.frames!=n:
+            raise RuntimeError('Source decode ended early')
+        restore_audio(src,meta,intermediate,final)
+        publish_new((final,dst))
     return {'output':str(dst),'frames':n,'width':w,'height':h,
             'validated_dimensions_and_count':True,'independent_quality_verified':False}
 

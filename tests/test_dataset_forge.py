@@ -176,7 +176,7 @@ class DatasetIntegrationTests(unittest.TestCase):
             self.assertEqual(report['review_needed'],1)
             self.assertEqual(report['accepted_real'],0)
 
-    def test_approved_real_becomes_train_ready_pair(self):
+    def test_approved_real_uses_requested_pair_geometry(self):
         with tempfile.TemporaryDirectory() as td:
             root=pathlib.Path(td)
             src=self.make_source(td)
@@ -198,6 +198,8 @@ class DatasetIntegrationTests(unittest.TestCase):
             pair=list(read_jsonl(root/'dataset'/'train_pairs.jsonl'))[0]
             self.assertEqual(pair['license_id'],'CC0-1.0')
             self.assertEqual(pair['author'],'artist')
+            meta=validate_pair(root/"dataset"/pair["reference"],root/"dataset"/pair["input"])
+            self.assertEqual((meta["reference"]["width"],meta["reference"]["height"]),(256,144))
 
     def test_audit_catches_corruption(self):
         with tempfile.TemporaryDirectory() as td:

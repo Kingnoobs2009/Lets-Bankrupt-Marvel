@@ -15,41 +15,35 @@ import cv2
 import numpy as np
 
 
-def run(cmd, cwd=None):
-    subprocess.run([str(x) for x in cmd], cwd=cwd, check=True)
+from .dataset_quality import hash_file
+from .media_contract import inspect_video, restore_audio
+from .publish import publish_new
+from .video_io import reader, writer
+from neural.video_pipeline import is_cut
+from contextlib import ExitStack
 
 
 def metadata(path):
-    raw = subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v:0',
-        '-count_frames', '-show_entries',
-        'stream=width,height,nb_read_frames,avg_frame_rate,r_frame_rate',
-        '-of', 'json', str(path)], text=True)
-    s = json.loads(raw)['streams'][0]
-    fps = Fraction(s['avg_frame_rate'])
-    if fps <= 0 or fps != Fraction(s['r_frame_rate']) or not s.get('nb_read_frames'):
-        raise ValueError('CFR video with known frame count required')
-    return int(s['width']), int(s['height']), int(s['nb_read_frames']), str(fps)
+    info=inspect_video(path)
+    return info.width,info.height,info.frames,str(info.fps)
 
 
-def digest(path):
-    h = hashlib.sha256()
-    with open(path, 'rb') as f:
-        for buf in iter(lambda: f.read(1024 * 1024), b''):
-            h.update(buf)
-    return h.hexdigest()
+def _edge_energy(frame):
+    gray=cv2.cvtColor(frame,cv2.COLOR_BGR2GRAY)
+    return float(np.mean(np.abs(cv2.Laplacian(gray,cv2.CV_32F))))
 
 
-def guarded_frame(low, raw, *, strength=0.55, max_lr_error=12.0, max_edge_ratio=2.2):
+def guarded_frame(low, raw, *, strength=0.55, max_lr_error=12.0, max_edge_ratio=2.2, base=None):
     if not (0 <= strength <= 1 and max_lr_error > 0 and max_edge_ratio >= 1):
         raise ValueError('Invalid guard limits')
     h,w=low.shape[:2]
     if raw.shape != (2*h, 2*w, 3):
         raise ValueError('Candidate is not 2x input')
-    base = cv2.resize(low, (2*w, 2*h), interpolation=cv2.INTER_CUBIC)
+    if base is None:
+        base = cv2.resize(low, (2*w, 2*h), interpolation=cv2.INTER_CUBIC)
     degraded = cv2.resize(raw,(w,h),interpolation=cv2.INTER_AREA)
     err = float(np.mean(np.abs(degraded.astype('float32')-low.astype('float32'))))
-    lap = lambda f: float(np.mean(np.abs(cv2.Laplacian(cv2.cvtColor(f,cv2.COLOR_BGR2GRAY),cv2.CV_32F))))
-    edge_ratio = lap(raw)/(lap(base)+0.25)
+    edge_ratio = _edge_energy(raw)/(_edge_energy(base)+0.25)
     if not np.isfinite(err+edge_ratio) or err > max_lr_error or edge_ratio > max_edge_ratio:
         return base, 0.0, 'fidelity_or_sharpening'
     alpha = strength * max(0.,1. - err/max_lr_error)
@@ -62,96 +56,95 @@ def protected(guidance, frame, fps):
     if not guidance: return False
     t = frame / float(Fraction(fps))
     for segment in guidance.get('segments', []):
-        if float(segment['start']) <= t < float(segment['end']):
-            if segment.get('restoration', {}).get('preserve_lips') or segment.get('delivery_cue') == 'energetic':
-                return True
+        if float(segment['start']) <= t < float(segment['end']) and (segment.get('restoration', {}).get('preserve_lips') or segment.get('delivery_cue') == 'energetic'):
+            return True
     return any(abs(t-float(o.get('time', -1e9))) <= .5 for o in guidance.get('onscreen_text', []))
 
 
-def video_guard(source, candidate, output, comparison, report, *, guidance=None, strength=.55):
-    source,candidate,output,comparison,report = map(lambda x:Path(x).resolve(),
-                                                    (source,candidate,output,comparison,report))
-    if len({str(x) for x in (source,candidate,output,comparison,report)}) != 5:
-        raise ValueError('Input and output paths must be unique')
-    if not source.is_file() or not candidate.is_file(): raise FileNotFoundError('Input missing')
-    if any(p.exists() for p in (output,comparison,report)):raise FileExistsError('Refusing overwrite')
-    w,h,n,fps = metadata(source)
-    if metadata(candidate) != (w*2,h*2,n,fps):raise ValueError('Candidate dimensions/FPS/frames differ')
-    if w%2 or h%2:raise ValueError('Even input dimensions required')
-    source_hash,candidate_hash = digest(source),digest(candidate)
-    cap=cv2.VideoCapture(str(source));rawcap=cv2.VideoCapture(str(candidate))
-    if not cap.isOpened() or not rawcap.isOpened(): raise RuntimeError('Decoder failed')
-    output.parent.mkdir(parents=True,exist_ok=True)
-    comparison.parent.mkdir(parents=True,exist_ok=True)
-    report.parent.mkdir(parents=True,exist_ok=True)
+def _preview(low,base,raw,safe):
+    h,w=base.shape[:2]
+    nearest=cv2.resize(low,(w,h),interpolation=cv2.INTER_NEAREST)
+    panel=np.concatenate([nearest,base,raw,safe],axis=1)
+    for j,label in enumerate(('Original pixels','Bicubic','Candidate','Guarded result')):
+        cv2.rectangle(panel,(j*w,0),((j+1)*w,32),(20,20,20),-1)
+        cv2.putText(panel,label,(j*w+8,22),cv2.FONT_HERSHEY_SIMPLEX,.6,(255,255,255),1)
+    return panel
+
+
+def _render(source,candidate,info,silent,preview,guidance,strength):
+    w,h=2*info.width,2*info.height
     counts={'frames':0,'fallback':0,'protected':0,'temporal_fallback':0}
-    with tempfile.TemporaryDirectory(prefix='.guarded-',dir=output.parent) as tmp:
-        tmp=Path(tmp)
-        def writer(path,width):
-            return subprocess.Popen(['ffmpeg','-nostdin','-v','error','-y','-f','rawvideo',
-                '-pix_fmt','bgr24','-s:v',f'{width}x{2*h}','-r',fps,'-i','pipe:0',
-                '-an','-c:v','libx264','-preset','veryfast','-crf','15','-pix_fmt','yuv420p',
-                str(path)],stdin=subprocess.PIPE,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
-        silent,preview=tmp/'safe.mp4',tmp/'preview.mp4'
-        enc,cmp=writer(silent,2*w),writer(preview,8*w)
+    with (reader(source) as cap,reader(candidate) as rawcap,
+          writer(silent,w,h,info.fps) as enc,writer(preview,4*w,h,info.fps) as comparison):
         previous_low=previous_safe=previous_base=None
-        try:
-            for i in range(n):
-                ok,low=cap.read();ok2,raw=rawcap.read()
-                if not ok or not ok2:raise RuntimeError('Input ended early')
-                safe,alpha,reason=guarded_frame(low,raw,strength=strength)
-                base=cv2.resize(low,(2*w,2*h),interpolation=cv2.INTER_CUBIC)
-                if protected(guidance,i,fps):
-                    safe=base;alpha=0;counts['protected']+=1
-                elif previous_low is not None:
-                    # Frame-difference excess guards against new flicker.
-                    # Optical-flow occlusion and camera movement need independent validation.
-                    t_safe=float(np.mean(np.abs(safe.astype('float32')-previous_safe.astype('float32'))))
-                    t_base=float(np.mean(np.abs(base.astype('float32')-previous_base.astype('float32'))))
-                    if t_safe > t_base + 6.:
-                        safe=base;alpha=0;counts['temporal_fallback']+=1
-                if alpha==0:counts['fallback']+=1
-                nearest=cv2.resize(low,(2*w,2*h),interpolation=cv2.INTER_NEAREST)
-                panel=np.concatenate([nearest,base,raw,safe],axis=1)
-                for j,label in enumerate(('Original pixels','Bicubic','Neural candidate','Guarded result')):
-                    cv2.rectangle(panel,(j*2*w,0),((j+1)*2*w,32),(20,20,20),-1)
-                    cv2.putText(panel,label,(j*2*w+8,22),
-                        cv2.FONT_HERSHEY_SIMPLEX,.6,(255,255,255),1)
-                enc.stdin.write(safe.tobytes());cmp.stdin.write(panel.tobytes())
-                previous_low,previous_safe,previous_base=low,safe,base
-                counts['frames']+=1
-            if cap.read()[0] or rawcap.read()[0]:raise ValueError('Unexpected trailing frames')
-            for p in (enc,cmp):
-                p.stdin.close();err=p.stderr.read();p.stderr.close()
-                if p.wait()!=0:raise RuntimeError('Encoding failed: '+err.decode(errors='replace')[-600:])
-        except BaseException:
-            for p in (enc,cmp):
-                if p.poll() is None:p.kill()
-                p.wait()
-            raise
-        finally:
-            cap.release();rawcap.release()
-        final,final_preview=tmp/'final.mp4',tmp/'final_preview.mp4'
-        for a,b in ((silent,final),(preview,final_preview)):
-            run(['ffmpeg','-nostdin','-v','error','-i',a,'-i',source,
-                '-map','0:v:0','-map','1:a?','-c:v','copy','-c:a','aac',
-                '-b:a','192k','-movflags','+faststart',b])
-        if metadata(final)!=(w*2,h*2,n,fps) or metadata(final_preview)!=(w*8,h*2,n,fps):
-            raise RuntimeError('Final video validation failed')
-        if digest(source)!=source_hash or digest(candidate)!=candidate_hash:
+        for index in range(info.frames):
+            ok,low=cap.read()
+            ok2,raw=rawcap.read()
+            if not ok or not ok2:
+                raise RuntimeError('Input ended early')
+            base=cv2.resize(low,(w,h),interpolation=cv2.INTER_CUBIC)
+            if protected(guidance,index,info.fps):
+                safe,alpha=base,0
+                counts['protected']+=1
+            else:
+                safe,alpha,_=guarded_frame(low,raw,strength=strength,base=base)
+                if alpha and previous_low is not None and not is_cut(previous_low,low):
+                    change=cv2.absdiff(safe,previous_safe).mean()
+                    baseline=cv2.absdiff(base,previous_base).mean()
+                    if change>baseline+6.:
+                        safe,alpha=base,0
+                        counts['temporal_fallback']+=1
+            if not alpha:
+                counts['fallback']+=1
+            enc.write(safe.tobytes())
+            comparison.write(_preview(low,base,raw,safe).tobytes())
+            previous_low,previous_safe,previous_base=low,safe,base
+            counts['frames']+=1
+        if cap.read()[0] or rawcap.read()[0]:
+            raise ValueError('Unexpected trailing frames')
+    return counts
+
+
+def video_guard(source, candidate, output, comparison, report, *, guidance=None, strength=.55):
+    source,candidate=Path(source).resolve(),Path(candidate).resolve()
+    targets=[Path(p).absolute() for p in (output,comparison,report)]
+    output,comparison,report=targets
+    if len({p.resolve() for p in (source,candidate,*targets)}) != 5:
+        raise ValueError('Input and output paths must be unique')
+    if not source.is_file() or not candidate.is_file():
+        raise FileNotFoundError('Input missing')
+    if any(p.exists() or p.is_symlink() for p in targets):
+        raise FileExistsError('Refusing overwrite')
+    if not 0<=strength<=1:
+        raise ValueError('Invalid guard strength')
+    if any(p.suffix.lower()!='.mp4' for p in (output,comparison)):
+        raise ValueError('Output and preview must be MP4')
+    info=inspect_video(source)
+    info.validate_output(inspect_video(candidate))
+    if info.width%2 or info.height%2:
+        raise ValueError('Even input dimensions required')
+    source_hash,candidate_hash=hash_file(source),hash_file(candidate)
+
+    with ExitStack() as stack:
+        # Stage each item beside its destination, even across filesystems.
+        def stage(path):
+            path.parent.mkdir(parents=True,exist_ok=True)
+            folder=stack.enter_context(tempfile.TemporaryDirectory(prefix='.guarded-',dir=path.parent))
+            return Path(folder)/('final'+path.suffix)
+        final,final_preview,record=(stage(p) for p in targets)
+        silent=final.parent/'frames.tmp.mp4'
+        preview=final_preview.parent/'preview.tmp.mp4'
+        counts=_render(source,candidate,info,silent,preview,guidance,strength)
+        restore_audio(source,info,silent,final)
+        restore_audio(source,info,preview,final_preview,width_scale=8)
+        if hash_file(source)!=source_hash or hash_file(candidate)!=candidate_hash:
             raise RuntimeError('An input was modified')
         result={'status':'experimental_guarded_output','raw_neural_quality_proven':False,
                 'source_sha256':source_hash,'candidate_sha256':candidate_hash,'counts':counts,
                 'config':{'strength':strength,'max_lr_error':12,'max_edge_ratio':2.2},
                 'warning':'Heuristic guards do not prove accuracy, identity, lip sync, or perceptual quality'}
-        record=tmp/'audit.json';record.write_text(json.dumps(result,indent=2))
-        published=[]
-        try:
-            for src,dst in ((final,output),(final_preview,comparison),(record,report)):
-                os.link(src,dst);published.append(dst)
-        except BaseException:
-            for p in published:p.unlink()
-            raise
+        record.write_text(json.dumps(result,indent=2),encoding='utf-8')
+        publish_new((record,report),(final_preview,comparison),(final,output))
         return result
 
 

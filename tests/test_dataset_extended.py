@@ -48,6 +48,13 @@ class TrainerTests(unittest.TestCase):
             dataset=root/'data'
             forge(output=dataset,synthetic_fill=1,width=256,height=144,fps=6,frames=8)
             ckpt=root/'model.pt'
+            existing=ckpt.with_suffix('.train.json')
+            existing.write_text('keep')
+            with self.assertRaises(FileExistsError):
+                train(dataset,ckpt,steps_per_epoch=1)
+            self.assertEqual(existing.read_text(),'keep')
+            self.assertFalse(ckpt.exists())
+            existing.unlink()
             report=train(dataset,ckpt,epochs=1,steps_per_epoch=1,patch=32,channels=8)
             self.assertFalse(report['production_ready'])
             pair=list(read_jsonl(dataset/'train_pairs.jsonl'))[0]
@@ -56,7 +63,7 @@ class TrainerTests(unittest.TestCase):
                 infer(source,root/'out.mp4',ckpt)
             response=infer(source,root/'out.mp4',ckpt,tile=64,allow_unvalidated=True)
             self.assertEqual((response['frames'],response['width'],response['height']), (8,256,144))
-            ref=model=TemporalRefiner(channels=8)
+            model=TemporalRefiner(channels=8)
             batch=torch.rand(1,3,3,32,32)
             self.assertTrue(torch.allclose(model(batch),batch[:,:,1]))
             with self.assertRaises(ValueError):

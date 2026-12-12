@@ -14,6 +14,7 @@ import tempfile
 from dataclasses import asdict, dataclass
 from fractions import Fraction
 from pathlib import Path
+from .media_contract import inspect_video, restore_audio
 
 ENGINES = ('bicubic', 'fastvr', 'seedvr2', 'flashvsr_plus', 'realbasicvsr', 'temporal_refiner')
 
@@ -68,7 +69,7 @@ def detect_scene_frames(video, metadata, *, threshold=0.35, min_scene_frames=8):
 
 def _overlaps(start, end, item):
     a, b = float(item.get('start', item.get('time', -1))), float(item.get('end', item.get('time', -1)))
-    return a < end and b >= start
+    return a < end and b > start
 
 
 def _text_at(start, end, items, radius=1.0):
@@ -143,7 +144,8 @@ def write_plan(plan, destination, metadata=None):
     destination.parent.mkdir(parents=True, exist_ok=True)
     report = {'schema_version': 1, 'metadata': metadata or {},
               'scenes': [asdict(item) for item in plan]}
-    destination.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
+    with destination.open('x',encoding='utf-8') as stream:
+        json.dump(report,stream,ensure_ascii=False,indent=2)
 
 
 def _run(cmd, cwd=None):
@@ -170,7 +172,7 @@ def _external(engine, source, target, config):
         refiner_infer(source,target,config['checkpoint'],
                       device=config.get('device','cpu'),
                       tile=int(config.get('tile',160)),
-                      allow_unvalidated=bool(config.get('allow_unvalidated',False)))
+                      allow_unvalidated=config.get('allow_unvalidated') is True)
         return
     if engine == 'fastvr':
         from .fastvr_backend import main as fastvr_main
@@ -192,16 +194,20 @@ def execute_plan(source, output, plans, metadata, engine_config=None):
     """Run scene-local enhancement and reassemble with the *original* audio.
 
     Returns only after frame-count, FPS and dimensions checks. Never overwrites.
-    The last publication uses an atomic rename from the same filesystem.
+    Publish the finished video exclusively on the same filesystem.
     """
-    source, output = Path(source).resolve(), Path(output).resolve()
-    if not source.is_file() or output.exists() or output.suffix.lower() != '.mp4':
+    source, output = Path(source).resolve(), Path(output).absolute()
+    if not source.is_file() or output.exists() or output.is_symlink() or output.suffix.lower() != '.mp4':
         raise ValueError('Input missing, output exists, or output is not MP4')
     if not plans or plans[0].start_frame != 0 or plans[-1].end_frame != metadata['frames']:
         raise ValueError('Plan does not cover the full video')
     for a, b in zip(plans, plans[1:]):
         if a.end_frame != b.start_frame:
             raise ValueError('Plan has gaps or overlaps')
+    original=inspect_video(source)
+    if (metadata['width'],metadata['height'],metadata['frames'],Fraction(metadata['fps']))!=(
+        original.width,original.height,original.frames,original.fps):
+        raise ValueError('Plan metadata does not match the source')
     config = engine_config or {}
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='.adaptive-', dir=output.parent) as temp:
@@ -219,22 +225,19 @@ def execute_plan(source, output, plans, metadata, engine_config=None):
                 _external(scene.engine, clip, result, config[scene.engine])
             actual = ffprobe(result)
             expected = scene.end_frame-scene.start_frame
-            if (actual['frames'] != expected or actual['width'] != metadata['width']*2 or
+            if (actual['frames'] != expected or Fraction(actual['fps'])!=original.fps or actual['width'] != metadata['width']*2 or
                     actual['height'] != metadata['height']*2):
                 raise RuntimeError(f'Scene {scene.index} failed dimension/frame-count verification')
             restored.append(result)
         listing = tmp/'concat.txt'
         listing.write_text(''.join("file '" + str(f).replace("'", "'\\''") + "'\n" for f in restored), encoding='utf-8')
+        silent = tmp/'video.mp4'
         final = tmp/'final.mp4'
         _run(['ffmpeg','-nostdin','-v','error','-f','concat','-safe','0','-i',listing,
-              '-i',source,'-map','0:v:0','-map','1:a?','-c:v','libx264','-crf','15',
-              '-preset','medium','-c:a','aac','-b:a','192k',
-              '-movflags','+faststart',final])
-        check = ffprobe(final)
-        if (check['frames'] != metadata['frames'] or check['fps'] != metadata['fps'] or
-                check['width'] != metadata['width']*2 or check['height'] != metadata['height']*2):
-            raise RuntimeError('Final output verification failed')
-        final.replace(output)
+              '-an','-vf',f'setpts=N/({original.fps}*TB)','-r',str(original.fps),
+              '-c:v','libx264','-crf','15','-preset','medium',silent])
+        restore_audio(source,original,silent,final)
+        output.hardlink_to(final)
     return output
 
 

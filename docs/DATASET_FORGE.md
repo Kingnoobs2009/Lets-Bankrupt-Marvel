@@ -37,9 +37,12 @@ not a model-weight release or a claim that the complete web has been crawled.
 
 ## Installation
 
-Copy `cinemarestore/*.py` and `tests/*.py` from the archive into the existing
-repo without deleting other source modules. Python 3.11+ and the current
-CinemaRestore dependencies (NumPy, OpenCV, SciPy), and FFmpeg/FFprobe are used.
+Install with `python -m pip install .` from the project root using Python 3.11+
+and provide FFmpeg and ffprobe on PATH. The optional training command needs
+PyTorch. Both real and synthetic pairs honor the requested reference width
+and height. Choose dimensions of at least 128 divisible by four so the half-size
+H.264 frames have even dimensions.
+
 `dataset_forge` works **without PyTorch** or OCR/ASR packages. The experimental
 trainer optionally requires `pip install torch`. Weak labelling additionally
 requires `pip install faster-whisper easyocr` and model weights which may need
@@ -129,7 +132,10 @@ python -m cinemarestore.dataset_evaluate \
 
 To claim `heldout_real`, provide `--origin heldout_real --dataset PATH
 --source-id ID`; the evaluation checks the audited manifest, file paths,
-SHA256 digests and val/test split. A passing gate still requires human review
+SHA256 digests and val/test split. The evaluator checks the full catalog for
+reused sources and duplicate media across splits. Python callers must pass
+`dataset` and `source_id` for `origin='heldout_real'`. The previous boolean
+override is removed. A passing gate still requires human review
 and GPU testing. Do not select `heldout_real` for procedurally generated data.
 
 For **scene routing** an optional experimental engine is available:

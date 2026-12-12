@@ -14,8 +14,8 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from .dataset_quality import hash_file, video_probe
-from .dataset_forge import read_jsonl
+from .media_contract import inspect_video
+from .dataset_forge import audit_existing, read_jsonl
 
 
 def frames(path,max_frames=180):
@@ -82,7 +82,8 @@ def _summarize(reference, predictions):
             residual_p=p.astype(np.float32)-predictions[i-1].astype(np.float32)
             diff.append(float(np.mean(np.abs(residual_r-residual_p))))
             warp.append(_warp_error(reference[i-1],r,predictions[i-1],p))
-            rmean=float(cv2.cvtColor(r,cv2.COLOR_BGR2GRAY).mean())            rpmean=float(cv2.cvtColor(reference[i-1],cv2.COLOR_BGR2GRAY).mean())
+            rmean=float(cv2.cvtColor(r,cv2.COLOR_BGR2GRAY).mean())
+            rpmean=float(cv2.cvtColor(reference[i-1],cv2.COLOR_BGR2GRAY).mean())
             pmean=float(cv2.cvtColor(p,cv2.COLOR_BGR2GRAY).mean())
             ppmean=float(cv2.cvtColor(predictions[i-1],cv2.COLOR_BGR2GRAY).mean())
             flicker.append(abs((rmean-rpmean)-(pmean-ppmean)))
@@ -95,34 +96,47 @@ def _summarize(reference, predictions):
 
 def verify_holdout(dataset, source_id, reference, low_res):
     root=Path(dataset).resolve()
-    for item in read_jsonl(root/'train_pairs.jsonl'):
-        if item.get('source_id') != source_id:
-            continue
-        if item.get('origin')=='synthetic' or item.get('split') not in ('val','test'):
-            raise ValueError('This sample is not independent held-out real data')
-        for kind,given in (('reference',reference),('input',low_res)):
-            target=(root/item[kind]).resolve()
-            if target != Path(given).resolve() or hash_file(target)!=item.get(kind+'_sha256'):
-                raise ValueError('Holdout media or digest does not match audited catalog')
-        return True
-    raise ValueError('Holdout source ID not present in the dataset manifest')
+    matches=[row for row in read_jsonl(root/'train_pairs.jsonl') if row.get('source_id')==source_id]
+    if not source_id or len(matches)!=1:
+        raise ValueError('Expected exactly one matching holdout source')
+    item=matches[0]
+    if (item.get('origin') not in ('commons','archive','locally_owned')
+        or item.get('people_voice_reviewed') is not True or item.get('split') not in ('val','test')):
+        raise ValueError('No reviewed real holdout for this source')
+    if not audit_existing(root,check_media=True)['passed']:
+        raise ValueError('Holdout dataset audit failed')
+    for kind,given in (('reference',reference),('input',low_res)):
+        if (root/item[kind]).resolve()!=Path(given).resolve():
+            raise ValueError('Holdout media does not match audited catalog')
+    return True
 
-def evaluate(reference, low_res, restored, *, origin='synthetic',holdout_verified=False,
+
+def evaluate(reference, low_res, restored, *, origin='synthetic',dataset=None,source_id=None,
              min_psnr_gain=.1, max_warp_regression=.03, min_ssim_gain=-.002):
-    if origin=='heldout_real' and not holdout_verified:
-        raise ValueError('Holdout status must be verified against a dataset manifest')
+    if origin not in ('synthetic','training_real','heldout_real'):
+        raise ValueError('Unrecognized evaluation origin')
+    holdout_verified=False
+    if origin=='heldout_real':
+        if not dataset or not source_id:
+            raise ValueError('A manifest and source ID are required for held-out footage')
+        holdout_verified=verify_holdout(dataset,source_id,reference,low_res)
+    videos=[inspect_video(p) for p in (reference,low_res,restored)]
+    if not 2 <= videos[0].frames <= 180:
+        raise ValueError('Expected 2..180 frames for temporal evaluation')
+    videos[1].validate_output(videos[0])
+    videos[1].validate_output(videos[2])
     ref=frames(reference);lr=frames(low_res);pred=frames(restored)
-    if not (len(ref)==len(lr)==len(pred)):
+    if not (len(ref)==len(lr)==len(pred)==videos[0].frames):
         raise ValueError('Frames misaligned')
     h,w=ref[0].shape[:2]
-    if not all(x.shape[:2]==(h//2,w//2) for x in lr):
+    if h%2 or w%2 or not all(x.shape[:2]==(h//2,w//2) for x in lr):
         raise ValueError('Reference and LR are not 2x aligned')
     bicubic=[cv2.resize(x,(w,h),interpolation=cv2.INTER_CUBIC) for x in lr]
     base=_summarize(ref,bicubic);candidate=_summarize(ref,pred)
     psnr_delta=candidate['psnr_db']-base['psnr_db']
     ssim_delta=candidate['ssim_luma']-base['ssim_luma']
-    warp_before=base['flow_warp_temporal_error'] or 1e-6
-    warp_delta=(candidate['flow_warp_temporal_error']-warp_before)/warp_before
+    warp_before=base['flow_warp_temporal_error']
+    warp_delta=(candidate['flow_warp_temporal_error']-warp_before)/max(warp_before,1e-6)
     local_gates={'psnr_gain':psnr_delta>=min_psnr_gain,
                  'ssim_regression':ssim_delta>=min_ssim_gain,
                  'temporal_regression':warp_delta<=max_warp_regression}
@@ -147,11 +161,11 @@ def main(argv=None):
     p.add_argument('--source-id',help='Source ID proving held-out membership')
     p.add_argument('--out',type=Path,required=True)
     args=p.parse_args(argv)
-    verified = verify_holdout(args.dataset,args.source_id,args.reference,args.low_res) if args.origin=='heldout_real' and args.dataset and args.source_id else False
-    result=evaluate(args.reference,args.low_res,args.restored,origin=args.origin,holdout_verified=verified)
     if args.out.exists():raise FileExistsError('Refusing to overwrite evaluation')
+    result=evaluate(args.reference,args.low_res,args.restored,origin=args.origin,dataset=args.dataset,source_id=args.source_id)
     args.out.parent.mkdir(parents=True,exist_ok=True)
-    args.out.write_text(json.dumps(result,indent=2),encoding='utf-8')
+    with args.out.open('x',encoding='utf-8') as stream:
+        json.dump(result,stream,indent=2)
     print(json.dumps(result,indent=2))
 
 

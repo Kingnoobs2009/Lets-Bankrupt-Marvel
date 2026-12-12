@@ -28,6 +28,11 @@ class ControllerTests(unittest.TestCase):
         self.assertEqual([p.engine for p in plans],['bicubic','seedvr2'])
         self.assertEqual(plans[0].profile,'motion_safe')
 
+    def test_speech_ending_exactly_at_cut_does_not_protect_next_scene(self):
+        guidance={'segments':[{'start':0,'end':5,'delivery_cue':'energetic'}]}
+        plans=plan_scenes(guidance,INFO,scene_frames=[0,120,240],allowed=('bicubic','seedvr2'),primary='seedvr2')
+        self.assertEqual([p.engine for p in plans],['bicubic','seedvr2'])
+
     def test_fast_speech_protects_lips(self):
         guidance={'segments':[{'start':0,'end':4,'speech_rate_wps':4.0,'delivery_cue':'neutral'}]}
         self.assertEqual(plan_scenes(guidance,INFO,allowed=('bicubic','fastvr'),primary='fastvr')[0].engine,'bicubic')
@@ -91,7 +96,6 @@ class ControllerTests(unittest.TestCase):
             execute_plan(src,out,plan,info)
             self.assertEqual(ffprobe(out)['frames'],12)
 
-if __name__=='__main__': unittest.main()
 
 class SceneDetectionTests(unittest.TestCase):
     def test_scene_cut_detection(self):
@@ -111,3 +115,5 @@ class SceneDetectionTests(unittest.TestCase):
             self.assertEqual(info['frames'],32)
             cuts=detect_scene_frames(joined,info,threshold=.15)
             self.assertEqual(cuts,[0,16,32])
+
+if __name__=="__main__": unittest.main()
