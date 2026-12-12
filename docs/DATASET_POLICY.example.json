@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "approved_providers": ["commons", "archive"],
+  "default_external_download": false,
+  "max_items_per_search": 10,
+  "max_download_per_file_mb": 128,
+  "min_reference_short_edge_px": 720,
+  "default_synthetic_backfill": 4,
+  "model_training_automatic": false,
+  "independent_real_holdout_required": true,
+  "private_or_gated_media": "deny",
+  "unapproved_license_or_persons": "quarantine_no_training"
+}

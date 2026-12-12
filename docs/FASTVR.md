@@ -15,11 +15,19 @@ python -m cinemarestore.fastvr_backend input.mp4 output.mp4 \
   --checkpoint /absolute/path/to/checkpoints/FastVR
 ```
 
-The adapter uses 2x output, 720-pixel processing short edge, streaming,
-denoise tiling and low-memory mode by default. It checks dimensions, decoded
-frame count and average FPS before publishing. Audio and per-frame timestamps
-are not independently validated by this adapter. Do not treat it as a
-replacement for the existing verified media pipeline.
+The adapter requests streaming, denoise tiling, a processing short edge of
+720 pixels and 2× output. Low-memory mode defaults to on. The isolated
+interpreter path is preserved even if it is a virtual environment symlink.
+
+Use one progressive SDR video stream with constant frame timing. The adapter
+checks every decoded presentation timestamp, frame count, exact rational
+rate and dimensions. Variable timing and nonzero candidate start times are
+rejected. All source audio tracks are aligned to the first source video frame
+and transcoded to AAC. Candidate audio is discarded. Existing outputs are
+never replaced. These checks do not establish perceptual lip sync or quality.
+
+Run the CPU adapter tests without upstream weights or CUDA with
+`python -m unittest discover -s tests -p test_fastvr_backend.py -v`.
 
 GPU acceptance pending: compare against bicubic and existing models on identical
 360p inputs, measuring reference fidelity, motion-compensated temporal error,
