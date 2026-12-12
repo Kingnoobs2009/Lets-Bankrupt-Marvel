@@ -1,46 +1,82 @@
-"""Experimental FastVR streaming adapter; model dependencies stay isolated."""
+"""Experimental, opt-in 2x FastVR adapter for an isolated CUDA environment."""
+
 import argparse
-import json
 import subprocess
 import tempfile
 from pathlib import Path
 
+from .media_contract import inspect_video, restore_audio
 
-def probe(path):
-    data=json.loads(subprocess.check_output([
-        'ffprobe','-v','error','-select_streams','v:0','-count_frames',
-        '-show_entries','stream=width,height,nb_read_frames,avg_frame_rate',
-        '-of','json',str(path)],text=True))
-    return data['streams'][0]
+
+def _render(source, directory, args):
+    # Resolving the interpreter symlink can silently exit a virtual environment.
+    command = [
+        str(args.python.absolute()),
+        "-m",
+        "fastvr.infer",
+        "--ckpt_path",
+        str(args.checkpoint.resolve()),
+        "--input",
+        str(source),
+        "--output_dir",
+        str(directory),
+        "--upscale",
+        "2",
+        "--target_short_edge",
+        "720",
+        "--streaming",
+        "--enable_denoise_tiling",
+        "--low_memory",
+        args.low_memory,
+        "--save_formats",
+        "mp4",
+    ]
+    subprocess.run(command, check=True)
+    outputs = [p for p in directory.rglob("*.mp4") if p.is_file()]
+    if len(outputs) != 1 or not outputs[0].resolve().is_relative_to(
+        directory.resolve()
+    ):
+        raise RuntimeError(
+            "Expected exactly one FastVR output inside its work directory"
+        )
+    return outputs[0]
 
 
 def main(argv=None):
-    p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('input',type=Path);p.add_argument('output',type=Path)
-    p.add_argument('--python',required=True,type=Path)
-    p.add_argument('--checkpoint',required=True,type=Path)
-    p.add_argument('--low-memory',choices=['auto','on','off'],default='on')
-    a=p.parse_args(argv)
-    src,dst=a.input.resolve(),a.output.resolve()
-    if not src.is_file() or dst.exists() or dst.suffix.lower()!='.mp4':
-        p.error('Input must exist and output must be a new MP4')
-    if not a.checkpoint.is_dir(): p.error('Checkpoint directory is missing')
-    original=probe(src)
-    dst.parent.mkdir(parents=True,exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=dst.parent) as td:
-        work=Path(td)
-        subprocess.run([str(a.python.resolve()),'-m','fastvr.infer',
-            '--ckpt_path',str(a.checkpoint.resolve()),'--input',str(src),
-            '--output_dir',str(work),'--upscale','2','--target_short_edge','720',
-            '--streaming','--enable_denoise_tiling','--low_memory',a.low_memory,
-            '--save_formats','mp4'],check=True)
-        outputs=list(work.rglob('*.mp4'))
-        if len(outputs)!=1: raise RuntimeError('Expected a single MP4 from FastVR')
-        result=probe(outputs[0])
-        if any(int(result[k])!=2*int(original[k]) for k in ('width','height')):
-            raise RuntimeError('FastVR output dimensions do not match 2x')
-        if any(result.get(k)!=original.get(k) or not original.get(k) for k in ('nb_read_frames','avg_frame_rate')):
-            raise RuntimeError('FastVR output frame count or FPS changed')
-        dst.hardlink_to(outputs[0])
+    """Accept an argument list from the adaptive scene controller or the shell."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("input", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument(
+        "--python", required=True, type=Path, help="FastVR environment interpreter"
+    )
+    parser.add_argument("--checkpoint", required=True, type=Path)
+    parser.add_argument("--low-memory", choices=["auto", "on", "off"], default="on")
+    args = parser.parse_args(argv)
+    source = args.input.resolve()
+    target = args.output.absolute()
+    if (
+        not source.is_file()
+        or target.exists()
+        or target.is_symlink()
+        or target.suffix.lower() != ".mp4"
+    ):
+        parser.error("Input must exist and output must be a new MP4")
+    if not args.checkpoint.is_dir() or not args.python.is_file():
+        parser.error("FastVR interpreter and checkpoint directory must exist")
 
-if __name__=='__main__':main()
+    original = inspect_video(source)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".fastvr-", dir=target.parent) as tmp:
+        work = Path(tmp)
+        renders = work / "renders"
+        renders.mkdir()
+        candidate = _render(source, renders, args)
+        final = work / "final.mp4"
+        restore_audio(source, original, candidate, final)
+        # Exclusive publication also protects files created during inference.
+        target.hardlink_to(final)
+
+
+if __name__ == "__main__":
+    main()
