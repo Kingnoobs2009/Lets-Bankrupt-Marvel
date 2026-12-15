@@ -5,21 +5,20 @@ manifest declares the evaluation split and independent source groups. Reports
 are evidence for a quality decision, never automatic research-task completion.
 """
 import argparse
-from contextlib import ExitStack, closing
-from fractions import Fraction
 import hashlib
-from itertools import zip_longest
 import json
 import os
-from pathlib import Path
 import platform
 import subprocess
 import tempfile
 import time
+from contextlib import ExitStack, closing
+from fractions import Fraction
+from itertools import zip_longest
+from pathlib import Path
 
 import cv2
 import numpy as np
-
 
 METRICS = ("psnr_db", "ssim", "luma_mae", "rgb_mae", "chroma_mae", "high_frequency_mae",
            "temporal_reference_mae", "motion_compensated_reference_mae")
@@ -161,6 +160,17 @@ def _finish(process):
         process.wait()
 
 
+def _check_decode(process, errors):
+    # Both tools can report a truncated stream at log level "error" yet
+    # return status zero. Never score a surviving prefix as a complete clip.
+    code = process.wait()
+    size = errors.seek(0, os.SEEK_END)
+    if code or size:
+        errors.seek(max(0, size - 8000))
+        detail = errors.read().decode(errors="replace").strip()
+        raise RuntimeError(f"Media decode failed ({process.args[0]}, status {code}): {detail}")
+
+
 def timestamps(path):
     """Stream exact rational PTS; do not make a VFR clip look CFR."""
     with tempfile.TemporaryFile() as errors:
@@ -185,9 +195,7 @@ def timestamps(path):
                     raise ValueError("frame timestamps must increase strictly")
                 previous = stamp
                 yield stamp
-            if process.wait() != 0:
-                errors.seek(0)
-                raise RuntimeError(errors.read().decode(errors="replace"))
+            _check_decode(process, errors)
         finally:
             process.stdout.close()
             _finish(process)
@@ -210,9 +218,7 @@ def raw_frames(path, metadata):
                 if len(data) != size:
                     raise RuntimeError("decoder returned a truncated frame")
                 yield np.frombuffer(data, np.uint8).reshape(height, width, 3)
-            if process.wait() != 0:
-                errors.seek(0)
-                raise RuntimeError(errors.read().decode(errors="replace"))
+            _check_decode(process, errors)
         finally:
             process.stdout.close()
             _finish(process)

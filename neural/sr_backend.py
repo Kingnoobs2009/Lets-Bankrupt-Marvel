@@ -161,8 +161,19 @@ class RealESRGANBackend(_Backend):
         return result
 
 
-def create_backend(model_id, weights_path, *, device='cpu', tile=128, halo=None, precision='fp32'):
+def create_backend(model_id, weights_path, *, device='cpu', tile=128, halo=None, precision='fp32',
+                   allow_unvalidated=False):
     """Create a verified local model. No implicit downloads or device fallback."""
+    if model_id == 'refiner-x2':
+        if allow_unvalidated is not True:
+            raise ValueError('Experimental refiner needs explicit --allow-unvalidated')
+        if weights_path is None:
+            raise ValueError('Provide the trained refiner .pt file with --weights')
+        try:
+            from neural.refiner import RefinerBackend
+        except ImportError as error:
+            raise RuntimeError('refiner-x2 requires the optional PyTorch dependency') from error
+        return RefinerBackend(weights_path, device=device, tile=tile, halo=halo, precision=precision)
     get_model_spec(model_id)
     if weights_path is None:
         raise ValueError('a verified --weights path is required for a neural method')

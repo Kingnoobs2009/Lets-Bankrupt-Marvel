@@ -59,6 +59,7 @@ def _profile(argv):
     parser.add_argument("--preset", type=Path, help="JSON preset; explicit options take precedence")
     parser.add_argument("--method", choices=METHODS, default="bicubic")
     parser.add_argument("--weights", type=Path)
+    parser.add_argument("--allow-unvalidated", action="store_true", help="opt into experimental refiner-x2")
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     parser.add_argument("--precision", choices=("fp32", "fp16"), default="fp32")
     parser.add_argument("--tile", type=int, default=128)
@@ -80,7 +81,7 @@ def _profile(argv):
                            device=args.device, weights=args.weights, precision=args.precision,
                            tile=args.tile, halo=args.halo, crf=args.crf,
                            config=Config(radius=args.radius, tile=fusion_tile), context=context,
-                           audio=args.audio, fps=args.fps)
+                           audio=args.audio, fps=args.fps, allow_unvalidated=args.allow_unvalidated)
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 3 if result["allocator_budget_passed"] is False else 0
 
@@ -109,9 +110,16 @@ def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     parser = argparse.ArgumentParser(prog="cinemarestore", description="Measured video restoration tools")
     parser.add_argument("--version", action="version", version=__version__)
-    parser.add_argument("command", nargs="?", choices=("restore", "doctor", "profile", "models", "fetch-model"),
+    parser.add_argument("command", nargs="?", choices=("restore", "doctor", "profile", "models", "fetch-model", "train-refiner"),
                         help="use COMMAND --help for its options")
     try:
+        if argv and argv[0] == "train-refiner":
+            try:
+                from .refiner_train import main as train_main
+            except ImportError as error:
+                raise RuntimeError("Training requires the optional PyTorch dependency") from error
+            train_main(argv[1:])
+            return 0
         if argv and argv[0] == "restore":
             from restore_video import main as restore_main
             result = restore_main(argv[1:])

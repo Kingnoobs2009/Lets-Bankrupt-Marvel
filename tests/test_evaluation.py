@@ -1,18 +1,27 @@
 import copy
 import json
-from pathlib import Path
 import shutil
 import subprocess
 import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 import cv2
 import numpy as np
 
 from benchmark.evaluate_video import (
-    METRICS, assert_contract, bootstrap_deltas, evaluate_frames,
-    evaluate_manifest, paired_frames, probe_video, timestamps, timestamp_tolerances, validate_manifest,
+    METRICS,
+    assert_contract,
+    bootstrap_deltas,
+    evaluate_frames,
+    evaluate_manifest,
+    paired_frames,
+    probe_video,
+    raw_frames,
+    timestamp_tolerances,
+    timestamps,
+    validate_manifest,
 )
 
 
@@ -175,6 +184,19 @@ class EvaluationTests(unittest.TestCase):
             self.assertEqual(json.loads(output.read_text())["paired_deltas"]["luma_mae"]["candidate_minus_baseline"], 0.)
             with self.assertRaises(FileExistsError):
                 evaluate_manifest(manifest, output, bootstrap_samples=100)
+
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "FFmpeg required")
+    def test_truncated_input_cannot_be_scored_as_a_shorter_clip(self):
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "incomplete.mkv"
+            self.write_video(source)
+            metadata = probe_video(source)
+            with source.open("r+b") as handle:
+                handle.truncate(source.stat().st_size // 2)
+            with self.assertRaises(RuntimeError):
+                list(timestamps(source))
+            with self.assertRaises(RuntimeError):
+                list(raw_frames(source, metadata))
 
     @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "FFmpeg required")
     def test_native_video_frame_count_mismatch_fails_without_report(self):

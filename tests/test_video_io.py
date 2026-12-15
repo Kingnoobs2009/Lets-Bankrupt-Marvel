@@ -1,17 +1,19 @@
 """Media-level contracts: timestamps, exact pixels, transactional output and models."""
 import json
-from pathlib import Path
+import os
 import shutil
 import subprocess
 import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
 import cv2
 import numpy as np
 
+from cinemarestore.publish import publish_new
 from neural.video_pipeline import Config, restore_stream, validate_context
-from restore_video import decoded_frames, media_info, probe, run
-
+from restore_video import _validate_video, decoded_frames, media_info, probe, run
 
 FFMPEG = bool(shutil.which('ffmpeg') and shutil.which('ffprobe'))
 
@@ -43,6 +45,34 @@ def audio_samples(path):
 
 
 class StreamContracts(unittest.TestCase):
+    def test_wide_gamut_matrix_without_primaries_is_rejected(self):
+        for matrix in ('bt2020nc', 'bt2020c'):
+            with self.subTest(matrix=matrix), self.assertRaisesRegex(ValueError, 'wide-gamut'):
+                _validate_video({'width': 48, 'height': 32, 'avg_frame_rate': '24/1',
+                                 'color_space': matrix})
+
+    def test_publication_conflict_preserves_replaced_sidecar(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            staged, sidecar, target = root/'staged', root/'sidecar', root/'video'
+            staged.write_text('evidence')
+            link = os.link
+
+            def replace_before_commit(source, destination):
+                if destination == target:
+                    sidecar.unlink()
+                    sidecar.symlink_to(staged)
+                    raise FileExistsError('conflict')
+                link(source, destination)
+
+            with (
+                patch('cinemarestore.publish.os.link', side_effect=replace_before_commit),
+                self.assertRaises(FileExistsError),
+            ):
+                publish_new((staged, sidecar), (staged, target))
+            self.assertTrue(sidecar.is_symlink())
+            self.assertFalse(target.exists())
+
     def test_falsey_context_is_not_silently_discarded(self):
         frame = np.zeros((32, 48, 3), np.uint8)
         for invalid in ([], '', False, 0):
@@ -180,6 +210,44 @@ class VideoIOTests(unittest.TestCase):
             run(self.folder/'source.mkv', target)
         self.assertEqual(trace.read_text(), 'keep me')
         self.assertFalse(target.exists())
+
+    def test_dangling_output_link_is_not_followed(self):
+        source, target = self.folder/'input.mkv', self.folder/'output.mp4'
+        source_video(source, tracks=0)
+        destination = self.folder/'unrequested.mp4'
+        target.symlink_to(destination)
+        with self.assertRaises(FileExistsError):
+            run(source, target)
+        self.assertTrue(target.is_symlink())
+        self.assertFalse(destination.exists())
+        self.assertFalse(destination.with_suffix('.report.json').exists())
+
+    def test_source_replacement_cannot_mix_video_audio_and_hashes(self):
+        source, target = self.folder/'input.mkv', self.folder/'output.mp4'
+        source_video(source)
+        replacement = self.folder/'replacement.mkv'
+        source_video(replacement, tracks=2)
+
+        def replace_source(status):
+            if status['frames'] == 1:
+                replacement.replace(source)
+
+        with self.assertRaisesRegex(RuntimeError, 'changed during restoration'):
+            run(source, target, progress=replace_source)
+        self.assertEqual(list(self.folder.iterdir()), [source])
+
+    def test_partial_decode_never_publishes_a_complete_video(self):
+        source, target = self.folder/'input.mkv', self.folder/'output.mp4'
+        source_video(source, tracks=0)
+        with source.open('r+b') as handle:
+            handle.truncate(source.stat().st_size // 2)
+        # FFmpeg can decode several complete frames and exit 0 while reporting
+        # the truncated Matroska stream only through its error log.
+        with self.assertRaises((ValueError, RuntimeError)):
+            run(source, target)
+        with self.assertRaises(ValueError):
+            media_info(source, count_frames=True)
+        self.assertEqual(list(self.folder.iterdir()), [source])
 
     def test_neural_missing_weights_fails_before_publication(self):
         source_video(self.folder/'source.mkv', tracks=0)

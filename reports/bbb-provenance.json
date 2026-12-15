@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "source": {
+    "url": "https://ftp.nluug.nl/pub/graphics/blender/demo/movies/BBB/bbb_sunflower_1080p_30fps_normal.mp4.zip",
+    "canonical_url": "https://download.blender.org/demo/movies/BBB/bbb_sunflower_1080p_30fps_normal.mp4.zip",
+    "archive_sha256": "e320fef389ec749117d0c1583945039266a40f25483881c2ff0d33207e62b362",
+    "full_source_sha256": "ae51005850b0ff757fe60c3dd7a12d754d3cd2397d87d939b55235e457f97658",
+    "filename": "bbb_sunflower_1080p_30fps_normal.mp4",
+    "size_bytes": 276134947,
+    "video": {
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "30/1",
+      "time_base": "1/30000",
+      "start_pts": 2000,
+      "pix_fmt": "yuv420p",
+      "codec_name": "h264",
+      "nb_frames": "19036"
+    }
+  },
+  "attribution": "Big Buck Bunny © Blender Foundation 2008. Sunflower version changes © Janus B. Kristensen 2013.",
+  "license": "CC-BY-3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "license_evidence": "https://bbb3d.renderfarming.net/",
+  "scope": "One compressed computer-animated film under controlled area downsampling. No live action or physical screen capture.",
+  "selection_note": "Intervals fixed before model access or scoring. Each is 16 consecutive frames at 30 fps.",
+  "changes": "Removed audio. Center-cropped 1920x1080 to 1280x720 at (320,180), converted to RGB FFV1 with FFmpeg default decoding, then applied 2x area reduction to 640x360.",
+  "source_crop_xywh": [
+    320,
+    180,
+    1280,
+    720
+  ],
+  "independent_source_groups": 1,
+  "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "clips": [
+    {
+      "id": "bbb-100",
+      "group": "blender-big-buck-bunny-sunflower-2013",
+      "scope": "animated film",
+      "description": "Character motion against a bright sky and foliage",
+      "source_start_seconds_from_first_video_frame": 100,
+      "source_start_frame": 3000,
+      "source_start_pts": 3002000,
+      "frames": 16,
+      "cuts": [],
+      "roi": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "reference": {
+        "path": "bbb-100-reference.mkv",
+        "frames": 16,
+        "width": 1280,
+        "height": 720,
+        "fps": 30,
+        "bytes": 5500616,
+        "sha256": "4ce5855be091b2718fdafaf6ebb8cf62ca88e96162da2f0602fbe64876576ed4",
+        "decoded_rgb24_sha256": "98f3da26d8ca382fa375c9ff916fd55aad93527bc37965106b70e7641f176390"
+      },
+      "input": {
+        "path": "bbb-100-input.mkv",
+        "frames": 16,
+        "width": 640,
+        "height": 360,
+        "fps": 30,
+        "bytes": 3101529,
+        "sha256": "bced72a8c2821489b7fafa568f4b5286063fc5bf3c13edeb473689ef7ba2bbc0",
+        "decoded_rgb24_sha256": "80a550cff9e95aab08bc0077c772203c3c8bac16d6d0eeb499c44f3be7a9638b"
+      }
+    },
+    {
+      "id": "bbb-235",
+      "group": "blender-big-buck-bunny-sunflower-2013",
+      "scope": "animated film",
+      "description": "Three characters by a tree in detailed grass",
+      "source_start_seconds_from_first_video_frame": 235,
+      "source_start_frame": 7050,
+      "source_start_pts": 7052000,
+      "frames": 16,
+      "cuts": [],
+      "roi": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "reference": {
+        "path": "bbb-235-reference.mkv",
+        "frames": 16,
+        "width": 1280,
+        "height": 720,
+        "fps": 30,
+        "bytes": 11039294,
+        "sha256": "44551337cfd9f0aa731bd5eddc98b788140b574ac765f153a1d9dfce6e5777a6",
+        "decoded_rgb24_sha256": "e1989beb3f597a2d89b6ac051f2024260ce1665380a2d5efe5a003bf2e1d6a51"
+      },
+      "input": {
+        "path": "bbb-235-input.mkv",
+        "frames": 16,
+        "width": 640,
+        "height": 360,
+        "fps": 30,
+        "bytes": 4957423,
+        "sha256": "14a29a6ee7e59851a1bc2c0862fea1f6ff98cd1af91e87192e47f556407670e8",
+        "decoded_rgb24_sha256": "84ed7c8f0906fc89de30fe1750f552b1c81177c61be1c9f350a149a1a1ca16ce"
+      }
+    },
+    {
+      "id": "bbb-400",
+      "group": "blender-big-buck-bunny-sunflower-2013",
+      "scope": "animated film",
+      "description": "Close-up with fur, eye motion and sky",
+      "source_start_seconds_from_first_video_frame": 400,
+      "source_start_frame": 12000,
+      "source_start_pts": 12002000,
+      "frames": 16,
+      "cuts": [],
+      "roi": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "reference": {
+        "path": "bbb-400-reference.mkv",
+        "frames": 16,
+        "width": 1280,
+        "height": 720,
+        "fps": 30,
+        "bytes": 5644629,
+        "sha256": "39718e7882ea79c25edc0f6cdb7b75ff8bcf3ef84bf849feaf8837e9f9116314",
+        "decoded_rgb24_sha256": "1b96cbba1f6fa96333dc05d8d56259b968f7b713681c6b78d08974d311a234c9"
+      },
+      "input": {
+        "path": "bbb-400-input.mkv",
+        "frames": 16,
+        "width": 640,
+        "height": 360,
+        "fps": 30,
+        "bytes": 2725959,
+        "sha256": "f97586fca49ae1bf41294259ef62cc615ff35cf5b34e490432f9317d4f5eaf90",
+        "decoded_rgb24_sha256": "5a60636e3cb5db60c3c4bb7d3d291844875221b17ae18822f6f70e34aa35b248"
+      }
+    }
+  ]
+}

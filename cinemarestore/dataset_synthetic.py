@@ -9,7 +9,6 @@ from __future__ import annotations
 import hashlib
 import json
 import math
-import os
 import subprocess
 import tempfile
 from pathlib import Path
@@ -39,14 +38,13 @@ def sha256(path):
 
 
 def _run(cmd, timeout=300):
-    p=subprocess.run([str(x) for x in cmd],capture_output=True, text=True,timeout=timeout)
-    if p.returncode:
+    p=subprocess.run([str(x) for x in cmd],capture_output=True,text=True,timeout=timeout,check=False)
+    if p.returncode or p.stderr.strip():
         raise RuntimeError('ffmpeg failed: '+p.stderr[-1200:])
 
 
 def render_frame(width, height, index, frames, scenario, seed):
     """Independent, repeatable 24-bit BGR scene with controllable failure cases."""
-    rng=np.random.default_rng(seed)
     y,x=np.mgrid[0:height,0:width]
     t=index/max(1,frames-1)
     phase=seed*.113
@@ -93,13 +91,14 @@ def build_pair(out_root, scenario, *, seed=42, width=1280,height=720,fps=12,fram
     """Create FFV1 reference and H.264 degraded input; never overwrite existing pair."""
     if scenario not in SCENARIOS:
         raise ValueError('Unknown scenario')
-    if (width<128 or height<72 or width%2 or height%2 or fps<=0 or frames<6 or
-            frames>240 or width*height>1920*1080):
+    if (any(type(n) is not int for n in (width, height, fps, frames, seed)) or
+            width<128 or height<128 or max(width,height)>8192 or width%4 or height%4 or not 1<=fps<=60 or frames<6 or
+            frames>240 or frames>180*fps or width*height>1920*1080 or seed<0):
         raise ValueError('Invalid synthetic dimensions/length')
     root=Path(out_root).resolve()
     identifier='own-'+scenario+'-'+str(seed)
     target=root/'synthetic'/identifier
-    if target.exists():
+    if target.exists() or target.is_symlink():
         raise FileExistsError('Synthetic pair already exists: '+str(target))
     (root/'synthetic').mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='.building-',dir=root/'synthetic') as td:
@@ -107,31 +106,35 @@ def build_pair(out_root, scenario, *, seed=42, width=1280,height=720,fps=12,fram
         hr=stage/'reference.mkv'
         cmd=['ffmpeg','-nostdin','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24',
              '-s:v',f'{width}x{height}','-r',str(fps),'-i','pipe:0','-an',
-             '-c:v','ffv1','-level','3','-pix_fmt','bgr0',str(hr)]
-        p=subprocess.Popen(cmd,stdin=subprocess.PIPE,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
-        try:
-            for i in range(frames):
-                frame=render_frame(width,height,i,frames,scenario,seed)
-                p.stdin.write(frame.tobytes())
-            p.stdin.close()
-            stderr=p.stderr.read()
-            p.stderr.close()
-            if p.wait(timeout=180):
-                raise RuntimeError('FFV1 encode failed: '+stderr.decode('utf-8','replace')[-1000:])
-        except BaseException:
-            if p.poll() is None:
-                p.kill()
-            p.wait()
-            p.stderr.close()
-            raise
+             '-c:v','ffv1','-level','3','-pix_fmt','bgr0','-fflags','+bitexact',str(hr)]
+        # A full stderr pipe must never block the encoder while we write frames.
+        with tempfile.TemporaryFile() as errors, subprocess.Popen(
+            cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=errors
+        ) as process:
+            try:
+                with process.stdin as sink:
+                    for i in range(frames):
+                        frame=render_frame(width,height,i,frames,scenario,seed)
+                        sink.write(frame.tobytes())
+                if process.wait(timeout=180) or errors.tell():
+                    raise BrokenPipeError("FFV1 encoder exited unsuccessfully")
+            except BrokenPipeError as exc:
+                process.kill()
+                process.wait()
+                errors.seek(0)
+                detail = errors.read().decode("utf-8", "replace")[-1000:]
+                raise RuntimeError("FFV1 encode failed: " + detail) from exc
+            except BaseException:
+                process.kill()
+                raise
         lr=stage/'degraded.mp4'
         vfilters=[DEGRADATIONS[scenario],
                   f'scale={width//2}:{height//2}:flags=area',
                   'noise=alls=6:allf=t']
         crf='37' if scenario=='compression' else '29'
-        _run(['ffmpeg','-nostdin','-v','error','-i',hr,'-an',
+        _run(['ffmpeg','-nostdin','-v','error','-filter_threads','1','-i',hr,'-an',
               '-vf',','.join(vfilters),'-c:v','libx264','-preset','veryfast',
-              '-crf',crf,'-pix_fmt','yuv420p','-g',str(fps),lr])
+              '-threads','1','-crf',crf,'-pix_fmt','yuv420p','-g',str(fps),lr])
         # Distinguish scripted motion from actual labelled human dialogue.
         info={'schema_version':1,'id':identifier,'origin':'procedural_generated',
               'source_id':identifier,'group_id':identifier,'scenario':scenario,

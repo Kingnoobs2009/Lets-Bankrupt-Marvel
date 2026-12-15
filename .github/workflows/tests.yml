@@ -29,12 +29,23 @@ jobs:
         run: |
           python -m pip wheel --no-deps . --wheel-dir dist
           python -m pip install dist/*.whl
+          python -m pip check
       - name: Installed command outside the source tree
         working-directory: ${{ runner.temp }}
         run: |
           cinemarestore --version
           cinemarestore doctor --json
           cinemarestore restore --help
+          python -m cinemarestore.dataset_forge --help
+          python -m cinemarestore.dataset_evaluate --help
+          python -m benchmark.evaluate_video --help
+          python -m benchmark.phase_control --help
+          python -m run_model --help
+          python -m baseline --help
+          ffmpeg -v error -nostdin -f lavfi -i 'testsrc2=size=64x48:rate=2:duration=1' -c:v ffv1 -threads 1 wheel-input.mkv
+          cinemarestore restore wheel-input.mkv wheel-output.mkv
+          test -s wheel-output.report.json
+          test -s wheel-output.frames.jsonl
       - name: Fetch and verify the lightweight learned baseline
         run: |
           mkdir -p reports/local-models
@@ -63,10 +74,29 @@ jobs:
           cache: pip
           cache-dependency-path: pyproject.toml
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - name: Install package and explicit CPU-only PyTorch
+      - name: Install wheel and explicit CPU-only PyTorch
         run: |
-          python -m pip install .
+          python -m pip wheel --no-deps . --wheel-dir dist
+          python -m pip install dist/*.whl
           python -m pip install 'torch>=2.6,<3' --index-url https://download.pytorch.org/whl/cpu
+          python -m pip check
+      - name: Train and run the installed refiner outside the checkout
+        working-directory: ${{ runner.temp }}
+        run: |
+          python -m cinemarestore.dataset_forge forge --output smoke-data --synthetic-fill 2 --width 256 --height 144 --fps 6 --frames 8
+          python -m cinemarestore.refiner_train --dataset smoke-data --output refiner.pt --epochs 1 --steps 2 --patch 16 --dev-count 1
+          ffmpeg -v error -nostdin -f lavfi -i 'testsrc2=size=128x72:rate=6:duration=1' -c:v ffv1 -threads 1 smoke-input.mkv
+          cinemarestore restore smoke-input.mkv smoke-result.mkv --method refiner-x2 --weights refiner.pt --allow-unvalidated
+          python - <<'PY'
+          import json, pathlib
+          training = json.loads(pathlib.Path("refiner.train.json").read_text())
+          result = json.loads(pathlib.Path("smoke-result.report.json").read_text())
+          assert training["training_pairs"] == training["development_pairs"] == 1
+          assert training["production_ready"] is False
+          assert result["model"]["sha256"] == training["checkpoint_sha256"]
+          assert result["method"] == "refiner-x2" and result["frames"] == 6
+          assert result["output_dimensions"] == [256, 144]
+          PY
       - name: Fetch pinned checkpoints and record runtime
         run: |
           mkdir -p reports/local-neural
@@ -75,21 +105,12 @@ jobs:
           cinemarestore fetch-model realesrgan-x2plus --directory models > reports/local-neural/rrdb-model.json
           cinemarestore fetch-model basicvsr-reds4-x2 --directory models > reports/local-neural/basicvsr-model.json
           cinemarestore doctor --json > reports/local-neural/runtime.json
-      - name: Require actual checkpoint tests without skips
+      - name: Require CPU model, training and video tests without skips
         run: |
-          python - <<'PY' > reports/local-neural/model-tests.log 2>&1
-          import unittest
-          for pattern in ('test_model_backend.py', 'test_temporal_backend.py'):
-              suite = unittest.defaultTestLoader.discover('tests', pattern=pattern)
-              result = unittest.TextTestRunner(verbosity=2).run(suite)
-              if not result.wasSuccessful() or result.skipped or result.testsRun == 0:
-                  raise SystemExit(1)
-          PY
-      - name: Video and profiling integration contracts
-        run: |
-          python -m unittest discover -s tests -p test_video_io.py -v > reports/local-neural/video-io-tests.log 2>&1
-          python -m unittest discover -s tests -p test_video_pipeline.py -v > reports/local-neural/pipeline-tests.log 2>&1
-          python -m unittest discover -s tests -p test_runtime.py -v > reports/local-neural/runtime-tests.log 2>&1
+          test -s tests/test_model_backend.py
+          test -s tests/test_temporal_backend.py
+          test -s tests/test_dataset_extended.py
+          python scripts/validate_release.py --require-no-skips --output reports/local-neural/checks
       - name: Export a small video through every verified model
         run: |
           ffmpeg -v error -nostdin -f lavfi -i 'testsrc2=size=32x24:rate=2:duration=1' -c:v ffv1 -pix_fmt bgr0 -threads 1 reports/local-neural/input.mkv

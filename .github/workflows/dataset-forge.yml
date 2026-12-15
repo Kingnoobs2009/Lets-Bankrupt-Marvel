@@ -12,6 +12,8 @@ on:
       - 'cinemarestore/dataset_*.py'
       - 'tests/test_dataset_*.py'
       - '.github/workflows/dataset-forge.yml'
+permissions:
+  contents: read
 jobs:
   offline:
     runs-on: ubuntu-24.04
@@ -33,8 +35,7 @@ jobs:
           python -m pip install -e .
       - name: Offline crawler policy, media and synthetic tests
         run: |
-          python -m unittest discover -s tests -p 'test_dataset_forge.py' -v
-          python -m unittest discover -s tests -p 'test_dataset_extended.py' -v
+          python -m unittest discover -s tests -p 'test_dataset_*.py' -v
       - name: Synthetic demo and integrity
         run: |
           python -m cinemarestore.dataset_forge forge --output /tmp/dataset-forge-ci --synthetic-fill 2 --width 256 --height 144 --fps 6 --frames 8
