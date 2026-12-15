@@ -40,7 +40,11 @@ cinemarestore restore input.mp4 output.mkv --method refiner-x2 --weights models/
 ```
 
 The second model improved spatial scores on short controlled examples. Motion
-errors still increased in some shots. Bicubic remains the default. The release
+errors still increased in some shots. For a more conservative correction use
+`--method refiner-detail-x2` with the same v2 weights. This mode suppresses
+low-frequency luminance shifts and reduces changes in low-contrast areas.
+See the [Sintel control](docs/SINTEL_VALIDATION.md) for a separate source
+selected before this comparison. Bicubic remains the default. The release
 check supports `--require-no-skips` when all optional models are available.
 
 ## Why are we doing this?

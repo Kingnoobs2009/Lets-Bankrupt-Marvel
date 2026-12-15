@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "scope": "CPU engineering gate; a pass does not complete the T01-T32 research taskbook",
-  "source_revision": "efdfeacb561eef9a20aaa7f805316c44c942b6f0",
+  "source_revision": "3b203a607f8c4e470306d899df520556ebc989b8",
   "working_tree_modified": false,
   "engineering_passed": true,
   "experimental_synthetic_promotion_passed": false,
@@ -23,7 +23,7 @@
       "exit_code": 0,
       "passed": true,
       "error": null,
-      "elapsed_seconds": 3.6516210109999747,
+      "elapsed_seconds": 3.7512428329998784,
       "log": "doctor.log"
     },
     {
@@ -32,18 +32,18 @@
         "/workspace/work/venv/bin/python",
         "-m",
         "scripts.release_tests",
-        "/workspace/Lets-Bankrupt-Marvel/reports/local-marvel-final/tests.json",
+        "/workspace/Lets-Bankrupt-Marvel/reports/local-marvel-detail/tests.json",
         "--require-no-skips"
       ],
       "required": true,
       "exit_code": 0,
       "passed": true,
       "error": null,
-      "elapsed_seconds": 78.09523202700007,
+      "elapsed_seconds": 105.30302332099996,
       "log": "unit-integration.log",
       "summary": {
-        "tests_run": 160,
-        "successes": 160,
+        "tests_run": 169,
+        "successes": 169,
         "failures": 0,
         "errors": 0,
         "skipped": 0,
@@ -56,13 +56,13 @@
         "/workspace/work/venv/bin/python",
         "benchmark/motion_inverse_controls.py",
         "--output",
-        "/workspace/Lets-Bankrupt-Marvel/reports/local-marvel-final/motion-controls.json"
+        "/workspace/Lets-Bankrupt-Marvel/reports/local-marvel-detail/motion-controls.json"
       ],
       "required": true,
       "exit_code": 0,
       "passed": true,
       "error": null,
-      "elapsed_seconds": 0.5707218460000831,
+      "elapsed_seconds": 0.3653001550001136,
       "log": "motion-controls.log"
     },
     {
@@ -70,13 +70,13 @@
       "command": [
         "/workspace/work/venv/bin/python",
         "benchmark/phase_control.py",
-        "/workspace/Lets-Bankrupt-Marvel/reports/local-marvel-final/phase-control"
+        "/workspace/Lets-Bankrupt-Marvel/reports/local-marvel-detail/phase-control"
       ],
       "required": true,
       "exit_code": 0,
       "passed": true,
       "error": null,
-      "elapsed_seconds": 1.6685067380000191,
+      "elapsed_seconds": 1.8315996290000385,
       "log": "phase-control.log"
     },
     {
@@ -85,13 +85,13 @@
         "/workspace/work/venv/bin/python",
         "benchmark/temporal_quality.py",
         "--output",
-        "/workspace/Lets-Bankrupt-Marvel/reports/local-marvel-final/temporal-quality.json"
+        "/workspace/Lets-Bankrupt-Marvel/reports/local-marvel-detail/temporal-quality.json"
       ],
       "required": true,
       "exit_code": 0,
       "passed": true,
       "error": null,
-      "elapsed_seconds": 2.9287585669999316,
+      "elapsed_seconds": 2.9429811620000237,
       "log": "experimental-quality.log",
       "promotion_gates": {
         "mean_psnr_vs_archived": true,

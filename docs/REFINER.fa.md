@@ -16,11 +16,12 @@ cinemarestore doctor
 
 برای نصب از کد، دستور `python -m pip install .` جایگزین نصب فایل wheel است. فرمان نصب PyTorch بالا برای لینوکس یا ویندوز روی CPU است. برای macOS یا CUDA، [بستهٔ مناسب PyTorch](https://pytorch.org/get-started/locally/) را انتخاب کنید. روش پیش‌فرض به PyTorch نیاز ندارد.
 
-این دو فرمان روی یکی از ورودی‌های مصنوعی بسته اجرا می‌شوند. برای یک ویدئوی شخصی، مسیر ورودی را با مسیر فایل مجاز خودتان عوض کنید. هربار یک نام خروجی جدید انتخاب کنید.
+این سه فرمان روی یکی از ورودی‌های مصنوعی بسته اجرا می‌شوند. برای یک ویدئوی شخصی، مسیر ورودی را با مسیر فایل مجاز خودتان عوض کنید. هربار یک نام خروجی جدید انتخاب کنید.
 
 ```bash
 cinemarestore restore data/refiner-benchmark/synthetic/own-fast_motion-7100/degraded.mp4 basic.mkv --audio all
 cinemarestore restore data/refiner-benchmark/synthetic/own-fast_motion-7100/degraded.mp4 preview.mkv --method refiner-x2 --weights models/marvel-texture-x2.pt --allow-unvalidated --audio all --progress
+cinemarestore restore data/refiner-benchmark/synthetic/own-fast_motion-7100/degraded.mp4 detail.mkv --method refiner-detail-x2 --weights models/marvel-texture-x2.pt --allow-unvalidated --audio all --progress
 ```
 
 برای نمایش معمولی از خروجی MP4 و برای ارزیابی پیکسل‌ها از MKV بدون اتلاف استفاده کنید. هر خروجی دو فایل همراه با پسوندهای `.report.json` و `.frames.jsonl` دارد. ورودی باید SDR، پیشرونده و با پیکسل‌های مربعی باشد. در خروجی با نرخ ثابت، ویدئوی دارای نرخ متغیر ممکن است فریم تکراری یا حذف‌شده داشته باشد. زیرنویس و پیوست‌ها منتقل نمی‌شوند.
@@ -30,6 +31,7 @@ cinemarestore restore data/refiner-benchmark/synthetic/own-fast_motion-7100/degr
 - `bicubic` پیش‌فرض است. ابعاد هر محور تصویر را دو برابر می‌کند.
 - `models/marvel-x2.pt` مدل اول است. روی الگوهای مصنوعی خوب بود ولی روی فیلم افت داشت.
 - `models/marvel-texture-x2.pt` مدل دوم است. ویژگی‌های جهت لبه و بافت متحرک چندمقیاسی به آموزش اضافه شده‌اند. از این مدل فقط پس از مقایسه روی بخش کوتاهی از ورودی مدنظر استفاده کنید.
+- با همان وزن‌های مدل دوم، حالت `refiner-detail-x2` را برای ثبات تصویر امتحان کنید. این حالت تغییرات آرام روشنایی را از اصلاح مدل جدا می‌کند و اثر مدل را در نواحی صاف کاهش می‌دهد. حالت اصلی `refiner-x2` در بیشتر آزمون‌ها امتیاز جزئیات بالاتری داشت. برای انتخاب بین دو حالت، یک بخش کوتاه دارای حرکت و بافت را با هر دو روش ببینید.
 - برای هر وزن، فایل هم‌نام `.train.json` باید کنار آن بماند. مطابقت SHA-256 خرابی فایل را مشخص می‌کند. فقط از وزن و گزارش مورد اعتماد استفاده کنید.
 
 هر دو مدل روشنایی فریم مرکزی و حداکثر دو فریم مجاور همان نما را می‌خوانند. دامنهٔ اصلاح حداکثر ۰٫۱ از بازهٔ روشنایی است. در صورت اطمینان از زمان برش‌ها، یک فایل JSON مانند `{"cuts":[120,240]}` با شمارهٔ فریم از صفر تهیه و با `--context cuts.json` معرفی کنید. تشخیص خودکار ممکن است برخی گذارهای آرام را از دست بدهد. برای کاهش حافظهٔ مدل اندازهٔ کاشی را مثلاً با `--tile 64` کمتر کنید.
@@ -59,14 +61,17 @@ python -m cinemarestore.dataset_forge forge --output data/fresh --synthetic-fill
 
 ## سنجش و محدودیت‌ها
 
-از پوشهٔ اصلی بسته اجرا کنید. برای هر آزمون مسیر خروجی جدید بدهید. اگر نمونه‌های مصنوعی سنجش در دسترس نبودند، ابتدا `python -m benchmark.refiner_quality prepare` را اجرا کنید. روش تهیهٔ نمونه‌های دارای مجوز در [راهنمای فیلم](OPEN_FOOTAGE_VALIDATION.md) و [راهنمای انیمیشن](BBB_VALIDATION.md) آمده است. فیلم‌های کامل در بسته نیستند.
+از پوشهٔ اصلی بسته اجرا کنید. برای هر آزمون مسیر خروجی جدید بدهید. اگر نمونه‌های مصنوعی سنجش در دسترس نبودند، ابتدا `python -m benchmark.refiner_quality prepare` را اجرا کنید. روش تهیهٔ نمونه‌های دارای مجوز در [راهنمای فیلم](OPEN_FOOTAGE_VALIDATION.md)، [راهنمای انیمیشن](BBB_VALIDATION.md) و [راهنمای سینتل](SINTEL_VALIDATION.md) آمده است. فیلم‌های کامل در بسته نیستند.
 
 ```bash
 python -m benchmark.refiner_quality score --weights models/marvel-texture-x2.pt --output data/score-v2
 python -m benchmark.refiner_quality score --weights models/marvel-texture-x2.pt --data data/validation-tos --tos-provenance reports/validation-tos-provenance.json --output data/score-tos
 python -m benchmark.refiner_quality score --weights models/marvel-texture-x2.pt --data data/independent --bbb-provenance reports/bbb-provenance.json --output data/score-bbb
+python -m benchmark.refiner_quality score --method refiner-detail-x2 --weights models/marvel-texture-x2.pt --data data/sintel --sintel-provenance reports/sintel-provenance.json --output data/score-sintel-detail
 python scripts/validate_release.py --output reports/local-check
 ```
+
+در دستورهای سنجش، برای مقایسهٔ حالت جدید روی هر مجموعه، گزینهٔ `--method refiner-detail-x2` را همراه با وزن دوم و پوشهٔ خروجی تازه استفاده کنید.
 
 برای اجرای سخت‌گیرانهٔ تمام آزمون‌ها بدون پرش، نسخهٔ سازگار PyTorch را نصب کنید و وزن‌های رسمی را از طریق `cinemarestore fetch-model` برای `fsrcnn-x2`، `realesrgan-x2plus` و `basicvsr-reds4-x2` بگیرید. سپس از `--require-no-skips` در اجرای اسکریپت بررسی استفاده کنید. نسخهٔ پیش‌فرض فرمان بررسی، نبود این وزن‌ها را به‌عنوان آزمون اجرا‌نشده ثبت می‌کند.
 

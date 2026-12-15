@@ -3,6 +3,7 @@
 ## 0.3.0.dev1 — CPU development build
 
 - Add two bounded three-frame luminance refiners with tiled inference, explicit opt-in and verified checkpoint receipts.
+- Add a contrast-gated detail mode for v2 weights and fixed Sintel validation clips with active-picture scoring.
 - Add resumable training, fixed development crops, controlled texture augmentation and source-group isolation checks.
 - Detect decoder errors that return a successful process status, reject truncated results, and check input identity before publication.
 - Validate per-frame timing and enforce data collection limits. Cycle through requested missing categories when generating additional synthetic samples.

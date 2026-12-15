@@ -33,7 +33,9 @@
     "reports/refiner/verification.json",
     "reports/refiner/scores.json",
     "reports/refiner/readiness.json",
-    "reports/bbb-provenance.json"
+    "reports/bbb-provenance.json",
+    "reports/sintel-provenance.json",
+    "reports/refiner/detail-verification.json"
   ],
   "remaining_inputs": [
     "representative authorized user footage and evaluation protocol",
@@ -317,6 +319,9 @@
     "weight_selection": "fixed development crops from 7 separate procedural groups",
     "opt_in_required": true,
     "production_approved": false,
-    "review": "docs/REFINER_RESULTS.fa.md"
+    "review": "docs/REFINER_RESULTS.fa.md",
+    "detail_method": "refiner-detail-x2",
+    "detail_uses_weight_version": 2,
+    "independent_animated_control": "Sintel, 3 shots / 48 frames from one source"
   }
 }
