@@ -1,0 +1,28 @@
+{
+  "accepted_real": 0,
+  "actual_neural_improvement_measured": false,
+  "coverage": {
+    "compression": 4,
+    "fast_motion": 4,
+    "fine_texture": 4,
+    "low_light": 4,
+    "mouth_motion": 4,
+    "onscreen_text": 4,
+    "shot_cut": 4
+  },
+  "data_policy": "External sources require separate rights and people/voice review; synthetic is train only.",
+  "external_discovered": 0,
+  "independent_real_holdout_required": true,
+  "models_trained": false,
+  "never_replace_weak_real_with_fake_ground_truth": true,
+  "real_speech_gap": "Not filled by procedural video; requires consented speech and reviewed transcripts",
+  "rejected": 0,
+  "remaining_gaps": [],
+  "review_needed": 0,
+  "schema_version": 1,
+  "synthetic_pairs": 28,
+  "test_pairs": 0,
+  "total_training_pairs": 28,
+  "train_pairs": 28,
+  "validation_pairs": 0
+}

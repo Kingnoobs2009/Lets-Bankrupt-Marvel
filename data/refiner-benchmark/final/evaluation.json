@@ -1,0 +1,808 @@
+{
+  "schema_version": 1,
+  "split": "validation",
+  "selection_frozen": true,
+  "dataset_context": {
+    "scope_note": "Seven new seeds from one procedural scene generator. Template overlap with training limits generalization claims.",
+    "provenance": "../fixture.json",
+    "provenance_path_base": "report directory"
+  },
+  "evaluator_sha256": "da6b91037e65f5803e8032c78ac508cca8dc8c2537f3634b700b683f07f79d5d",
+  "manifest_sha256": "3048dd45d86cca4d13bf03f4913c5d9b5ee88c46d2b2d8eca78d2c3ec88285d1",
+  "scope_counts": {
+    "real": 0,
+    "synthetic": 7
+  },
+  "scope_declaration": "supplied by the manifest; content origin is not independently authenticated",
+  "inference_access": "precomputed output files only; evaluator never invokes a restoration model",
+  "metrics": {
+    "luma_coefficients": [
+      0.29899999499320984,
+      0.5870000123977661,
+      0.11400000005960464
+    ],
+    "value_range": [
+      0,
+      1
+    ],
+    "border_crop": 4,
+    "rgb_mae": "mean absolute RGB channel error in decoded signal space",
+    "chroma_mae": "mean absolute error of RGB minus its luma; not a perceptual Delta E metric",
+    "psnr_cap_db": 120,
+    "psnr_aggregation": "mean per-frame luma PSNR",
+    "temporal_reference_mae": "absolute consecutive error difference, excluding declared cuts",
+    "motion_compensated_reference_mae": "absolute current error minus warped previous error, visible pixels only",
+    "flow": "reference-only DIS MEDIUM, shared between baseline and candidate",
+    "visibility": "in bounds, forward-backward cycle <= 1 pixel, reference luma residual <= 0.12",
+    "pts_tolerance_rule": "sum of reference/output timebase ticks plus 2 microseconds accounts for current and origin rounding; clocks requiring more than one tenth of a frame are rejected; actual tolerances recorded per clip",
+    "aggregation": "equal clip weight within group, equal independent source-group weight"
+  },
+  "bootstrap": {
+    "seed": 1907,
+    "replicates": 2000,
+    "unit": "independent source group",
+    "note": "95% percentile intervals; unavailable for fewer than two groups"
+  },
+  "paired_deltas": {
+    "psnr_db": {
+      "candidate_minus_baseline": 1.6114941312126814,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 7,
+      "clips_without_metric": 0,
+      "higher_is_better": true
+    },
+    "ssim": {
+      "candidate_minus_baseline": 0.00733710490187827,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 7,
+      "clips_without_metric": 0,
+      "higher_is_better": true
+    },
+    "luma_mae": {
+      "candidate_minus_baseline": -0.0011527465996808513,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 7,
+      "clips_without_metric": 0,
+      "higher_is_better": false
+    },
+    "rgb_mae": {
+      "candidate_minus_baseline": -0.0008232858640545018,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 7,
+      "clips_without_metric": 0,
+      "higher_is_better": false
+    },
+    "chroma_mae": {
+      "candidate_minus_baseline": -1.6090836731024847e-05,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 7,
+      "clips_without_metric": 0,
+      "higher_is_better": false
+    },
+    "high_frequency_mae": {
+      "candidate_minus_baseline": -0.0025705656617766616,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 7,
+      "clips_without_metric": 0,
+      "higher_is_better": false
+    },
+    "temporal_reference_mae": {
+      "candidate_minus_baseline": -0.0011908812646690056,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 7,
+      "clips_without_metric": 0,
+      "higher_is_better": false
+    },
+    "motion_compensated_reference_mae": {
+      "candidate_minus_baseline": 4.237092556471109e-05,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 7,
+      "clips_without_metric": 0,
+      "higher_is_better": false
+    }
+  },
+  "paired_deltas_by_scope": {
+    "synthetic": {
+      "psnr_db": {
+        "candidate_minus_baseline": 1.6114941312126814,
+        "bootstrap_95_percent_interval": null,
+        "independent_groups": 1,
+        "clips_used": 7,
+        "clips_without_metric": 0,
+        "higher_is_better": true
+      },
+      "ssim": {
+        "candidate_minus_baseline": 0.00733710490187827,
+        "bootstrap_95_percent_interval": null,
+        "independent_groups": 1,
+        "clips_used": 7,
+        "clips_without_metric": 0,
+        "higher_is_better": true
+      },
+      "luma_mae": {
+        "candidate_minus_baseline": -0.0011527465996808513,
+        "bootstrap_95_percent_interval": null,
+        "independent_groups": 1,
+        "clips_used": 7,
+        "clips_without_metric": 0,
+        "higher_is_better": false
+      },
+      "rgb_mae": {
+        "candidate_minus_baseline": -0.0008232858640545018,
+        "bootstrap_95_percent_interval": null,
+        "independent_groups": 1,
+        "clips_used": 7,
+        "clips_without_metric": 0,
+        "higher_is_better": false
+      },
+      "chroma_mae": {
+        "candidate_minus_baseline": -1.6090836731024847e-05,
+        "bootstrap_95_percent_interval": null,
+        "independent_groups": 1,
+        "clips_used": 7,
+        "clips_without_metric": 0,
+        "higher_is_better": false
+      },
+      "high_frequency_mae": {
+        "candidate_minus_baseline": -0.0025705656617766616,
+        "bootstrap_95_percent_interval": null,
+        "independent_groups": 1,
+        "clips_used": 7,
+        "clips_without_metric": 0,
+        "higher_is_better": false
+      },
+      "temporal_reference_mae": {
+        "candidate_minus_baseline": -0.0011908812646690056,
+        "bootstrap_95_percent_interval": null,
+        "independent_groups": 1,
+        "clips_used": 7,
+        "clips_without_metric": 0,
+        "higher_is_better": false
+      },
+      "motion_compensated_reference_mae": {
+        "candidate_minus_baseline": 4.237092556471109e-05,
+        "bootstrap_95_percent_interval": null,
+        "independent_groups": 1,
+        "clips_used": 7,
+        "clips_without_metric": 0,
+        "higher_is_better": false
+      }
+    }
+  },
+  "rows": [
+    {
+      "frames": 12,
+      "dimensions": [
+        640,
+        360
+      ],
+      "cuts": [],
+      "roi": null,
+      "evaluation_dimensions": [
+        640,
+        360
+      ],
+      "temporal_pairs": 11,
+      "motion_visible_pairs": 11,
+      "motion_visible_pixels": 1494915,
+      "motion_visibility_fraction": 0.6108914864264045,
+      "methods": {
+        "baseline": {
+          "psnr_db": 31.1412042764988,
+          "ssim": 0.9450415986029171,
+          "luma_mae": 0.01245355528324186,
+          "rgb_mae": 0.015198481744282446,
+          "chroma_mae": 0.009654326078054016,
+          "high_frequency_mae": 0.01608852083839828,
+          "temporal_reference_mae": 0.011285283372806994,
+          "motion_compensated_reference_mae": 0.006708756211267064
+        },
+        "candidate": {
+          "psnr_db": 32.51545915929728,
+          "ssim": 0.9505137098966551,
+          "luma_mae": 0.011676195682659244,
+          "rgb_mae": 0.014589356224592427,
+          "chroma_mae": 0.009653191236625442,
+          "high_frequency_mae": 0.014677033969643885,
+          "temporal_reference_mae": 0.01043168025428875,
+          "motion_compensated_reference_mae": 0.006755077601129627
+        }
+      },
+      "id": "own-fast_motion-7100",
+      "group": "procedural-family",
+      "scope": "synthetic",
+      "input_sha256": {
+        "reference": "435a5285fd0e8620400682c6619aec7933483f114d877a6219d60f437151443f",
+        "baseline": "de5fe39ddeef17579a3ca301f05ced15edc535243d5cbbef23a817cac7eaf40a",
+        "candidate": "e164373ec1c8a1a2d208bc23652d5486946ed0a7cf20a6e750dd239f5e36ea0a"
+      },
+      "video_contract": {
+        "reference": {
+          "width": 640,
+          "height": 360,
+          "fps": "12",
+          "time_base": "1/1000",
+          "sample_aspect_ratio": "1",
+          "color_range": "pc",
+          "color_space": "gbr",
+          "color_transfer": null,
+          "color_primaries": null
+        },
+        "baseline": {
+          "width": 640,
+          "height": 360,
+          "fps": "12",
+          "time_base": "1/1000",
+          "sample_aspect_ratio": "1",
+          "color_range": "pc",
+          "color_space": "gbr",
+          "color_transfer": null,
+          "color_primaries": null
+        },
+        "candidate": {
+          "width": 640,
+          "height": 360,
+          "fps": "12",
+          "time_base": "1/1000",
+          "sample_aspect_ratio": "1",
+          "color_range": "pc",
+          "color_space": "gbr",
+          "color_transfer": null,
+          "color_primaries": null
+        }
+      },
+      "pts_tolerances_seconds": {
+        "baseline": 0.002002,
+        "candidate": 0.002002
+      },
+      "identical_file_comparison": false
+    },
+    {
+      "frames": 12,
+      "dimensions": [
+        640,
+        360
+      ],
+      "cuts": [],
+      "roi": null,
+      "evaluation_dimensions": [
+        640,
+        360
+      ],
+      "temporal_pairs": 11,
+      "motion_visible_pairs": 11,
+      "motion_visible_pixels": 845702,
+      "motion_visibility_fraction": 0.3455929948216341,
+      "methods": {
+        "baseline": {
+          "psnr_db": 31.64820839922821,
+          "ssim": 0.9560953152242937,
+          "luma_mae": 0.010969617112501606,
+          "rgb_mae": 0.013374240485534608,
+          "chroma_mae": 0.008132232387130992,
+          "high_frequency_mae": 0.018711689662477646,
+          "temporal_reference_mae": 0.009046398813208944,
+          "motion_compensated_reference_mae": 0.0056691220040356385
+        },
+        "candidate": {
+          "psnr_db": 34.007588322765,
+          "ssim": 0.9628918497158124,
+          "luma_mae": 0.009529945428691943,
+          "rgb_mae": 0.012401497343799054,
+          "chroma_mae": 0.008109324607306165,
+          "high_frequency_mae": 0.015331535476057735,
+          "temporal_reference_mae": 0.007290055308937971,
+          "motion_compensated_reference_mae": 0.005740171054047433
+        }
+      },
+      "id": "own-low_light-7101",
+      "group": "procedural-family",
+      "scope": "synthetic",
+      "input_sha256": {
+        "reference": "ce33f95ac50aa10246d0495b626c115b1a23a35618d0faef207908fbd91dfd56",
+        "baseline": "dd89565f7354e1c2bf81401d2bfe7fbb4f5aa0691a19082a50221412cdb0eafd",
+        "candidate": "e6dd4ca24805da3da28f89da5e71b24c561b5ff408ed969bfa951fe53e9f9359"
+      },
+      "video_contract": {
+        "reference": {
+          "width": 640,
+          "height": 360,
+          "fps": "12",
+          "time_base": "1/1000",
+          "sample_aspect_ratio": "1",
+          "color_range": "pc",
+          "color_space": "gbr",
+          "color_transfer": null,
+          "color_primaries": null
+        },
+        "baseline": {
+          "width": 640,
+          "height": 360,
+          "fps": "12",
+          "time_base": "1/1000",
+          "sample_aspect_ratio": "1",
+          "color_range": "pc",
+          "color_space": "gbr",
+          "color_transfer": null,
+          "color_primaries": null
+        },
+        "candidate": {
+          "width": 640,
+          "height": 360,
+          "fps": "12",
+          "time_base": "1/1000",
+          "sample_aspect_ratio": "1",
+          "color_range": "pc",
+          "color_space": "gbr",
+          "color_transfer": null,
+          "color_primaries": null
+        }
+      },
+      "pts_tolerances_seconds": {
+        "baseline": 0.002002,
+        "candidate": 0.002002
+      },
+      "identical_file_comparison": false
+    },
+    {
+      "frames": 12,
+      "dimensions": [
+        640,
+        360
+      ],
+      "cuts": [],
+      "roi": null,
+      "evaluation_dimensions": [
+        640,
+        360
+      ],
+      "temporal_pairs": 11,
+      "motion_visible_pairs": 11,
+      "motion_visible_pixels": 1482696,
+      "motion_visibility_fraction": 0.605898237263312,
+      "methods": {
+        "baseline": {
+          "psnr_db": 30.82833230194802,
+          "ssim": 0.9508676197452036,
+          "luma_mae": 0.012565149029678882,
+          "rgb_mae": 0.015449641333159457,
+          "chroma_mae": 0.009552961437043452,
+          "high_frequency_mae": 0.019817534559107296,
+          "temporal_reference_mae": 0.010224897649649161,
+          "motion_compensated_reference_mae": 0.007633094536115172
+        },
+        "candidate": {
+          "psnr_db": 32.49259475936077,
+          "ssim": 0.9585177634357462,
+          "luma_mae": 0.011300779679072453,
+          "rgb_mae": 0.014573653214326037,
+          "chroma_mae": 0.009536088984232671,
+          "high_frequency_mae": 0.016606627279185732,
+          "temporal_reference_mae": 0.009016381731055319,
+          "motion_compensated_reference_mae": 0.007691467484049144
+        }
+      },
+      "id": "own-onscreen_text-7102",
+      "group": "procedural-family",
+      "scope": "synthetic",
+      "input_sha256": {
+        "reference": "b105cddb9e8885b2d8c533012ba01ac77c92f232e0c6a0c0ea5f41a2fe056efc",
+        "baseline": "8cc351348cfd1757f320170b2404633c48c8f679c86e249e0db22795d692c134",
+        "candidate": "79e779403cd74c1b04c28d4a26f8f6b9d87187de000d467dc609f11cbaa01a8b"
+      },
+      "video_contract": {
+        "reference": {
+          "width": 640,
+          "height": 360,
+          "fps": "12",
+          "time_base": "1/1000",
+          "sample_aspect_ratio": "1",
+          "color_range": "pc",
+          "color_space": "gbr",
+          "color_transfer": null,
+          "color_primaries": null
+        },
+        "baseline": {
+          "width": 640,
+          "height": 360,
+          "fps": "12",
+          "time_base": "1/1000",
+          "sample_aspect_ratio": "1",
+          "color_range": "pc",
+          "color_space": "gbr",
+          "color_transfer": null,
+          "color_primaries": null
+        },
+        "candidate": {
+          "width": 640,
+          "height": 360,
+          "fps": "12",
+          "time_base": "1/1000",
+          "sample_aspect_ratio": "1",
+          "color_range": "pc",
+          "color_space": "gbr",
+          "color_transfer": null,
+          "color_primaries": null
+        }
+      },
+      "pts_tolerances_seconds": {
+        "baseline": 0.002002,
+        "candidate": 0.002002
+      },
+      "identical_file_comparison": false
+    },
+    {
+      "frames": 12,
+      "dimensions": [
+        640,
+        360
+      ],
+      "cuts": [
+        6
+      ],
+      "roi": null,
+      "evaluation_dimensions": [
+        640,
+        360
+      ],
+      "temporal_pairs": 10,
+      "motion_visible_pairs": 10,
+      "motion_visible_pixels": 1373406,
+      "motion_visibility_fraction": 0.6173610112197928,
+      "methods": {
+        "baseline": {
+          "psnr_db": 32.2648659367216,
+          "ssim": 0.954229165235782,
+          "luma_mae": 0.011639139435511108,
+          "rgb_mae": 0.015239192357671042,
+          "chroma_mae": 0.010157484655477545,
+          "high_frequency_mae": 0.016218962147138718,
+          "temporal_reference_mae": 0.010725361350721512,
+          "motion_compensated_reference_mae": 0.007549267052471896
+        },
+        "candidate": {
+          "psnr_db": 34.35340122579944,
+          "ssim": 0.9607530922338313,
+          "luma_mae": 0.010534223175835092,
+          "rgb_mae": 0.014484337153615053,
+          "chroma_mae": 0.010141497714094479,
+          "high_frequency_mae": 0.013616086716947175,
+          "temporal_reference_mae": 0.009492132650824606,
+          "motion_compensated_reference_mae": 0.007551476364845975
+        }
+      },
+      "id": "own-shot_cut-7103",
+      "group": "procedural-family",
+      "scope": "synthetic",
+      "input_sha256": {
+        "reference": "95e58b65911e1e20508240254a451e9a6b9fd0347b52aab2e445c48d67868b01",
+        "baseline": "03314ee50516510ca7fdd3ee94099cc4fc44d2aeaedb7327e1c6a808222b044d",
+        "candidate": "f6097a5cc7b884d2c516264b57f8f58073d4d506bb314a0738de896d8e5ed037"
+      },
+      "video_contract": {
+        "reference": {
+          "width": 640,
+          "height": 360,
+          "fps": "12",
+          "time_base": "1/1000",
+          "sample_aspect_ratio": "1",
+          "color_range": "pc",
+          "color_space": "gbr",
+          "color_transfer": null,
+          "color_primaries": null
+        },
+        "baseline": {
+          "width": 640,
+          "height": 360,
+          "fps": "12",
+          "time_base": "1/1000",
+          "sample_aspect_ratio": "1",
+          "color_range": "pc",
+          "color_space": "gbr",
+          "color_transfer": null,
+          "color_primaries": null
+        },
+        "candidate": {
+          "width": 640,
+          "height": 360,
+          "fps": "12",
+          "time_base": "1/1000",
+          "sample_aspect_ratio": "1",
+          "color_range": "pc",
+          "color_space": "gbr",
+          "color_transfer": null,
+          "color_primaries": null
+        }
+      },
+      "pts_tolerances_seconds": {
+        "baseline": 0.002002,
+        "candidate": 0.002002
+      },
+      "identical_file_comparison": false
+    },
+    {
+      "frames": 12,
+      "dimensions": [
+        640,
+        360
+      ],
+      "cuts": [],
+      "roi": null,
+      "evaluation_dimensions": [
+        640,
+        360
+      ],
+      "temporal_pairs": 11,
+      "motion_visible_pairs": 11,
+      "motion_visible_pixels": 1479178,
+      "motion_visibility_fraction": 0.6044606195731771,
+      "methods": {
+        "baseline": {
+          "psnr_db": 29.197603296034178,
+          "ssim": 0.9404605206023228,
+          "luma_mae": 0.014218231496685517,
+          "rgb_mae": 0.01696676721375657,
+          "chroma_mae": 0.009862914170285076,
+          "high_frequency_mae": 0.023521183455136953,
+          "temporal_reference_mae": 0.010034675832258678,
+          "motion_compensated_reference_mae": 0.007575195103535958
+        },
+        "candidate": {
+          "psnr_db": 30.439419348851995,
+          "ssim": 0.9488049120815313,
+          "luma_mae": 0.01297514051927001,
+          "rgb_mae": 0.016064992443444736,
+          "chroma_mae": 0.009849345325714609,
+          "high_frequency_mae": 0.020771972833576107,
+          "temporal_reference_mae": 0.008840983304197083,
+          "motion_compensated_reference_mae": 0.007611148810457363
+        }
+      },
+      "id": "own-mouth_motion-7104",
+      "group": "procedural-family",
+      "scope": "synthetic",
+      "input_sha256": {
+        "reference": "dd53df757469561452d7b9d30a17ad804622ee719d4b6368753eefed13b0a0ed",
+        "baseline": "08c070cdfa14f8dbeb27fd76f4434b94a93b906af7e024e587626ad366b124ce",
+        "candidate": "94060c2d3357bd0f15a88303cb37a34eb224c3023a99ffbfa7789711718a0553"
+      },
+      "video_contract": {
+        "reference": {
+          "width": 640,
+          "height": 360,
+          "fps": "12",
+          "time_base": "1/1000",
+          "sample_aspect_ratio": "1",
+          "color_range": "pc",
+          "color_space": "gbr",
+          "color_transfer": null,
+          "color_primaries": null
+        },
+        "baseline": {
+          "width": 640,
+          "height": 360,
+          "fps": "12",
+          "time_base": "1/1000",
+          "sample_aspect_ratio": "1",
+          "color_range": "pc",
+          "color_space": "gbr",
+          "color_transfer": null,
+          "color_primaries": null
+        },
+        "candidate": {
+          "width": 640,
+          "height": 360,
+          "fps": "12",
+          "time_base": "1/1000",
+          "sample_aspect_ratio": "1",
+          "color_range": "pc",
+          "color_space": "gbr",
+          "color_transfer": null,
+          "color_primaries": null
+        }
+      },
+      "pts_tolerances_seconds": {
+        "baseline": 0.002002,
+        "candidate": 0.002002
+      },
+      "identical_file_comparison": false
+    },
+    {
+      "frames": 12,
+      "dimensions": [
+        640,
+        360
+      ],
+      "cuts": [],
+      "roi": null,
+      "evaluation_dimensions": [
+        640,
+        360
+      ],
+      "temporal_pairs": 11,
+      "motion_visible_pairs": 11,
+      "motion_visible_pixels": 1932736,
+      "motion_visibility_fraction": 0.7898054189768804,
+      "methods": {
+        "baseline": {
+          "psnr_db": 30.178821634002407,
+          "ssim": 0.912183728447035,
+          "luma_mae": 0.014984001061279605,
+          "rgb_mae": 0.018743017051001076,
+          "chroma_mae": 0.01197772243079777,
+          "high_frequency_mae": 0.023900613610921995,
+          "temporal_reference_mae": 0.010655105929419985,
+          "motion_compensated_reference_mae": 0.007737157964003339
+        },
+        "candidate": {
+          "psnr_db": 31.87522073813831,
+          "ssim": 0.9261428809847086,
+          "luma_mae": 0.013544679134837976,
+          "rgb_mae": 0.01767714875409049,
+          "chroma_mae": 0.011962398522529045,
+          "high_frequency_mae": 0.020958082633829044,
+          "temporal_reference_mae": 0.009608694249809067,
+          "motion_compensated_reference_mae": 0.00776659608706702
+        }
+      },
+      "id": "own-fine_texture-7105",
+      "group": "procedural-family",
+      "scope": "synthetic",
+      "input_sha256": {
+        "reference": "6a639c50d9a70059bfcd9d4005f21eea61c95eb8adae66557b6e40e24846dcc8",
+        "baseline": "0081eb12dff77eea75ac50d41195ea255401a42a9be70f830c7506fed8bf0ab3",
+        "candidate": "34363a788e82c8acd22a8d58bf1766ed141a9d50e2c3b439e0768b712c73629d"
+      },
+      "video_contract": {
+        "reference": {
+          "width": 640,
+          "height": 360,
+          "fps": "12",
+          "time_base": "1/1000",
+          "sample_aspect_ratio": "1",
+          "color_range": "pc",
+          "color_space": "gbr",
+          "color_transfer": null,
+          "color_primaries": null
+        },
+        "baseline": {
+          "width": 640,
+          "height": 360,
+          "fps": "12",
+          "time_base": "1/1000",
+          "sample_aspect_ratio": "1",
+          "color_range": "pc",
+          "color_space": "gbr",
+          "color_transfer": null,
+          "color_primaries": null
+        },
+        "candidate": {
+          "width": 640,
+          "height": 360,
+          "fps": "12",
+          "time_base": "1/1000",
+          "sample_aspect_ratio": "1",
+          "color_range": "pc",
+          "color_space": "gbr",
+          "color_transfer": null,
+          "color_primaries": null
+        }
+      },
+      "pts_tolerances_seconds": {
+        "baseline": 0.002002,
+        "candidate": 0.002002
+      },
+      "identical_file_comparison": false
+    },
+    {
+      "frames": 12,
+      "dimensions": [
+        640,
+        360
+      ],
+      "cuts": [],
+      "roi": null,
+      "evaluation_dimensions": [
+        640,
+        360
+      ],
+      "temporal_pairs": 11,
+      "motion_visible_pairs": 11,
+      "motion_visible_pixels": 1512879,
+      "motion_visibility_fraction": 0.6182324085939952,
+      "methods": {
+        "baseline": {
+          "psnr_db": 29.93402427662386,
+          "ssim": 0.9226083842685382,
+          "luma_mae": 0.017975919155315503,
+          "rgb_mae": 0.02112842670034147,
+          "chroma_mae": 0.012184338209632868,
+          "high_frequency_mae": 0.016769973488168992,
+          "temporal_reference_mae": 0.014801164828362133,
+          "motion_compensated_reference_mae": 0.013115487703119584
+        },
+        "candidate": {
+          "psnr_db": 30.789835485333047,
+          "ssim": 0.9252218580909554,
+          "luma_mae": 0.017175422756081405,
+          "rgb_mae": 0.020545780703497357,
+          "chroma_mae": 0.012157497120802135,
+          "high_frequency_mae": 0.01507317921967357,
+          "temporal_reference_mae": 0.01375679142463157,
+          "motion_compensated_reference_mae": 0.013168739651905067
+        }
+      },
+      "id": "own-compression-7106",
+      "group": "procedural-family",
+      "scope": "synthetic",
+      "input_sha256": {
+        "reference": "12af7e1004ef44f982a223e1d7216840034eb53f1cc8dc14fb22d2951bdae73f",
+        "baseline": "3c97e1d0e77a75d86795b518337d2433a6348838ad6af3cdcf15a3d021e8f4c6",
+        "candidate": "a3b0085243f3b9509979cf4277e2c5e28694730707e19fea558875d9430627db"
+      },
+      "video_contract": {
+        "reference": {
+          "width": 640,
+          "height": 360,
+          "fps": "12",
+          "time_base": "1/1000",
+          "sample_aspect_ratio": "1",
+          "color_range": "pc",
+          "color_space": "gbr",
+          "color_transfer": null,
+          "color_primaries": null
+        },
+        "baseline": {
+          "width": 640,
+          "height": 360,
+          "fps": "12",
+          "time_base": "1/1000",
+          "sample_aspect_ratio": "1",
+          "color_range": "pc",
+          "color_space": "gbr",
+          "color_transfer": null,
+          "color_primaries": null
+        },
+        "candidate": {
+          "width": 640,
+          "height": 360,
+          "fps": "12",
+          "time_base": "1/1000",
+          "sample_aspect_ratio": "1",
+          "color_range": "pc",
+          "color_space": "gbr",
+          "color_transfer": null,
+          "color_primaries": null
+        }
+      },
+      "pts_tolerances_seconds": {
+        "baseline": 0.002002,
+        "candidate": 0.002002
+      },
+      "identical_file_comparison": false
+    }
+  ],
+  "elapsed_seconds": 28.200225509999996,
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "opencv": "4.14.0"
+  },
+  "release_decision": "not made by this evaluator",
+  "limitations": [
+    "paired content must already be registered and synchronized; matching timestamps cannot prove visual registration",
+    "SDR 8-bit RGB decode, not a color-managed cinema-master or HDR evaluation",
+    "DIS visibility is heuristic, not calibrated; visibility coverage is reported",
+    "missing color tags are recorded and cannot establish color-management correctness",
+    "source-group and split declarations do not prove absence of undisclosed data leakage",
+    "these metrics do not establish effective 720p resolution, perceptual preference or real-film generalization"
+  ]
+}

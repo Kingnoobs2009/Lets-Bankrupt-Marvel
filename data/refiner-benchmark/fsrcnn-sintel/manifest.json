@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "split": "validation",
+  "selection_frozen": true,
+  "scope_note": "Three shots from Sintel (CC BY 3.0, Blender Foundation). Controlled downsampling. Only the active picture is scored.",
+  "provenance": "../../../reports/sintel-provenance.json",
+  "method": "fsrcnn-x2",
+  "checkpoint_sha256": "366b33f0084c7b3f2bf6724f0a2c77bca94fcec9d7b6d72389d330073b380d5c",
+  "clips": [
+    {
+      "id": "sintel-121",
+      "group": "blender-sintel-2010",
+      "cuts": [],
+      "scope": "synthetic",
+      "roi": [
+        0,
+        88,
+        1280,
+        544
+      ],
+      "reference": "../../sintel/sintel-121-reference.mkv",
+      "source_sha256": "387f4ffe90d8d032c9c112acd6a024da42aefe41ab698401cdb986b5b9da07df",
+      "baseline": "sintel-121-bicubic.mkv",
+      "candidate": "sintel-121-fsrcnn-x2.mkv"
+    },
+    {
+      "id": "sintel-310",
+      "group": "blender-sintel-2010",
+      "cuts": [],
+      "scope": "synthetic",
+      "roi": [
+        0,
+        88,
+        1280,
+        544
+      ],
+      "reference": "../../sintel/sintel-310-reference.mkv",
+      "source_sha256": "2844fbe2e487adb8f872106c121f293ace76de345bb5cb267606ccdd75752f4d",
+      "baseline": "sintel-310-bicubic.mkv",
+      "candidate": "sintel-310-fsrcnn-x2.mkv"
+    },
+    {
+      "id": "sintel-540",
+      "group": "blender-sintel-2010",
+      "cuts": [],
+      "scope": "synthetic",
+      "roi": [
+        0,
+        88,
+        1280,
+        544
+      ],
+      "reference": "../../sintel/sintel-540-reference.mkv",
+      "source_sha256": "f1e191fb73decf85c511805a3900775a31d0d22156f2cab7c2354ceca2fde154",
+      "baseline": "sintel-540-bicubic.mkv",
+      "candidate": "sintel-540-fsrcnn-x2.mkv"
+    }
+  ]
+}

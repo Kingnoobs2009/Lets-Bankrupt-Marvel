@@ -28,9 +28,10 @@ As far as we're concerned, this is a perfectly fair fight.
 Two temporal luminance models now run through the same video pipeline as the
 existing backends. Training saves an atomic recovery checkpoint each epoch.
 Use the [Persian installation and training guide](docs/REFINER.fa.md) and
-[paired results](docs/REFINER_RESULTS.fa.md). The private project archive
-includes both weights, their training receipts and the original procedural pairs.
-A source checkout can train a fresh model. No checkpoint is downloaded automatically.
+[paired results](docs/REFINER_RESULTS.fa.md). This branch includes both [trained models](models/),
+their training receipts and recovery states, the [original procedural pairs](data/train-v2/)
+and the [installable wheel](dist/). See [START.fa.md](START.fa.md) for a quick start.
+Open `RESULTS.fa.html` locally to compare the four evaluation sets offline.
 
 ```bash
 python -m pip install .  # install a compatible PyTorch build separately

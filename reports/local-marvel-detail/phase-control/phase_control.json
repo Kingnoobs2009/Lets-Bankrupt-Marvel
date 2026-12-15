@@ -1,0 +1,215 @@
+{
+  "scope": "known phase box-PSF idealized synthetic test; not blind H264 or natural video",
+  "controls": {
+    "adjoint_identity": "PASS",
+    "duplicate_no_diversity": "PASS"
+  },
+  "rows": [
+    {
+      "pattern": 0,
+      "cycles_per_hr_px": 0.28360319562629127,
+      "method": "bicubic",
+      "psnr": 17.11282955951237,
+      "amplitude": 0.04553587923236678,
+      "amplitude_error": 0.17446412076763324
+    },
+    {
+      "pattern": 0,
+      "cycles_per_hr_px": 0.28360319562629127,
+      "method": "repeat_control",
+      "psnr": 17.11282955951237,
+      "amplitude": 0.04553587923236678,
+      "amplitude_error": 0.17446412076763324
+    },
+    {
+      "pattern": 0,
+      "cycles_per_hr_px": 0.28360319562629127,
+      "method": "known_phase_inverse",
+      "psnr": 48.07251953293643,
+      "amplitude": 0.21999930247841437,
+      "amplitude_error": 6.975215856297456e-07
+    },
+    {
+      "pattern": 1,
+      "cycles_per_hr_px": 0.30055287596361474,
+      "method": "bicubic",
+      "psnr": 16.55289215685154,
+      "amplitude": 0.032951066211912315,
+      "amplitude_error": 0.18704893378808768
+    },
+    {
+      "pattern": 1,
+      "cycles_per_hr_px": 0.30055287596361474,
+      "method": "repeat_control",
+      "psnr": 16.55289215685154,
+      "amplitude": 0.032951066211912315,
+      "amplitude_error": 0.18704893378808768
+    },
+    {
+      "pattern": 1,
+      "cycles_per_hr_px": 0.30055287596361474,
+      "method": "known_phase_inverse",
+      "psnr": 48.57900765096123,
+      "amplitude": 0.21999880676549696,
+      "amplitude_error": 1.1932345030385427e-06
+    },
+    {
+      "pattern": 2,
+      "cycles_per_hr_px": 0.3177083333333333,
+      "method": "bicubic",
+      "psnr": 16.14777596946257,
+      "amplitude": 0.02268298771339158,
+      "amplitude_error": 0.19731701228660842
+    },
+    {
+      "pattern": 2,
+      "cycles_per_hr_px": 0.3177083333333333,
+      "method": "repeat_control",
+      "psnr": 16.14777596946257,
+      "amplitude": 0.02268298771339158,
+      "amplitude_error": 0.19731701228660842
+    },
+    {
+      "pattern": 2,
+      "cycles_per_hr_px": 0.3177083333333333,
+      "method": "known_phase_inverse",
+      "psnr": 48.43781088263333,
+      "amplitude": 0.21997833552889498,
+      "amplitude_error": 2.1664471105020677e-05
+    },
+    {
+      "pattern": 3,
+      "cycles_per_hr_px": 0.33503795908490397,
+      "method": "bicubic",
+      "psnr": 15.875578871754584,
+      "amplitude": 0.014472318312214742,
+      "amplitude_error": 0.20552768168778526
+    },
+    {
+      "pattern": 3,
+      "cycles_per_hr_px": 0.33503795908490397,
+      "method": "repeat_control",
+      "psnr": 15.875578871754584,
+      "amplitude": 0.014472318312214742,
+      "amplitude_error": 0.20552768168778526
+    },
+    {
+      "pattern": 3,
+      "cycles_per_hr_px": 0.33503795908490397,
+      "method": "known_phase_inverse",
+      "psnr": 48.57793365355399,
+      "amplitude": 0.21999219617199195,
+      "amplitude_error": 7.803828008051683e-06
+    },
+    {
+      "pattern": 4,
+      "cycles_per_hr_px": 0.35251606789620243,
+      "method": "bicubic",
+      "psnr": 15.71823838735118,
+      "amplitude": 0.00830498632346486,
+      "amplitude_error": 0.21169501367653515
+    },
+    {
+      "pattern": 4,
+      "cycles_per_hr_px": 0.35251606789620243,
+      "method": "repeat_control",
+      "psnr": 15.71823838735118,
+      "amplitude": 0.00830498632346486,
+      "amplitude_error": 0.21169501367653515
+    },
+    {
+      "pattern": 4,
+      "cycles_per_hr_px": 0.35251606789620243,
+      "method": "known_phase_inverse",
+      "psnr": 48.8536509242785,
+      "amplitude": 0.21997038271963218,
+      "amplitude_error": 2.9617280367821852e-05
+    },
+    {
+      "pattern": 5,
+      "cycles_per_hr_px": 0.37012162509249724,
+      "method": "bicubic",
+      "psnr": 15.655095522396511,
+      "amplitude": 0.0039706092805776964,
+      "amplitude_error": 0.21602939071942232
+    },
+    {
+      "pattern": 5,
+      "cycles_per_hr_px": 0.37012162509249724,
+      "method": "repeat_control",
+      "psnr": 15.655095522396511,
+      "amplitude": 0.0039706092805776964,
+      "amplitude_error": 0.21602939071942232
+    },
+    {
+      "pattern": 5,
+      "cycles_per_hr_px": 0.37012162509249724,
+      "method": "known_phase_inverse",
+      "psnr": 49.02114493099031,
+      "amplitude": 0.22001962699204253,
+      "amplitude_error": 1.962699204252627e-05
+    },
+    {
+      "pattern": 6,
+      "cycles_per_hr_px": 0.38783727481523883,
+      "method": "bicubic",
+      "psnr": 15.665254839149583,
+      "amplitude": 0.0011839074715105542,
+      "amplitude_error": 0.21881609252848944
+    },
+    {
+      "pattern": 6,
+      "cycles_per_hr_px": 0.38783727481523883,
+      "method": "repeat_control",
+      "psnr": 15.665254839149583,
+      "amplitude": 0.0011839074715105542,
+      "amplitude_error": 0.21881609252848944
+    },
+    {
+      "pattern": 6,
+      "cycles_per_hr_px": 0.38783727481523883,
+      "method": "known_phase_inverse",
+      "psnr": 49.04222689356695,
+      "amplitude": 0.2200028092316766,
+      "amplitude_error": 2.8092316765870873e-06
+    },
+    {
+      "pattern": 7,
+      "cycles_per_hr_px": 0.405648593304599,
+      "method": "bicubic",
+      "psnr": 15.725549323182687,
+      "amplitude": -0.00038045024781037184,
+      "amplitude_error": 0.22038045024781036
+    },
+    {
+      "pattern": 7,
+      "cycles_per_hr_px": 0.405648593304599,
+      "method": "repeat_control",
+      "psnr": 15.725549323182687,
+      "amplitude": -0.00038045024781037184,
+      "amplitude_error": 0.22038045024781036
+    },
+    {
+      "pattern": 7,
+      "cycles_per_hr_px": 0.405648593304599,
+      "method": "known_phase_inverse",
+      "psnr": 49.197648394648546,
+      "amplitude": 0.21994705680022436,
+      "amplitude_error": 5.2943199775640215e-05
+    }
+  ],
+  "summary": {
+    "bicubic": {
+      "psnr": 16.05665182870763,
+      "amplitude_error": 0.2039098369627965
+    },
+    "repeat_control": {
+      "psnr": 16.05665182870763,
+      "amplitude_error": 0.2039098369627965
+    },
+    "known_phase_inverse": {
+      "psnr": 48.72274285794616,
+      "amplitude_error": 1.704446988303951e-05
+    }
+  }
+}

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>کارنامهٔ بازسازی ویدئو | CinemaRestore</title>
+<style>
+:root{--ink:#172e30;--muted:#52686a;--line:#d3dedd;--green:#066356;--wash:#e1f4ec;--white:#fff;--bg:#f4f7f6}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.94 Tahoma,Arial,sans-serif}
+main,header,footer{width:min(1024px,92%);margin:auto}
+header,footer,.row,.top,.brand,.link,.download,.legend,.boxhead,.meta{display:flex;align-items:center}
+header,footer,.top,.boxhead,.meta{justify-content:space-between}
+header{height:82px;border-bottom:1px solid var(--line)}
+.brand{font:700 20px/1.2 Arial,sans-serif;letter-spacing:-.7px;gap:10px}
+.brand svg{height:36px;width:36px}
+a{color:var(--green);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:3px solid #aa5a0b;outline-offset:3px}
+.link{gap:7px;font-size:13px;font-weight:bold}
+svg{display:block;flex-shrink:0}
+.top{margin:33px 0 25px;gap:32px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(25px,3.8vw,36px);line-height:1.55;letter-spacing:-.8px}
+h2{font-size:20px;line-height:1.7}
+#summary{max-width:680px;margin-top:8px;color:#41595a;text-wrap:pretty;unicode-bidi:plaintext}
+.actions{flex:0 0 218px;text-align:center}
+.download{padding:10px 18px;gap:10px;justify-content:center;min-height:50px;background:var(--green);border-radius:11px;color:white;font-weight:700;box-shadow:0 2px 3px #18352c0d}
+.download:hover{background:#034e44;text-decoration:none}
+small,.small{font-size:13px;color:var(--muted)}
+.actions small{display:block;margin-top:5px;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 22px;padding:17px 0;background:#163639;border-radius:16px;box-shadow:0 4px 12px #1636390a}
+.stats div{padding:0 26px;color:#c7dfdc;border-left:1px solid #416063}
+.stats div:last-child{border:0}
+dt{font-size:13px}
+dd{font:700 27px/1.5 Tahoma,Arial,sans-serif;margin:1px 0 0;color:#fff;font-variant-numeric:tabular-nums}
+.panel{padding:25px 28px 20px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 12px #16363905}
+.boxhead{gap:16px;flex-wrap:wrap}
+.legend{gap:7px;color:var(--muted);font-size:12px}
+.legend i{display:block;width:13px;height:13px;background:var(--wash);border:1px solid #9ed5c2;border-radius:4px}
+#tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+button{color:#315254;background:var(--bg);border:1px solid transparent;border-radius:9px;padding:6px 15px;cursor:pointer;font:inherit;font-size:14px;min-height:42px}
+button:hover{border-color:#9bbfba}
+button[aria-pressed=true]{color:#034e44;background:var(--wash);border-color:#83c3b0;font-weight:700}
+.meta{gap:20px;margin-top:12px;margin-bottom:16px;font-size:14px;color:var(--muted)}
+#frames{white-space:nowrap;display:block;font-weight:700;color:var(--ink)}
+table{width:100%;border-spacing:0;border-collapse:collapse;table-layout:fixed;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:11px 6px;text-align:center;border-bottom:1px solid #e6eceb;overflow-wrap:anywhere;line-height:1.8}
+tr>:first-child{text-align:right;width:30%;padding-right:10px}
+thead th{background:#f4f7f6;font-weight:400;font-size:13px;color:#465e60;border-top:1px solid #e1e9e7}
+thead th:first-child{border-radius:0 7px 7px 0}
+thead th:last-child{border-radius:7px 0 0 7px}
+tbody th{font-size:14px;font-weight:600;unicode-bidi:isolate}
+td span{display:inline-block;padding:2px 9px;border-radius:6px;min-width:76px}
+.best{background:var(--wash);color:#005a47;font-weight:700}
+.note{margin-top:15px;font-size:13px;color:var(--muted)}
+footer{gap:20px;padding:20px 2px 28px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+code{font:12px/1.6 monospace;overflow-wrap:anywhere;display:block;text-align:left;letter-spacing:.1px}
+#error{background:#fff0d9;color:#663d0a;padding:15px;border-radius:10px;margin-bottom:16px}
+[hidden]{display:none!important}
+@media(max-width:750px){
+header{height:68px}.brand{font-size:18px}.brand svg{width:30px}
+.top{display:block;margin:23px 0 19px}
+.actions{margin-top:17px;display:flex;align-items:center;gap:12px}
+.actions small{margin:0;text-align:right;line-height:1.7}
+.download{flex:0 0 auto;min-height:44px;padding:8px 13px;font-size:14px}
+.stats div{padding:0 14px}dd{font-size:23px}
+.panel{padding:17px 14px}.boxhead{gap:5px}
+.meta{gap:10px;align-items:flex-start;font-size:13px}
+h2{font-size:18px}
+#tabs{gap:6px;margin-top:13px}button{padding:6px 11px;font-size:13px}
+th,td{padding:10px 2px}
+tr>:first-child{width:28%;padding-right:4px}
+tbody th,thead th{font-size:12px}td{font-size:13px}td span{min-width:0;padding:2px 5px}
+footer{gap:4px}code{font-size:11px}
+}
+@media(max-width:540px){
+main,header,footer{width:93%}.link{font-size:12px}
+#summary{font-size:14px}
+.stats{grid-template-columns:repeat(2,1fr);gap:13px 0;margin-bottom:14px;padding:14px 0}
+.stats div:nth-child(even){border:0}
+dt{font-size:12px}dd{font-size:22px}
+.panel{padding:15px 10px}.boxhead{align-items:flex-start;flex-direction:column}
+legend,.legend{font-size:11px}
+.note{font-size:12px}
+thead th{font-size:11px}
+tbody th{font-size:11.5px}
+td{font-size:12px;letter-spacing:-.3px}td span{padding:2px 3px}
+.meta{display:block}#frames{margin-top:4px;font-size:12px}
+.actions{flex-wrap:wrap;gap:6px}.actions small{padding-inline-start:4px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="brand" dir="ltr">
+<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#163639"/><g stroke="#93e0c3" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M9 15V9h6m10 0h6v6M9 25v6h6m10 0h6v-6"/></g><path fill="#fff" d="M17 14.5 26 20l-9 5.5Z"/></svg>
+<span>CinemaRestore</span>
+</div>
+<a class="link" href="docs/REFINER.fa.md">راهنمای اجرا</a>
+</header>
+<main>
+<section class="top" aria-labelledby="heading">
+<div><h1 id="heading">نتایج بازسازی ویدئو</h1>
+<p id="summary" role="status">در حال دریافت نتایج…</p></div>
+</section>
+<p id="error" role="alert" hidden>داده‌های ارزیابی بارگیری نشدند. صفحه را دوباره بارگیری کنید.</p>
+<div id="results" hidden>
+<dl class="stats">
+<div><dt>دورهای آموزش</dt><dd id="epochs"></dd></div>
+<div><dt>گام‌های آموزش</dt><dd id="steps"></dd></div>
+<div><dt>فریم‌های ارزیابی</dt><dd id="total"></dd></div>
+<div><dt>آزمون‌های نرم‌افزار</dt><dd id="tests"></dd></div>
+</dl>
+<section class="panel" aria-labelledby="compare">
+<div class="boxhead"><h2 id="compare">مقایسهٔ روش‌ها</h2><span class="legend"><i></i>بهترین مقدار هر ستون در این مجموعه</span></div>
+<div id="tabs" role="group" aria-label="انتخاب مجموعهٔ ارزیابی"></div>
+<div aria-live="polite" aria-atomic="true">
+<div class="meta"><p id="notes"></p><span id="frames"></span></div>
+<table aria-describedby="hint">
+<thead><tr>
+<th scope="col">روش</th>
+<th scope="col"><bdi dir="ltr">PSNR (dB) ↑</bdi></th>
+<th scope="col"><bdi dir="ltr">SSIM ↑</bdi></th>
+<th scope="col">خطای زمانی ↓</th>
+</tr></thead>
+<tbody id="body"></tbody>
+</table>
+</div>
+<p class="note" id="hint">مقادیر بالاتر <bdi>PSNR</bdi> و <bdi>SSIM</bdi> نشانهٔ شباهت بیشتر به تصویر مرجع‌اند. خطای زمانی پس از جبران حرکت محاسبه می‌شود و هرچه کمتر باشد بهتر است.</p>
+</section>
+</div>
+</main>
+<footer id="checksum" hidden><span>اثر انگشت بستهٔ دانلودی <bdi dir="ltr">SHA-256</bdi></span><code id="digest" dir="ltr"></code></footer>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const fmt = (v, n=0) => new Intl.NumberFormat("fa-IR",{minimumFractionDigits:n,maximumFractionDigits:n}).format(v);
+const keys=["psnr","ssim","motion"];
+function show(s, index){
+  Array.from(el("tabs").children).forEach((tab,i)=>tab.setAttribute("aria-pressed", String(i===index)));
+  el("notes").textContent=s.notes;
+  el("frames").textContent=fmt(s.frames)+" فریم";
+  const body=el("body");
+  body.replaceChildren();
+  const best = keys.map(k => (k==="motion" ? Math.min : Math.max)(...s.metrics.map(m=>m[k]).filter(Number.isFinite)));
+  for(const metric of s.metrics){
+    const row=document.createElement("tr");
+    const th=document.createElement("th");
+    th.scope="row";
+    const name=document.createElement("bdi");
+    name.textContent=metric.model;
+    th.append(name);
+    row.append(th);
+    keys.forEach((key,i)=>{
+      const td=document.createElement("td");
+      const value=document.createElement("span");
+      value.dir="ltr";
+      value.textContent=Number.isFinite(metric[key]) ? fmt(metric[key],[3,5,6][i]) : "—";
+      if(metric[key]===best[i]){
+        value.className="best";
+        value.title="بهترین مقدار در این مجموعه";
+        td.setAttribute("aria-label",value.textContent+"، بهترین مقدار");
+      }
+      td.append(value);
+      row.append(td);
+    });
+    body.append(row);
+  }
+}
+async function load(){
+  const data={"tests": 169, "epochs": 80, "steps": 23040, "sets": [{"title": "فیلم زنده و جلوه‌های ویژه", "frames": 48, "notes": "سه نمای ۱۶ فریمی از Tears of Steel با وضوح ورودی ۳۶۰p. در محاسبهٔ امتیاز، نوارهای سیاه حذف شدند.", "metrics": [{"model": "Bicubic", "psnr": 44.13438215332883, "ssim": 0.9886053785032503, "motion": 0.0027994968847044337}, {"model": "FSRCNN", "psnr": 44.395288213156185, "ssim": 0.9879463457819927, "motion": 0.0029875771280090118}, {"model": "مدل اول", "psnr": 38.55372429970987, "ssim": 0.9683832280396024, "motion": 0.004991835692038567}, {"model": "مدل دوم", "psnr": 45.781417246844086, "ssim": 0.9905925375532494, "motion": 0.002833850593606775}, {"model": "مدل دوم • جزئیات", "psnr": 45.30272652933278, "ssim": 0.9899460087211724, "motion": 0.00266271163288569}]}, {"title": "انیمیشن • خرگوش بزرگ", "frames": 48, "notes": "سه نمای ۱۶ فریمی از Big Buck Bunny با وضوح ورودی ۳۶۰p. این فیلم در آموزش و انتخاب وزن‌ها استفاده نشد.", "metrics": [{"model": "Bicubic", "psnr": 40.69239467795858, "ssim": 0.9515735759301286, "motion": 0.001002796439112922}, {"model": "FSRCNN", "psnr": 40.90635663426168, "ssim": 0.9516839734963084, "motion": 0.0010645557973028698}, {"model": "مدل اول", "psnr": 37.18625498808842, "ssim": 0.9253354885984054, "motion": 0.0015377565706094721}, {"model": "مدل دوم", "psnr": 41.631756553773926, "ssim": 0.9557729129286091, "motion": 0.001053423603054149}, {"model": "مدل دوم • جزئیات", "psnr": 41.37593652001104, "ssim": 0.9530925627853984, "motion": 0.0009736978428557062}]}, {"title": "آزمون مستقل • سینتل", "frames": 48, "notes": "سه نمای ۱۶ فریمی از Sintel که تا پایان طراحی حالت جزئیات کنار گذاشته شدند. فقط بخش فعال تصویر در محاسبه آمده است.", "metrics": [{"model": "Bicubic", "psnr": 45.08656194719115, "ssim": 0.9871152398259541, "motion": 0.002506631832632582}, {"model": "FSRCNN", "psnr": 45.42501630795417, "ssim": 0.9849961444106087, "motion": 0.0028453175647694326}, {"model": "مدل اول", "psnr": 41.42646873034445, "ssim": 0.970859821942252, "motion": 0.0037335320577588506}, {"model": "مدل دوم", "psnr": 45.54132033443705, "ssim": 0.9872237321816951, "motion": 0.0026193315059242594}, {"model": "مدل دوم • جزئیات", "psnr": 45.70056375020088, "ssim": 0.9877387527809943, "motion": 0.002460415087029971}]}, {"title": "الگوهای مصنوعی", "frames": 84, "notes": "هفت کلیپ ۱۲ فریمی با ورودی ۱۸۰p و فشرده‌سازی H.264. بذرهای تولید تازه‌اند و الگوها با داده‌های آموزش هم‌خانواده‌اند.", "metrics": [{"model": "Bicubic", "psnr": 30.741865731579583, "ssim": 0.9402123331608704, "motion": 0.007998297224935521}, {"model": "FSRCNN", "psnr": 31.469444106074093, "ssim": 0.9433858607478561, "motion": 0.00805784098117253}, {"model": "مدل اول", "psnr": 33.499505489783076, "ssim": 0.9601909776448381, "motion": 0.006912859705847651}, {"model": "مدل دوم", "psnr": 32.35335986279226, "ssim": 0.9475494380627486, "motion": 0.008040668150500233}, {"model": "مدل دوم • جزئیات", "psnr": 31.910995023688564, "ssim": 0.9464912003809338, "motion": 0.007990873283056008}]}], "summary": "با حالت جزئیات، شباهت تصویر به مرجع در هر ۱۶ کلیپ بیشتر شد و خطای حرکت در ۱۴ کلیپ کاهش یافت. در دو کلیپ مصنوعی خطا کمی بیشتر شد. مدل دوم و حالت جزئیات از وزن‌های یکسان استفاده می‌کنند."};
+  if(!Array.isArray(data.sets)||!data.sets.length) throw Error();
+  for(const id of ["epochs","steps","tests"]) el(id).textContent=fmt(data[id]);
+  el("total").textContent=fmt(data.sets.reduce((sum,s)=>sum+s.frames,0));
+  data.sets.forEach((set,index)=>{
+    const button=document.createElement("button");
+    button.type="button";
+    button.textContent=set.title;
+    button.addEventListener("click",()=>show(set,index));
+    el("tabs").append(button);
+  });
+  show(data.sets[0],0);
+  el("summary").textContent=data.summary;
+  el("results").hidden=false;
+  if(data.sha256){
+    el("digest").textContent=data.sha256;
+    el("checksum").hidden=false;
+  }
+}
+load().catch(()=>{el("error").hidden=false;el("summary").textContent=""});
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+clean 901 {'bicubic': 29.957, 'archived_aligned': 29.03, 'scene_fusion': 29.282}
+clean 1207 {'bicubic': 29.76, 'archived_aligned': 28.889, 'scene_fusion': 29.138}
+noise 901 {'bicubic': 29.136, 'archived_aligned': 28.947, 'scene_fusion': 29.126}
+noise 1207 {'bicubic': 28.961, 'archived_aligned': 28.776, 'scene_fusion': 28.956}
+occlusion 901 {'bicubic': 29.166, 'archived_aligned': 28.95, 'scene_fusion': 29.169}
+occlusion 1207 {'bicubic': 29.0, 'archived_aligned': 28.795, 'scene_fusion': 29.01}
+light 901 {'bicubic': 29.077, 'archived_aligned': 28.941, 'scene_fusion': 29.088}
+light 1207 {'bicubic': 28.906, 'archived_aligned': 28.775, 'scene_fusion': 28.913}
+blur 901 {'bicubic': 25.906, 'archived_aligned': 26.118, 'scene_fusion': 26.094}
+blur 1207 {'bicubic': 25.803, 'archived_aligned': 26.0, 'scene_fusion': 25.981}
+cut 901 {'bicubic': 29.139, 'archived_aligned': 28.975, 'scene_fusion': 29.145}
+cut 1207 {'bicubic': 28.967, 'archived_aligned': 28.808, 'scene_fusion': 28.975}
+{
+  "means": {
+    "bicubic": {
+      "psnr_db": 28.64817714691162,
+      "ssim": 0.7254398142298063,
+      "temporal_reference_mae": 0.040971546123425163,
+      "high_frequency_mae": 0.08167086790005366
+    },
+    "archived_aligned": {
+      "psnr_db": 28.417102972666424,
+      "ssim": 0.6938431014617285,
+      "temporal_reference_mae": 0.040069699908296265,
+      "high_frequency_mae": 0.0831820039699475
+    },
+    "scene_fusion": {
+      "psnr_db": 28.573090235392254,
+      "ssim": 0.7094709724187851,
+      "temporal_reference_mae": 0.04011219615737597,
+      "high_frequency_mae": 0.08243224707742532
+    }
+  },
+  "gates": {
+    "mean_psnr_vs_archived": true,
+    "mean_temporal_vs_archived": false,
+    "mean_psnr_vs_bicubic": false,
+    "mean_temporal_vs_bicubic": true,
+    "worst_case_psnr_regression_under_0_15db": true
+  }
+}

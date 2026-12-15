@@ -1,0 +1,97 @@
+{
+  "scope": "Three short excerpts from one film, Tears of Steel (CC BY 3.0, Blender Foundation). Active picture only. Controlled downsampling of a compressed release.",
+  "checkpoint_sha256": "366b33f0084c7b3f2bf6724f0a2c77bca94fcec9d7b6d72389d330073b380d5c",
+  "method": "fsrcnn-x2",
+  "frames": 48,
+  "means": {
+    "bicubic": {
+      "psnr_db": 44.13438215332883,
+      "ssim": 0.9886053785032503,
+      "luma_mae": 0.003521653146490443,
+      "rgb_mae": 0.004223101322554078,
+      "chroma_mae": 0.0023662247766708133,
+      "high_frequency_mae": 0.012137601803309776,
+      "temporal_reference_mae": 0.004188624668366091,
+      "motion_compensated_reference_mae": 0.0027994968847044337
+    },
+    "fsrcnn-x2": {
+      "psnr_db": 44.395288213156185,
+      "ssim": 0.9879463457819927,
+      "luma_mae": 0.0037342705444628876,
+      "rgb_mae": 0.0044936550821438985,
+      "chroma_mae": 0.0024672590094375214,
+      "high_frequency_mae": 0.01311959407313549,
+      "temporal_reference_mae": 0.004067351649791404,
+      "motion_compensated_reference_mae": 0.0029875771280090118
+    }
+  },
+  "paired_deltas": {
+    "psnr_db": {
+      "candidate_minus_baseline": 0.2609060598273582,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 3,
+      "clips_without_metric": 0,
+      "higher_is_better": true
+    },
+    "ssim": {
+      "candidate_minus_baseline": -0.0006590327212575575,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 3,
+      "clips_without_metric": 0,
+      "higher_is_better": true
+    },
+    "luma_mae": {
+      "candidate_minus_baseline": 0.0002126173979724445,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 3,
+      "clips_without_metric": 0,
+      "higher_is_better": false
+    },
+    "rgb_mae": {
+      "candidate_minus_baseline": 0.00027055375958982077,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 3,
+      "clips_without_metric": 0,
+      "higher_is_better": false
+    },
+    "chroma_mae": {
+      "candidate_minus_baseline": 0.00010103423276670825,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 3,
+      "clips_without_metric": 0,
+      "higher_is_better": false
+    },
+    "high_frequency_mae": {
+      "candidate_minus_baseline": 0.0009819922698257155,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 3,
+      "clips_without_metric": 0,
+      "higher_is_better": false
+    },
+    "temporal_reference_mae": {
+      "candidate_minus_baseline": -0.00012127301857468738,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 3,
+      "clips_without_metric": 0,
+      "higher_is_better": false
+    },
+    "motion_compensated_reference_mae": {
+      "candidate_minus_baseline": 0.00018808024330457793,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 3,
+      "clips_without_metric": 0,
+      "higher_is_better": false
+    }
+  },
+  "manifest_sha256": "492bbb75c8b9d16930941fbd2cd8225af4e03f650b92d2abb975eafe919915b5",
+  "evaluator_sha256": "da6b91037e65f5803e8032c78ac508cca8dc8c2537f3634b700b683f07f79d5d",
+  "release_decision": "not made by this evaluator"
+}

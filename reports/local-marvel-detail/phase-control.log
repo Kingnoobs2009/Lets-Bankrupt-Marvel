@@ -1,0 +1,1 @@
+{"bicubic": {"psnr": 16.05665182870763, "amplitude_error": 0.2039098369627965}, "repeat_control": {"psnr": 16.05665182870763, "amplitude_error": 0.2039098369627965}, "known_phase_inverse": {"psnr": 48.72274285794616, "amplitude_error": 1.704446988303951e-05}}
