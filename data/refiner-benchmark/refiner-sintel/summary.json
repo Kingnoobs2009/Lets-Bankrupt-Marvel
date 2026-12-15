@@ -1,0 +1,97 @@
+{
+  "scope": "Three shots from Sintel (CC BY 3.0, Blender Foundation). Controlled downsampling. Only the active picture is scored.",
+  "checkpoint_sha256": "b5b9fbbaaed507a076088e3ed6c4465cccaf2b089aef9e04f1d09b0cd610e0ad",
+  "method": "refiner-x2",
+  "frames": 48,
+  "means": {
+    "bicubic": {
+      "psnr_db": 45.08656194719115,
+      "ssim": 0.9871152398259541,
+      "luma_mae": 0.002437804154811746,
+      "rgb_mae": 0.002615697947475661,
+      "chroma_mae": 0.0011900138202718769,
+      "high_frequency_mae": 0.010165600513344386,
+      "temporal_reference_mae": 0.003759711957902872,
+      "motion_compensated_reference_mae": 0.002506631832632582
+    },
+    "refiner-x2": {
+      "psnr_db": 41.42646873034445,
+      "ssim": 0.970859821942252,
+      "luma_mae": 0.004955824463728548,
+      "rgb_mae": 0.00504518951244471,
+      "chroma_mae": 0.0011931631251403199,
+      "high_frequency_mae": 0.012531950415842532,
+      "temporal_reference_mae": 0.0075979661067168275,
+      "motion_compensated_reference_mae": 0.0037335320577588506
+    }
+  },
+  "paired_deltas": {
+    "psnr_db": {
+      "candidate_minus_baseline": -3.6600932168467017,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 3,
+      "clips_without_metric": 0,
+      "higher_is_better": true
+    },
+    "ssim": {
+      "candidate_minus_baseline": -0.016255417883702217,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 3,
+      "clips_without_metric": 0,
+      "higher_is_better": true
+    },
+    "luma_mae": {
+      "candidate_minus_baseline": 0.002518020308916802,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 3,
+      "clips_without_metric": 0,
+      "higher_is_better": false
+    },
+    "rgb_mae": {
+      "candidate_minus_baseline": 0.002429491564969049,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 3,
+      "clips_without_metric": 0,
+      "higher_is_better": false
+    },
+    "chroma_mae": {
+      "candidate_minus_baseline": 3.1493048684432413e-06,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 3,
+      "clips_without_metric": 0,
+      "higher_is_better": false
+    },
+    "high_frequency_mae": {
+      "candidate_minus_baseline": 0.0023663499024981455,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 3,
+      "clips_without_metric": 0,
+      "higher_is_better": false
+    },
+    "temporal_reference_mae": {
+      "candidate_minus_baseline": 0.0038382541488139557,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 3,
+      "clips_without_metric": 0,
+      "higher_is_better": false
+    },
+    "motion_compensated_reference_mae": {
+      "candidate_minus_baseline": 0.0012269002251262683,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 3,
+      "clips_without_metric": 0,
+      "higher_is_better": false
+    }
+  },
+  "manifest_sha256": "2350bb5e6c9641b5b19d7841e2969827328880ec2b704d4d3bd94b7d074798a3",
+  "evaluator_sha256": "da6b91037e65f5803e8032c78ac508cca8dc8c2537f3634b700b683f07f79d5d",
+  "release_decision": "not made by this evaluator"
+}

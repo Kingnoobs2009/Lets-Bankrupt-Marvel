@@ -1,11 +1,10 @@
 """Stream SDR video through reproducible 2x restoration with verified model options."""
 import argparse
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from fractions import Fraction
 import hashlib
 import json
 import math
-import os
 from pathlib import Path
 import platform
 import shutil
@@ -17,12 +16,20 @@ import time
 import cv2
 import numpy as np
 
-from neural.video_pipeline import Config, METHODS, NEURAL_METHODS, TEMPORAL_MODELS, restore_stream, validate_context
+from cinemarestore.publish import publish_new
+from cinemarestore.video_io import check_media_exit, error_tail
+from neural.video_pipeline import Config, METHODS, NEURAL_METHODS, REFINER_METHODS, TEMPORAL_MODELS, restore_stream, validate_context
 
 
 def _hash(path):
     with Path(path).open('rb') as handle:
         return hashlib.file_digest(handle, 'sha256').hexdigest()
+
+
+def _file_identity(path):
+    """Detect source edits/replacements across probing, hashing, decoding and muxing."""
+    stat = path.stat()
+    return stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns
 
 
 def _tool(name):
@@ -36,11 +43,15 @@ def media_info(path, *, count_frames=False):
     if count_frames:
         command.append('-count_frames')
     command.append(str(path))
-    try:
-        result = subprocess.run(command, capture_output=True, text=True, check=True,
-                                timeout=None if count_frames else 60)
-    except subprocess.CalledProcessError as error:
-        raise ValueError(f'Cannot inspect video: {error.stderr.strip()}') from error
+    with tempfile.TemporaryFile() as errors:
+        try:
+            result = subprocess.run(command, stdout=subprocess.PIPE, stderr=errors,
+                                    text=True, errors='replace', timeout=None if count_frames else 60)
+        except subprocess.TimeoutExpired as error:
+            raise RuntimeError('Timed out while inspecting the video') from error
+        detail = error_tail(errors)
+        if result.returncode or detail:
+            raise ValueError(f'Cannot inspect video: {detail}')
     return json.loads(result.stdout)
 
 
@@ -54,7 +65,9 @@ def _video_stream(info):
 
 
 def _validate_video(video):
-    if video.get('color_transfer') in ('smpte2084', 'arib-std-b67') or video.get('color_primaries') == 'bt2020':
+    if (video.get('color_transfer') in ('smpte2084', 'arib-std-b67')
+            or video.get('color_primaries') == 'bt2020'
+            or video.get('color_space', '').startswith('bt2020')):
         raise ValueError('HDR/wide-gamut input requires explicit color conversion; this workflow accepts SDR')
     rotations = [video.get('tags', {}).get('rotate', 0)]
     rotations.extend(side.get('rotation', 0) for side in video.get('side_data_list', []))
@@ -92,11 +105,6 @@ def _stop(process):
     process.wait()
 
 
-def _error_text(errors):
-    errors.seek(0)
-    return errors.read().decode(errors='replace')[-8000:].strip()
-
-
 def decoded_frames(source, width, height, rate, *, stream_index=None):
     """Normalize the first video presentation to zero, then explicitly make CFR.
 
@@ -119,8 +127,7 @@ def decoded_frames(source, width, height, rate, *, stream_index=None):
                 if len(data) != size:
                     raise RuntimeError('decoder returned a truncated frame')
                 yield np.frombuffer(data, np.uint8).reshape(height, width, 3)
-            if process.wait() != 0:
-                raise RuntimeError(f'Decoder failed: {_error_text(errors)}')
+            check_media_exit(process.wait(), errors, 'Decoder')
         finally:
             process.stdout.close()
             _stop(process)
@@ -175,25 +182,27 @@ def _mux_audio(silent, source, final, audio_streams, video_start, duration, loss
     if not lossless:
         command += ['-movflags', '+faststart']
     command.append(str(final))
-    result = subprocess.run(command, capture_output=True, text=True)
-    if result.returncode:
-        raise RuntimeError(f'Audio/container export failed: {result.stderr[-8000:].strip()}')
+    with tempfile.TemporaryFile() as errors:
+        result = subprocess.run(command, stdout=subprocess.DEVNULL, stderr=errors)
+        check_media_exit(result.returncode, errors, 'Audio/container export')
 
 
 def run(source, output, *, config=Config(), context=None, crf=18, method='bicubic',
         weights=None, device='cpu', tile=128, halo=None, precision='fp32',
-        audio='first', fps=None, progress=None):
+        audio='first', fps=None, progress=None, allow_unvalidated=False):
     """Write video and two evidence sidecars without replacing existing files.
 
     `.mp4` is an H.264/AAC viewing output; `.mkv` uses lossless RGB FFV1/FLAC.
     Neural inference is opt-in and never downloads a checkpoint implicitly.
     """
-    source, output = Path(source).resolve(), Path(output).resolve()
+    source, output = Path(source).resolve(), Path(output).absolute()
     context = validate_context({} if context is None else context)
     if method not in METHODS:
         raise ValueError('unknown restoration method')
     if not isinstance(config, Config):
         raise TypeError('config must be a Config instance')
+    if method in REFINER_METHODS and config.radius == 2:
+        config = replace(config, radius=1)
     if audio not in ('first', 'all', 'none'):
         raise ValueError('audio must be first, all or none')
     if progress is not None and not callable(progress):
@@ -206,8 +215,9 @@ def run(source, output, *, config=Config(), context=None, crf=18, method='bicubi
         raise ValueError('CRF must be an integer between 0 and 35')
     if not source.is_file():
         raise ValueError('input video does not exist')
-    if any(path.exists() for path in targets) or source in targets:
+    if any(path.exists() or path.is_symlink() for path in targets) or source in targets:
         raise FileExistsError('output or sidecar exists; choose a new output name')
+    source_identity = _file_identity(source)
     info = media_info(source)
     video = _video_stream(info)
     source_rate = _validate_video(video)
@@ -225,9 +235,10 @@ def run(source, output, *, config=Config(), context=None, crf=18, method='bicubi
     enhancer = None
     if method in NEURAL_METHODS:
         if weights is None:
-            raise ValueError('neural restoration requires --weights from scripts/fetch_models.py')
+            raise ValueError('neural restoration requires --weights')
         from neural.sr_backend import create_backend
-        enhancer = create_backend(method, weights, device=device, tile=tile, halo=halo, precision=precision)
+        enhancer = create_backend(method, weights, device=device, tile=tile, halo=halo, precision=precision,
+                                  allow_unvalidated=allow_unvalidated)
     elif weights is not None or device != 'cpu' or precision != 'fp32':
         raise ValueError('weights, CUDA and model precision apply only to neural methods')
     lossless = output.suffix.lower() == '.mkv'
@@ -262,11 +273,10 @@ def run(source, output, *, config=Config(), context=None, crf=18, method='bicubi
                         elapsed = time.perf_counter() - started
                         progress({'frames': count, 'elapsed_seconds': elapsed, 'processing_fps': count / max(elapsed, 1e-9)})
                 encoder.stdin.close()
-                if encoder.wait() != 0:
-                    raise RuntimeError(f'Encoder failed: {_error_text(errors)}')
+                check_media_exit(encoder.wait(), errors, 'Encoder')
             except BrokenPipeError as error:
                 _stop(encoder)
-                raise RuntimeError(f'Encoder closed its input: {_error_text(errors)}') from error
+                raise RuntimeError(f'Encoder closed its input: {error_tail(errors)}') from error
             finally:
                 frames.close()
                 if not encoder.stdin.closed:
@@ -280,7 +290,11 @@ def run(source, output, *, config=Config(), context=None, crf=18, method='bicubi
         if any(cut >= count for cut in context.get('cuts', [])) or any(segment['end_frame'] > count for segment in context.get('segments', [])):
             raise ValueError('scene context extends beyond the decoded video')
         duration = count / float(rate)
+        if _file_identity(source) != source_identity:
+            raise RuntimeError('Input video changed during restoration')
         _mux_audio(silent, source, final, selected_audio, video_start, duration, lossless)
+        if _file_identity(source) != source_identity:
+            raise RuntimeError('Input video changed during audio export')
         verified_info = media_info(final, count_frames=True)
         verified = _video_stream(verified_info)
         output_audio = [stream for stream in verified_info['streams'] if stream.get('codec_type') == 'audio']
@@ -328,17 +342,7 @@ def run(source, output, *, config=Config(), context=None, crf=18, method='bicubi
         }
         report_file = temporary / 'report.json'
         report_file.write_text(json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + '\n', encoding='utf-8')
-        published = []
-        try:
-            # Same-filesystem exclusive hard links; the video is the final commit
-            # marker and partial sidecars are removed if publishing any file fails.
-            for staged, target in ((trace, trace_path), (report_file, report_path), (final, output)):
-                os.link(staged, target)
-                published.append(target)
-        except BaseException:
-            for target in published:
-                target.unlink()
-            raise
+        publish_new((trace, trace_path), (report_file, report_path), (final, output))
     return report
 
 
@@ -353,7 +357,9 @@ def main(argv=None):
     parser.add_argument('--crf', type=int, default=18)
     parser.add_argument('--method', choices=METHODS, default='bicubic')
     parser.add_argument('--weights', type=Path, help='local checksum-verified checkpoint; never downloaded implicitly')
-    parser.add_argument('--device', default='cpu', help='cpu or cuda for the Real-ESRGAN backend')
+    parser.add_argument('--allow-unvalidated', action='store_true',
+                        help='opt into an experimental refiner with a local .pt and .train.json')
+    parser.add_argument('--device', default='cpu', help='cpu or cuda for supported neural backends')
     parser.add_argument('--precision', choices=('fp32', 'fp16'), default='fp32')
     parser.add_argument('--audio', choices=('first', 'all', 'none'), default='first')
     parser.add_argument('--fps', help='output CFR (e.g. 24000/1001); default source average rate')
@@ -372,7 +378,8 @@ def main(argv=None):
         report = run(args.input, args.output, config=Config(radius=args.radius, tile=fusion_tile),
                      context=context, crf=args.crf, method=args.method, weights=args.weights,
                      device=args.device, tile=args.tile, halo=args.halo, precision=args.precision,
-                     audio=args.audio, fps=args.fps, progress=update if args.progress else None)
+                     audio=args.audio, fps=args.fps, allow_unvalidated=args.allow_unvalidated,
+                     progress=update if args.progress else None)
     except (ValueError, RuntimeError, FileExistsError, OSError) as error:
         parser.exit(2, f'cinemarestore: {error}\n')
     except KeyboardInterrupt:

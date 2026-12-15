@@ -23,6 +23,31 @@ They have entire studios, thousands of specialists, billion-dollar contracts and
 
 As far as we're concerned, this is a perfectly fair fight.
 
+## Trained 2× refiners · 0.3.0.dev1
+
+Two temporal luminance models now run through the same video pipeline as the
+existing backends. Training saves an atomic recovery checkpoint each epoch.
+Use the [Persian installation and training guide](docs/REFINER.fa.md) and
+[paired results](docs/REFINER_RESULTS.fa.md). This branch includes both [trained models](models/),
+their training receipts and recovery states, the [original procedural pairs](data/train-v2/)
+and the [installable wheel](dist/). See [START.fa.md](START.fa.md) for a quick start.
+Open `RESULTS.fa.html` locally to compare the four evaluation sets offline.
+
+```bash
+python -m pip install .  # install a compatible PyTorch build separately
+python -m cinemarestore.dataset_forge forge --output data/fresh --synthetic-fill 28 --width 384 --height 216 --fps 12 --frames 16 --seed 1200
+cinemarestore train-refiner --dataset data/fresh --output models/new.pt --texture --epochs 32 --steps 240 --batch-size 6 --patch 28 --dev-count 7 --seed 241215
+cinemarestore restore input.mp4 output.mkv --method refiner-x2 --weights models/new.pt --allow-unvalidated --audio all
+```
+
+The second model improved spatial scores on short controlled examples. Motion
+errors still increased in some shots. For a more conservative correction use
+`--method refiner-detail-x2` with the same v2 weights. This mode suppresses
+low-frequency luminance shifts and reduces changes in low-contrast areas.
+See the [Sintel control](docs/SINTEL_VALIDATION.md) for a separate source
+selected before this comparison. Bicubic remains the default. The release
+check supports `--require-no-skips` when all optional models are available.
+
 ## Why are we doing this?
 
 Apparently, Hollywood has a budget for everything except releasing movies sooner. When a pixel disappears, Marvel probably schedules a meeting. We write another algorithm.
@@ -133,7 +158,7 @@ The existing taskbook has 32 tasks: T01–T04 passed their recorded criteria, T0
 
 The project now has an installable, end-to-end video path, three checksum-verified
 pretrained models, lossless output, explicit audio alignment, independent video
-evaluation and actual CPU profiling. This is version **0.2.0, research preview**.
+evaluation and actual CPU profiling. This section describes the **0.2.0 research preview**.
 The full T01–T32 trained temporal reconstruction program is still incomplete;
 see the [current completion ledger](CURRENT_STATUS.json) and
 [Persian implementation/remaining-work review](docs/COMPLETION.fa.md).

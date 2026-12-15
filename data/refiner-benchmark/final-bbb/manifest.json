@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "split": "validation",
+  "selection_frozen": true,
+  "scope_note": "Three shots from Big Buck Bunny, an animated film. The source was excluded from refiner training and model selection. This is a computer-rendered control, not a physical recording.",
+  "provenance": "../../../reports/bbb-provenance.json",
+  "method": "refiner-x2",
+  "checkpoint_sha256": "d4adfbc028d719c6ddddfeb7cf727cd9a2809602ebc4f361f7a75cca2d9970bf",
+  "clips": [
+    {
+      "id": "bbb-100",
+      "group": "blender-big-buck-bunny-sunflower-2013",
+      "cuts": [],
+      "scope": "synthetic",
+      "reference": "../../independent/bbb-100-reference.mkv",
+      "source_sha256": "bced72a8c2821489b7fafa568f4b5286063fc5bf3c13edeb473689ef7ba2bbc0",
+      "baseline": "bbb-100-bicubic.mkv",
+      "candidate": "bbb-100-refiner-x2.mkv"
+    },
+    {
+      "id": "bbb-235",
+      "group": "blender-big-buck-bunny-sunflower-2013",
+      "cuts": [],
+      "scope": "synthetic",
+      "reference": "../../independent/bbb-235-reference.mkv",
+      "source_sha256": "14a29a6ee7e59851a1bc2c0862fea1f6ff98cd1af91e87192e47f556407670e8",
+      "baseline": "bbb-235-bicubic.mkv",
+      "candidate": "bbb-235-refiner-x2.mkv"
+    },
+    {
+      "id": "bbb-400",
+      "group": "blender-big-buck-bunny-sunflower-2013",
+      "cuts": [],
+      "scope": "synthetic",
+      "reference": "../../independent/bbb-400-reference.mkv",
+      "source_sha256": "f97586fca49ae1bf41294259ef62cc615ff35cf5b34e490432f9317d4f5eaf90",
+      "baseline": "bbb-400-bicubic.mkv",
+      "candidate": "bbb-400-refiner-x2.mkv"
+    }
+  ]
+}

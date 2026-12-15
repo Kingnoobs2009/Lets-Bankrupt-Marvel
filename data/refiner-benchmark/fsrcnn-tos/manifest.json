@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "split": "validation",
+  "selection_frozen": true,
+  "scope_note": "Three short excerpts from one film, Tears of Steel (CC BY 3.0, Blender Foundation). Active picture only. Controlled downsampling of a compressed release.",
+  "provenance": "../../../reports/validation-tos-provenance.json",
+  "method": "fsrcnn-x2",
+  "checkpoint_sha256": "366b33f0084c7b3f2bf6724f0a2c77bca94fcec9d7b6d72389d330073b380d5c",
+  "clips": [
+    {
+      "id": "tos-060",
+      "group": "blender-tears-of-steel-2012",
+      "scope": "real",
+      "reference": "../../validation-tos/tos-060-reference.mkv",
+      "cuts": [],
+      "roi": [
+        0,
+        93,
+        1280,
+        534
+      ],
+      "source_sha256": "5921d95665ce42ca5d553d918ad1506d320a8b02ef675f64007ede13ea049cce",
+      "baseline": "tos-060-bicubic.mkv",
+      "candidate": "tos-060-fsrcnn-x2.mkv"
+    },
+    {
+      "id": "tos-195",
+      "group": "blender-tears-of-steel-2012",
+      "scope": "real",
+      "reference": "../../validation-tos/tos-195-reference.mkv",
+      "cuts": [],
+      "roi": [
+        0,
+        93,
+        1280,
+        534
+      ],
+      "source_sha256": "db611ee06dbb0c322069a61b150fb45ef3e4ddd80a2aa28eefbc2b99dfc59441",
+      "baseline": "tos-195-bicubic.mkv",
+      "candidate": "tos-195-fsrcnn-x2.mkv"
+    },
+    {
+      "id": "tos-345",
+      "group": "blender-tears-of-steel-2012",
+      "scope": "real",
+      "reference": "../../validation-tos/tos-345-reference.mkv",
+      "cuts": [],
+      "roi": [
+        0,
+        93,
+        1280,
+        534
+      ],
+      "source_sha256": "81960b4244dcd1ac79e6441ca1224dfe48784e321e449015a8be5f74b32f531e",
+      "baseline": "tos-345-bicubic.mkv",
+      "candidate": "tos-345-fsrcnn-x2.mkv"
+    }
+  ]
+}

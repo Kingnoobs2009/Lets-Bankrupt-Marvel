@@ -1,0 +1,473 @@
+{
+  "schema_version": 1,
+  "split": "validation",
+  "selection_frozen": true,
+  "dataset_context": {
+    "scope_note": "Three short excerpts from one film, Tears of Steel (CC BY 3.0, Blender Foundation). Active picture only. Controlled downsampling of a compressed release.",
+    "provenance": "../../../reports/validation-tos-provenance.json",
+    "provenance_path_base": "report directory"
+  },
+  "evaluator_sha256": "da6b91037e65f5803e8032c78ac508cca8dc8c2537f3634b700b683f07f79d5d",
+  "manifest_sha256": "87274f09698e4276cfce1fded17d685e0aa1331ada4a5302ae598c4bc5e68912",
+  "scope_counts": {
+    "real": 3,
+    "synthetic": 0
+  },
+  "scope_declaration": "supplied by the manifest; content origin is not independently authenticated",
+  "inference_access": "precomputed output files only; evaluator never invokes a restoration model",
+  "metrics": {
+    "luma_coefficients": [
+      0.29899999499320984,
+      0.5870000123977661,
+      0.11400000005960464
+    ],
+    "value_range": [
+      0,
+      1
+    ],
+    "border_crop": 4,
+    "rgb_mae": "mean absolute RGB channel error in decoded signal space",
+    "chroma_mae": "mean absolute error of RGB minus its luma; not a perceptual Delta E metric",
+    "psnr_cap_db": 120,
+    "psnr_aggregation": "mean per-frame luma PSNR",
+    "temporal_reference_mae": "absolute consecutive error difference, excluding declared cuts",
+    "motion_compensated_reference_mae": "absolute current error minus warped previous error, visible pixels only",
+    "flow": "reference-only DIS MEDIUM, shared between baseline and candidate",
+    "visibility": "in bounds, forward-backward cycle <= 1 pixel, reference luma residual <= 0.12",
+    "pts_tolerance_rule": "sum of reference/output timebase ticks plus 2 microseconds accounts for current and origin rounding; clocks requiring more than one tenth of a frame are rejected; actual tolerances recorded per clip",
+    "aggregation": "equal clip weight within group, equal independent source-group weight"
+  },
+  "bootstrap": {
+    "seed": 1907,
+    "replicates": 2000,
+    "unit": "independent source group",
+    "note": "95% percentile intervals; unavailable for fewer than two groups"
+  },
+  "paired_deltas": {
+    "psnr_db": {
+      "candidate_minus_baseline": -5.580657853618962,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 3,
+      "clips_without_metric": 0,
+      "higher_is_better": true
+    },
+    "ssim": {
+      "candidate_minus_baseline": -0.020222150463647875,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 3,
+      "clips_without_metric": 0,
+      "higher_is_better": true
+    },
+    "luma_mae": {
+      "candidate_minus_baseline": 0.003455959288054483,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 3,
+      "clips_without_metric": 0,
+      "higher_is_better": false
+    },
+    "rgb_mae": {
+      "candidate_minus_baseline": 0.003130934374755741,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 3,
+      "clips_without_metric": 0,
+      "higher_is_better": false
+    },
+    "chroma_mae": {
+      "candidate_minus_baseline": 1.1599076286971833e-05,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 3,
+      "clips_without_metric": 0,
+      "higher_is_better": false
+    },
+    "high_frequency_mae": {
+      "candidate_minus_baseline": 0.006129950277373495,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 3,
+      "clips_without_metric": 0,
+      "higher_is_better": false
+    },
+    "temporal_reference_mae": {
+      "candidate_minus_baseline": 0.0037959763124501052,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 3,
+      "clips_without_metric": 0,
+      "higher_is_better": false
+    },
+    "motion_compensated_reference_mae": {
+      "candidate_minus_baseline": 0.002192338807334133,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 3,
+      "clips_without_metric": 0,
+      "higher_is_better": false
+    }
+  },
+  "paired_deltas_by_scope": {
+    "real": {
+      "psnr_db": {
+        "candidate_minus_baseline": -5.580657853618962,
+        "bootstrap_95_percent_interval": null,
+        "independent_groups": 1,
+        "clips_used": 3,
+        "clips_without_metric": 0,
+        "higher_is_better": true
+      },
+      "ssim": {
+        "candidate_minus_baseline": -0.020222150463647875,
+        "bootstrap_95_percent_interval": null,
+        "independent_groups": 1,
+        "clips_used": 3,
+        "clips_without_metric": 0,
+        "higher_is_better": true
+      },
+      "luma_mae": {
+        "candidate_minus_baseline": 0.003455959288054483,
+        "bootstrap_95_percent_interval": null,
+        "independent_groups": 1,
+        "clips_used": 3,
+        "clips_without_metric": 0,
+        "higher_is_better": false
+      },
+      "rgb_mae": {
+        "candidate_minus_baseline": 0.003130934374755741,
+        "bootstrap_95_percent_interval": null,
+        "independent_groups": 1,
+        "clips_used": 3,
+        "clips_without_metric": 0,
+        "higher_is_better": false
+      },
+      "chroma_mae": {
+        "candidate_minus_baseline": 1.1599076286971833e-05,
+        "bootstrap_95_percent_interval": null,
+        "independent_groups": 1,
+        "clips_used": 3,
+        "clips_without_metric": 0,
+        "higher_is_better": false
+      },
+      "high_frequency_mae": {
+        "candidate_minus_baseline": 0.006129950277373495,
+        "bootstrap_95_percent_interval": null,
+        "independent_groups": 1,
+        "clips_used": 3,
+        "clips_without_metric": 0,
+        "higher_is_better": false
+      },
+      "temporal_reference_mae": {
+        "candidate_minus_baseline": 0.0037959763124501052,
+        "bootstrap_95_percent_interval": null,
+        "independent_groups": 1,
+        "clips_used": 3,
+        "clips_without_metric": 0,
+        "higher_is_better": false
+      },
+      "motion_compensated_reference_mae": {
+        "candidate_minus_baseline": 0.002192338807334133,
+        "bootstrap_95_percent_interval": null,
+        "independent_groups": 1,
+        "clips_used": 3,
+        "clips_without_metric": 0,
+        "higher_is_better": false
+      }
+    }
+  },
+  "rows": [
+    {
+      "frames": 16,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "cuts": [],
+      "roi": [
+        0,
+        93,
+        1280,
+        534
+      ],
+      "evaluation_dimensions": [
+        1280,
+        534
+      ],
+      "temporal_pairs": 15,
+      "motion_visible_pairs": 15,
+      "motion_visible_pixels": 9599548,
+      "motion_visibility_fraction": 0.9565037345258308,
+      "methods": {
+        "baseline": {
+          "psnr_db": 44.79491481319771,
+          "ssim": 0.9918191308713955,
+          "luma_mae": 0.0030846232424934297,
+          "rgb_mae": 0.003963454338231072,
+          "chroma_mae": 0.002595406537718195,
+          "high_frequency_mae": 0.01095842745760584,
+          "temporal_reference_mae": 0.004263726815421651,
+          "motion_compensated_reference_mae": 0.002589069202589636
+        },
+        "candidate": {
+          "psnr_db": 39.185339891098565,
+          "ssim": 0.9762484256154891,
+          "luma_mae": 0.006181773787673082,
+          "rgb_mae": 0.006662649924966492,
+          "chroma_mae": 0.0026078293170489317,
+          "high_frequency_mae": 0.016488283217673535,
+          "temporal_reference_mae": 0.007868074254270512,
+          "motion_compensated_reference_mae": 0.0043663253592852785
+        }
+      },
+      "id": "tos-060",
+      "group": "blender-tears-of-steel-2012",
+      "scope": "real",
+      "input_sha256": {
+        "reference": "dd42d7ac75a745686ab806e4088dab273632584c22f74a32ca89279fd033577e",
+        "baseline": "2169e621696605342a89e59ce3022c982f28e007bf24fb981a60cfa6e2973b21",
+        "candidate": "886eb6e6feac4a07a3902c664cdf806eb26cc06babaf57b2bba5d3d71f4a1f55"
+      },
+      "video_contract": {
+        "reference": {
+          "width": 1280,
+          "height": 720,
+          "fps": "24",
+          "time_base": "1/1000",
+          "sample_aspect_ratio": "1",
+          "color_range": "pc",
+          "color_space": "gbr",
+          "color_transfer": null,
+          "color_primaries": null
+        },
+        "baseline": {
+          "width": 1280,
+          "height": 720,
+          "fps": "24",
+          "time_base": "1/1000",
+          "sample_aspect_ratio": "1",
+          "color_range": "pc",
+          "color_space": "gbr",
+          "color_transfer": null,
+          "color_primaries": null
+        },
+        "candidate": {
+          "width": 1280,
+          "height": 720,
+          "fps": "24",
+          "time_base": "1/1000",
+          "sample_aspect_ratio": "1",
+          "color_range": "pc",
+          "color_space": "gbr",
+          "color_transfer": null,
+          "color_primaries": null
+        }
+      },
+      "pts_tolerances_seconds": {
+        "baseline": 0.002002,
+        "candidate": 0.002002
+      },
+      "identical_file_comparison": false
+    },
+    {
+      "frames": 16,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "cuts": [],
+      "roi": [
+        0,
+        93,
+        1280,
+        534
+      ],
+      "evaluation_dimensions": [
+        1280,
+        534
+      ],
+      "temporal_pairs": 15,
+      "motion_visible_pairs": 15,
+      "motion_visible_pixels": 9864454,
+      "motion_visibility_fraction": 0.9828991000470303,
+      "methods": {
+        "baseline": {
+          "psnr_db": 41.07149892316118,
+          "ssim": 0.9824265833316207,
+          "luma_mae": 0.004761268061044925,
+          "rgb_mae": 0.005338606804992493,
+          "chroma_mae": 0.002332628290051604,
+          "high_frequency_mae": 0.015545413858182092,
+          "temporal_reference_mae": 0.004498565687282922,
+          "motion_compensated_reference_mae": 0.003112241353419651
+        },
+        "candidate": {
+          "psnr_db": 36.96670086001362,
+          "ssim": 0.9561699840055488,
+          "luma_mae": 0.008508061941129505,
+          "rgb_mae": 0.008819390409603988,
+          "chroma_mae": 0.0023415897448758618,
+          "high_frequency_mae": 0.023527279579749785,
+          "temporal_reference_mae": 0.007337734601505052,
+          "motion_compensated_reference_mae": 0.0053741046071888576
+        }
+      },
+      "id": "tos-195",
+      "group": "blender-tears-of-steel-2012",
+      "scope": "real",
+      "input_sha256": {
+        "reference": "b8611eddd4dd6809591ed350d5cfc3709cbe1ab19baf7d0833606b1ee4afb897",
+        "baseline": "e28830cf9ea152a8887147a23206f3fa4729d0eb9cede6d451686a567dac26e6",
+        "candidate": "00a3729bf689e7a644439415d960623a1971c0eeb5e1d2d0fa187b2932c99763"
+      },
+      "video_contract": {
+        "reference": {
+          "width": 1280,
+          "height": 720,
+          "fps": "24",
+          "time_base": "1/1000",
+          "sample_aspect_ratio": "1",
+          "color_range": "pc",
+          "color_space": "gbr",
+          "color_transfer": null,
+          "color_primaries": null
+        },
+        "baseline": {
+          "width": 1280,
+          "height": 720,
+          "fps": "24",
+          "time_base": "1/1000",
+          "sample_aspect_ratio": "1",
+          "color_range": "pc",
+          "color_space": "gbr",
+          "color_transfer": null,
+          "color_primaries": null
+        },
+        "candidate": {
+          "width": 1280,
+          "height": 720,
+          "fps": "24",
+          "time_base": "1/1000",
+          "sample_aspect_ratio": "1",
+          "color_range": "pc",
+          "color_space": "gbr",
+          "color_transfer": null,
+          "color_primaries": null
+        }
+      },
+      "pts_tolerances_seconds": {
+        "baseline": 0.002002,
+        "candidate": 0.002002
+      },
+      "identical_file_comparison": false
+    },
+    {
+      "frames": 16,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "cuts": [],
+      "roi": [
+        0,
+        93,
+        1280,
+        534
+      ],
+      "evaluation_dimensions": [
+        1280,
+        534
+      ],
+      "temporal_pairs": 15,
+      "motion_visible_pairs": 15,
+      "motion_visible_pixels": 9527775,
+      "motion_visibility_fraction": 0.9493522371284406,
+      "methods": {
+        "baseline": {
+          "psnr_db": 46.5367327236276,
+          "ssim": 0.9915704213067346,
+          "luma_mae": 0.0027190681359329743,
+          "rgb_mae": 0.003367242824438668,
+          "chroma_mae": 0.0021706395022426405,
+          "high_frequency_mae": 0.009908964094141394,
+          "temporal_reference_mae": 0.003803581502393701,
+          "motion_compensated_reference_mae": 0.002697180098104015
+        },
+        "candidate": {
+          "psnr_db": 39.50913214801742,
+          "ssim": 0.9727312744977693,
+          "luma_mae": 0.00624300157483219,
+          "rgb_mae": 0.006580066757358977,
+          "chroma_mae": 0.0021840524969485614,
+          "high_frequency_mae": 0.014787093444626493,
+          "temporal_reference_mae": 0.008747994086673027,
+          "motion_compensated_reference_mae": 0.005235077109641565
+        }
+      },
+      "id": "tos-345",
+      "group": "blender-tears-of-steel-2012",
+      "scope": "real",
+      "input_sha256": {
+        "reference": "8db804d03662120756c017475261b7a294b157dabcb3813f7fc50a3adc3ea278",
+        "baseline": "1461d9dea05355827373a3685cf7a39c16ca2698870dd737bfcaa560cd50982d",
+        "candidate": "ae8e957f56ac5367f79282bd231c92c8dbe110cb83129f85dd84d980a839fde3"
+      },
+      "video_contract": {
+        "reference": {
+          "width": 1280,
+          "height": 720,
+          "fps": "24",
+          "time_base": "1/1000",
+          "sample_aspect_ratio": "1",
+          "color_range": "pc",
+          "color_space": "gbr",
+          "color_transfer": null,
+          "color_primaries": null
+        },
+        "baseline": {
+          "width": 1280,
+          "height": 720,
+          "fps": "24",
+          "time_base": "1/1000",
+          "sample_aspect_ratio": "1",
+          "color_range": "pc",
+          "color_space": "gbr",
+          "color_transfer": null,
+          "color_primaries": null
+        },
+        "candidate": {
+          "width": 1280,
+          "height": 720,
+          "fps": "24",
+          "time_base": "1/1000",
+          "sample_aspect_ratio": "1",
+          "color_range": "pc",
+          "color_space": "gbr",
+          "color_transfer": null,
+          "color_primaries": null
+        }
+      },
+      "pts_tolerances_seconds": {
+        "baseline": 0.002002,
+        "candidate": 0.002002
+      },
+      "identical_file_comparison": false
+    }
+  ],
+  "elapsed_seconds": 20.604418933999995,
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "opencv": "4.14.0"
+  },
+  "release_decision": "not made by this evaluator",
+  "limitations": [
+    "paired content must already be registered and synchronized; matching timestamps cannot prove visual registration",
+    "SDR 8-bit RGB decode, not a color-managed cinema-master or HDR evaluation",
+    "DIS visibility is heuristic, not calibrated; visibility coverage is reported",
+    "missing color tags are recorded and cannot establish color-management correctness",
+    "source-group and split declarations do not prove absence of undisclosed data leakage",
+    "these metrics do not establish effective 720p resolution, perceptual preference or real-film generalization"
+  ]
+}

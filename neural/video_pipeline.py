@@ -15,7 +15,8 @@ import numpy as np
 from neural.plvr_evidence import fuse_tiled
 
 SPATIAL_MODELS = ('fsrcnn-x2', 'realesrgan-x2plus')
-TEMPORAL_MODELS = ('basicvsr-reds4-x2',)
+REFINER_METHODS = ('refiner-x2', 'refiner-detail-x2')
+TEMPORAL_MODELS = ('basicvsr-reds4-x2',) + REFINER_METHODS
 NEURAL_METHODS = SPATIAL_MODELS + TEMPORAL_MODELS
 METHODS = ('bicubic', 'scene-fusion') + NEURAL_METHODS
 
@@ -174,10 +175,13 @@ def restore_stream(frames, *, config=Config(), context=None, method='scene-fusio
     # turn their spatial prediction into temporally conditioned reconstruction.
     radius = config.radius if method == 'scene-fusion' or temporal_method else 0
 
+    if method in REFINER_METHODS:
+        radius = min(1, radius)
+
     def emit(index):
         nonlocal last_emitted_shot
         center = next(item for item in queue if item[0] == index)
-        chosen = [item for item in queue if item[2] == center[2] and abs(item[0] - index) <= config.radius]
+        chosen = [item for item in queue if item[2] == center[2] and abs(item[0] - index) <= radius]
         if method == 'bicubic' or method in SPATIAL_MODELS:
             chosen = [center]
         local = next(i for i, item in enumerate(chosen) if item[0] == index)

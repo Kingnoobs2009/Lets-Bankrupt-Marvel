@@ -153,8 +153,8 @@ def profile_video(source, output, *, profile_path=None, vram_budget_gib=32.0,
         raise ValueError("device must be cpu or cuda")
     if isinstance(vram_budget_gib, bool) or not math.isfinite(vram_budget_gib) or vram_budget_gib <= 0:
         raise ValueError("VRAM budget must be finite and positive")
-    if device == "cuda" and method not in ("realesrgan-x2plus", "basicvsr-reds4-x2"):
-        raise ValueError("CUDA profiling requires a CUDA-capable Real-ESRGAN or BasicVSR method")
+    if device == "cuda" and method not in ("realesrgan-x2plus", "basicvsr-reds4-x2", "refiner-x2", "refiner-detail-x2"):
+        raise ValueError("CUDA profiling requires a CUDA-capable restoration method")
     source, output = Path(source).resolve(), Path(output).resolve()
     profile_path = Path(profile_path).resolve() if profile_path else output.with_suffix(".profile.json")
     protected = {source, output, output.with_suffix(".report.json"), output.with_suffix(".frames.jsonl")}

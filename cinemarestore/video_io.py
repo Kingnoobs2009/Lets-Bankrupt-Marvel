@@ -1,10 +1,25 @@
 """Bounded streaming helpers for model adapters."""
 
+import os
 import subprocess
 import tempfile
 from contextlib import contextmanager, suppress
 
 import cv2
+
+
+def error_tail(errors):
+    """Keep long FFmpeg runs bounded even when a broken input floods stderr."""
+    size = errors.seek(0, os.SEEK_END)
+    errors.seek(max(0, size - 8000))
+    return errors.read().decode(errors="replace").strip()
+
+
+def check_media_exit(code, errors, operation):
+    """Commands use -v error. A broken stream can still return status zero."""
+    message = error_tail(errors)
+    if code or message:
+        raise RuntimeError(f"{operation} failed (status {code}): {message}")
 
 
 @contextmanager
@@ -54,11 +69,9 @@ def writer(path, width, height, fps):
         try:
             yield proc.stdin
             proc.stdin.close()
-            if proc.wait(timeout=240):
-                errors.seek(0)
-                raise RuntimeError(
-                    f"Encoding failed: {errors.read().decode(errors='replace')[-1000:]}"
-                )
+            check_media_exit(proc.wait(timeout=240), errors, "Encoding")
+        except BrokenPipeError as exc:
+            raise RuntimeError(f"Encoder closed its input: {error_tail(errors)}") from exc
         finally:
             if proc.poll() is None:
                 proc.kill()

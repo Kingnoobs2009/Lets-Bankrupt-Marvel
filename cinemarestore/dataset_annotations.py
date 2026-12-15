@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import json
 import math
-import tempfile
 from pathlib import Path
 
 from . import dialogue_guidance
@@ -19,7 +18,25 @@ def clean_text(s):
     if not isinstance(s,str):return ''
     s=unicodedata.normalize('NFC',s)
     # Prevent control-character contamination and huge unreviewed labels.
-    return ' '.join(''.join(c for c in s if c.isprintable()).split())[:500]
+    # Keep Persian half-spaces (ZWNJ) and word boundaries across ASR lines.
+    return ' '.join(''.join(c for c in s if c.isprintable() or c.isspace() or c=='\u200c').split())[:500]
+
+
+def _ocr_box(box):
+    """Keep EasyOCR's four corners when present. Reject non-finite coordinates."""
+    if box is None:
+        return None
+    if not isinstance(box, (list, tuple)) or len(box) != 4:
+        raise ValueError("Expected four OCR corners")
+    points = []
+    for pair in box:
+        if not isinstance(pair, (list, tuple)) or len(pair) != 2:
+            raise ValueError("Expected two coordinates")
+        point = [float(value) for value in pair]
+        if not all(math.isfinite(value) for value in point):
+            raise ValueError("Non-finite OCR coordinate")
+        points.append(point)
+    return points
 
 
 def validate_weak_labels(segments,onscreen,duration,*,min_asr_confidence=.6,
@@ -28,13 +45,19 @@ def validate_weak_labels(segments,onscreen,duration,*,min_asr_confidence=.6,
     result={'segments':[],'onscreen_text':[],'review_required':[],
             'ground_truth':False,'confidence_is_calibrated':False}
     for seg in segments:
-        start=float(seg.get('start',-1));end=float(seg.get('end',-1))
-        transcript=clean_text(seg.get('text',''))
-        if not (0<=start<end<=duration+.10 and transcript):
+        try:
+            start=float(seg.get('start',-1))
+            end=float(seg.get('end',-1))
+            avg_logprob=float(seg.get('avg_logprob',-10))
+            no_speech=float(seg.get('no_speech_prob',1))
+        except (AttributeError, TypeError, ValueError, OverflowError):
             result['review_required'].append('invalid_asr_segment')
             continue
-        avg_logprob=float(seg.get('avg_logprob',-10))
-        no_speech=float(seg.get('no_speech_prob',1))
+        transcript=clean_text(seg.get('text',''))
+        if not (0<=start<end<=duration+.10 and transcript and
+                math.isfinite(avg_logprob) and 0<=no_speech<=1):
+            result['review_required'].append('invalid_asr_segment')
+            continue
         # Heuristic quality proxy only. Probabilities not statistically calibrated.
         confidence=float(1/(1+math.exp(-max(-20,min(20,2*(avg_logprob+1))))))
         confidence*=max(0,1-no_speech)
@@ -44,14 +67,20 @@ def validate_weak_labels(segments,onscreen,duration,*,min_asr_confidence=.6,
               'review_required':needs_review,'speaker_identity':'unknown'})
         if needs_review:result['review_required'].append('low_asr_confidence')
     for ocr in onscreen:
-        when=float(ocr.get('time',-1));confidence=float(ocr.get('confidence',0))
+        try:
+            when=float(ocr.get('time',-1))
+            confidence=float(ocr.get('confidence',0))
+            box = _ocr_box(ocr.get('box'))
+        except (AttributeError, TypeError, ValueError, OverflowError):
+            result['review_required'].append('invalid_ocr_item')
+            continue
         text=clean_text(ocr.get('text',''))
         if not (0<=when<=duration+.10 and text and 0<=confidence<=1):
             result['review_required'].append('invalid_ocr_item')
             continue
         weak=confidence<min_ocr_confidence
         result['onscreen_text'].append({'time':round(when,3),'text':text,
-                                        'box':ocr.get('box'),
+                                        'box':box,
                                         'confidence':round(confidence,3),
                                         'review_required':weak})
         if weak:result['review_required'].append('low_ocr_confidence')
@@ -76,7 +105,9 @@ def annotate_approved_video(video,output,*,language=None,whisper_model='small',
     output=Path(output)
     if output.exists():raise FileExistsError('Refusing to overwrite labels')
     output.parent.mkdir(parents=True,exist_ok=True)
-    output.write_text(json.dumps(labels,ensure_ascii=False,indent=2),encoding='utf-8')
+    encoded=json.dumps(labels,ensure_ascii=False,indent=2,allow_nan=False)
+    with output.open("x", encoding="utf-8") as file:
+        file.write(encoded)
     return {'path':str(output),'segments':len(labels['segments']),
             'ocr_items':len(labels['onscreen_text']),
             'ground_truth':False,'requires_manual_review':True}

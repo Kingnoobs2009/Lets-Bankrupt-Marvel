@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "source": {
+    "url": "https://ftp.nluug.nl/pub/graphics/blender/demo/movies/Sintel.2010.720p.mkv.zip",
+    "canonical_url": "https://download.blender.org/demo/movies/Sintel.2010.720p.mkv.zip",
+    "archive_sha256": "4f013b146ec6480813b1a515bfb96a2ae3e350644e4338373b8365a06a024b84",
+    "full_source_sha256": "60cff51761641626e82eeb4e1c248c471375b2536bb1089f49825b7fb58d8723",
+    "published_md5": "08d1108e0160b847f894acfdbce82305",
+    "published_md5_url": "https://ftp.nluug.nl/pub/graphics/blender/demo/movies/Sintel.2010.720p.mkv.md5",
+    "filename": "Sintel.2010.720p.mkv",
+    "size_bytes": 673935402,
+    "video": {
+      "width": 1280,
+      "height": 544,
+      "fps": "24",
+      "time_base": "1/1000",
+      "sample_aspect_ratio": "1",
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_transfer": null,
+      "color_primaries": null
+    }
+  },
+  "attribution": "Sintel © Blender Foundation 2010 | www.sintel.org. Directed by Colin Levy.",
+  "license": "CC-BY-3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "license_evidence": "Film end card at 00:14:45 states Licensed as Creative Commons Attribution 3.0.",
+  "license_corroboration": "https://archive.org/details/Sintel",
+  "scope": "One compressed computer-animated film under controlled area downsampling. Exclude letterbox padding from metrics.",
+  "selection_note": "Initial start times 120, 310 and 540 seconds. The first interval crossed a cut and moved forward one second to 121 before model access. All 48 selected frames visually checked for cuts.",
+  "changes": "Removed audio and subtitles. Padded active 1280x544 picture by 88 black rows on each side vertically to 1280x720. Converted to RGB FFV1 with FFmpeg default decoding and applied 2x area reduction to 640x360.",
+  "independent_source_groups": 1,
+  "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "clips": [
+    {
+      "id": "sintel-121",
+      "group": "blender-sintel-2010",
+      "scope": "animated film",
+      "description": "Low-light interior with firelit hands and curved horns",
+      "source_start_seconds": 121,
+      "source_start_frame": 2904,
+      "frames": 16,
+      "cuts": [],
+      "roi": [
+        0,
+        88,
+        1280,
+        544
+      ],
+      "reference": {
+        "path": "sintel-121-reference.mkv",
+        "frames": 16,
+        "sha256": "1e8f58838f4861aa720d5d4bc1d4889961ca2aa4a8ea15ecbacf02f732e7c0bc",
+        "decoded_rgb24_sha256": "12561fe0fa363ce5fef4a867be39e23f382641436195779679a0e33a6eff7578",
+        "metadata": {
+          "width": 1280,
+          "height": 720,
+          "fps": "24",
+          "time_base": "1/1000",
+          "sample_aspect_ratio": "1",
+          "color_range": "pc",
+          "color_space": "gbr",
+          "color_transfer": null,
+          "color_primaries": null
+        }
+      },
+      "input": {
+        "path": "sintel-121-input.mkv",
+        "frames": 16,
+        "sha256": "387f4ffe90d8d032c9c112acd6a024da42aefe41ab698401cdb986b5b9da07df",
+        "decoded_rgb24_sha256": "26fbe665301ff0091a8fe9e40a8cab977a283cda12f5a786bc39f422ab132ab5",
+        "metadata": {
+          "width": 640,
+          "height": 360,
+          "fps": "24",
+          "time_base": "1/1000",
+          "sample_aspect_ratio": "1",
+          "color_range": "pc",
+          "color_space": "gbr",
+          "color_transfer": null,
+          "color_primaries": null
+        }
+      }
+    },
+    {
+      "id": "sintel-310",
+      "group": "blender-sintel-2010",
+      "scope": "animated film",
+      "description": "Two fast flying figures against sunlit clouds",
+      "source_start_seconds": 310,
+      "source_start_frame": 7440,
+      "frames": 16,
+      "cuts": [],
+      "roi": [
+        0,
+        88,
+        1280,
+        544
+      ],
+      "reference": {
+        "path": "sintel-310-reference.mkv",
+        "frames": 16,
+        "sha256": "77ccf38f87dd2130ecbb52c689742d1d7c03b0c2e5f5d39858b7a4a57e97452b",
+        "decoded_rgb24_sha256": "00e8239e9e4d7ea2120762ff54c6f2d04e387a9bb06866b55ecc02649967db4f",
+        "metadata": {
+          "width": 1280,
+          "height": 720,
+          "fps": "24",
+          "time_base": "1/1000",
+          "sample_aspect_ratio": "1",
+          "color_range": "pc",
+          "color_space": "gbr",
+          "color_transfer": null,
+          "color_primaries": null
+        }
+      },
+      "input": {
+        "path": "sintel-310-input.mkv",
+        "frames": 16,
+        "sha256": "2844fbe2e487adb8f872106c121f293ace76de345bb5cb267606ccdd75752f4d",
+        "decoded_rgb24_sha256": "ad5be684c1318ab0edc28fcc5cbad8ef67bc8ec836317c9d954cf6fb4238de8b",
+        "metadata": {
+          "width": 640,
+          "height": 360,
+          "fps": "24",
+          "time_base": "1/1000",
+          "sample_aspect_ratio": "1",
+          "color_range": "pc",
+          "color_space": "gbr",
+          "color_transfer": null,
+          "color_primaries": null
+        }
+      }
+    },
+    {
+      "id": "sintel-540",
+      "group": "blender-sintel-2010",
+      "scope": "animated film",
+      "description": "Facial close-up with head turning and blinking in shadow",
+      "source_start_seconds": 540,
+      "source_start_frame": 12960,
+      "frames": 16,
+      "cuts": [],
+      "roi": [
+        0,
+        88,
+        1280,
+        544
+      ],
+      "reference": {
+        "path": "sintel-540-reference.mkv",
+        "frames": 16,
+        "sha256": "f4333f4788a8e7430de8864867ce9e2fa976d7abb6bbc22cf156c3fe35355049",
+        "decoded_rgb24_sha256": "fb3efe50def645f8423652710ea6508464ad1cf7896aceee302191712f7359ad",
+        "metadata": {
+          "width": 1280,
+          "height": 720,
+          "fps": "24",
+          "time_base": "1/1000",
+          "sample_aspect_ratio": "1",
+          "color_range": "pc",
+          "color_space": "gbr",
+          "color_transfer": null,
+          "color_primaries": null
+        }
+      },
+      "input": {
+        "path": "sintel-540-input.mkv",
+        "frames": 16,
+        "sha256": "f1e191fb73decf85c511805a3900775a31d0d22156f2cab7c2354ceca2fde154",
+        "decoded_rgb24_sha256": "dcc1d54b408223a943df202d6f8e55a59d414b22605350bb2d79fe4b4065b815",
+        "metadata": {
+          "width": 640,
+          "height": 360,
+          "fps": "24",
+          "time_base": "1/1000",
+          "sample_aspect_ratio": "1",
+          "color_range": "pc",
+          "color_space": "gbr",
+          "color_transfer": null,
+          "color_primaries": null
+        }
+      }
+    }
+  ]
+}

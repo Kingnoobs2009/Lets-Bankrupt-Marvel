@@ -3,19 +3,24 @@ from __future__ import annotations
 
 import hashlib
 import json
-import math
 import subprocess
-from dataclasses import asdict, dataclass
-from pathlib import Path
+from fractions import Fraction
 
 import cv2
 import numpy as np
 
 
 def run(cmd, timeout=120):
-    p=subprocess.run([str(x) for x in cmd],capture_output=True,timeout=timeout)
-    if p.returncode:
-        raise ValueError('Media command failed: '+p.stderr[-800:].decode('utf-8','replace'))
+    try:
+        p = subprocess.run(
+            [str(x) for x in cmd], capture_output=True, timeout=timeout, check=False
+        )
+    except subprocess.TimeoutExpired as exc:
+        raise ValueError(f"{cmd[0]} exceeded the {timeout}s media budget") from exc
+    # All callers set -v error. A decoder can report damaged frames and still
+    # exit successfully. Do not retain such samples as clean references.
+    if p.returncode or p.stderr.strip():
+        raise ValueError("Media command failed: " + p.stderr[-800:].decode("utf-8", "replace"))
     return p.stdout
 
 
@@ -28,15 +33,18 @@ def video_probe(path):
     if len(videos)!=1:
         raise ValueError('Expected exactly one video stream')
     stream=videos[0]
-    w,h=int(stream['width']),int(stream['height'])
-    from fractions import Fraction
-    fps=Fraction(stream.get('avg_frame_rate','0/1'))
-    duration=float(stream.get('duration') or doc.get('format',{}).get('duration') or 0)
+    try:
+        w, h = int(stream["width"]), int(stream["height"])
+        fps = Fraction(stream["avg_frame_rate"])
+        duration = float(stream.get("duration") or doc.get("format", {}).get("duration") or 0)
+        estimate = int(stream.get("nb_frames") or round(duration * float(fps)))
+    except (KeyError, TypeError, ValueError, ZeroDivisionError, OverflowError) as exc:
+        raise ValueError("Missing or invalid video metadata") from exc
     if not (64<=w<=8192 and 64<=h<=8192 and 0<fps<=120 and 0<duration<=180):
         raise ValueError('Video dimension, duration or FPS outside controlled bounds')
     return {'width':w,'height':h,'fps':str(fps),'duration':round(duration,4),
             'audio':any(s.get('codec_type')=='audio' for s in doc.get('streams',[])),
-            'frames_estimate':int(stream.get('nb_frames') or round(duration*float(fps)))}
+            'frames_estimate':estimate}
 
 
 def hash_file(path):
@@ -111,7 +119,7 @@ def quality_scan(path, *, min_short_edge=720, verify_full_decode=True):
     return {'metadata':meta,'sha256':hash_file(path),
             'perceptual_hash':appearance_hash(frames[0]),
             'perceptual_hashes':[appearance_hash(frames[i]) for i in
-                sorted(set((0,len(frames)//2,len(frames)-1)))],
+                sorted({0,len(frames)//2,len(frames)-1})],
             'quality_score':round(score,4),
             'sharpness_score':round(sharpness,4),
             'contrast_score':round(dynamics,4),
@@ -124,20 +132,52 @@ def quality_scan(path, *, min_short_edge=720, verify_full_decode=True):
                 and sharpness>=.16 and dynamics>=.17 and score>=.43}
 
 
-def validate_pair(hr,lr):
-    ref=video_probe(hr);degraded=video_probe(lr)
-    expected=(ref['width']//2,ref['height']//2)
-    if (ref['width']%2 or ref['height']%2 or
-            (degraded['width'],degraded['height']) != expected or
-            ref['fps'] != degraded['fps'] or
-            abs(ref['duration']-degraded['duration']) > 1/float(__import__('fractions').Fraction(ref['fps']))):
-        raise ValueError('Pair dimensions/FPS/duration mismatch')
-    # Count decoded frames rather than trusting container metadata.
-    def count(path):
-        d=json.loads(run(['ffprobe','-v','error','-count_frames','-select_streams','v:0',
-                  '-show_entries','stream=nb_read_frames','-of','json',str(path)],timeout=60))
-        return int(d['streams'][0]['nb_read_frames'])
-    n_ref,n_deg=count(hr),count(lr)
-    if n_ref!=n_deg or n_ref<2:
-        raise ValueError('Pair decoded frame count mismatch')
-    return {'reference':ref,'input':degraded,'frames':n_ref}
+def _decoded_clock(path, meta):
+    """Verify every frame against the CFR grid, allowing one container tick."""
+    limit = 180 * 120  # The duration and rate limits enforced by video_probe.
+    raw = run(
+        [
+            "ffprobe", "-v", "error", "-select_streams", "v:0",
+            "-read_intervals", f"%+#{limit + 1}",
+            "-show_entries", "stream=time_base:frame=best_effort_timestamp,width,height",
+            "-of", "json", str(path),
+        ],
+        timeout=60,
+    )
+    doc = json.loads(raw)
+    frames = doc.get("frames", [])
+    if not 3 <= len(frames) <= limit:
+        raise ValueError("Pair needs at least three frames within the decode budget")
+    try:
+        tick = Fraction(doc["streams"][0]["time_base"])
+        times = [int(f["best_effort_timestamp"]) * tick for f in frames]
+    except (IndexError, KeyError, TypeError, ValueError, ZeroDivisionError) as exc:
+        raise ValueError("Cannot verify pair frame timestamps") from exc
+    fps = Fraction(meta["fps"])
+    if not 0 < tick <= 1 / (10 * fps):
+        raise ValueError("Pair clock cannot verify frame timing")
+    for i, (frame, time) in enumerate(zip(frames, times)):
+        if (frame.get("width"), frame.get("height")) != (meta["width"], meta["height"]):
+            raise ValueError(f"Pair geometry changed at frame {i}")
+        if abs(time - times[0] - i / fps) > tick:
+            raise ValueError(f"Pair timing changed at frame {i}")
+    return len(times), times[0], tick
+
+
+def validate_pair(hr, lr):
+    ref, degraded = video_probe(hr), video_probe(lr)
+    expected = (ref["width"] // 2, ref["height"] // 2)
+    if (
+        ref["width"] % 2 or ref["height"] % 2
+        or (degraded["width"], degraded["height"]) != expected
+        or ref["fps"] != degraded["fps"]
+        or abs(ref["duration"] - degraded["duration"]) > 1 / Fraction(ref["fps"])
+    ):
+        raise ValueError("Pair dimensions/FPS/duration mismatch")
+    n_ref, start_ref, tick_ref = _decoded_clock(hr, ref)
+    n_deg, start_deg, tick_deg = _decoded_clock(lr, degraded)
+    if n_ref != n_deg:
+        raise ValueError("Pair decoded frame count mismatch")
+    if abs(start_ref - start_deg) > max(tick_ref, tick_deg):
+        raise ValueError("Pair start timestamps differ")
+    return {"reference": ref, "input": degraded, "frames": n_ref}

@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "split": "validation",
+  "selection_frozen": true,
+  "scope_note": "Seven new seeds from one procedural scene generator. Template overlap with training limits generalization claims.",
+  "provenance": "../fixture.json",
+  "method": "refiner-detail-x2",
+  "checkpoint_sha256": "d4adfbc028d719c6ddddfeb7cf727cd9a2809602ebc4f361f7a75cca2d9970bf",
+  "clips": [
+    {
+      "id": "own-fast_motion-7100",
+      "group": "procedural-family",
+      "scope": "synthetic",
+      "reference": "../synthetic/own-fast_motion-7100/reference.mkv",
+      "cuts": [],
+      "source_sha256": "6637be34944069485990950834e8b403b9748fc42417ab005d11bea393b52f77",
+      "baseline": "own-fast_motion-7100-bicubic.mkv",
+      "candidate": "own-fast_motion-7100-refiner-detail-x2.mkv"
+    },
+    {
+      "id": "own-low_light-7101",
+      "group": "procedural-family",
+      "scope": "synthetic",
+      "reference": "../synthetic/own-low_light-7101/reference.mkv",
+      "cuts": [],
+      "source_sha256": "9ad5316d8b31adfd6ded0345e59087b4b51281d1ae616ce1fb67e4c0d2607c67",
+      "baseline": "own-low_light-7101-bicubic.mkv",
+      "candidate": "own-low_light-7101-refiner-detail-x2.mkv"
+    },
+    {
+      "id": "own-onscreen_text-7102",
+      "group": "procedural-family",
+      "scope": "synthetic",
+      "reference": "../synthetic/own-onscreen_text-7102/reference.mkv",
+      "cuts": [],
+      "source_sha256": "32593f3340228df2cc56ad0d8209aef95b268c0da3112a8a61144b0ebbb2186c",
+      "baseline": "own-onscreen_text-7102-bicubic.mkv",
+      "candidate": "own-onscreen_text-7102-refiner-detail-x2.mkv"
+    },
+    {
+      "id": "own-shot_cut-7103",
+      "group": "procedural-family",
+      "scope": "synthetic",
+      "reference": "../synthetic/own-shot_cut-7103/reference.mkv",
+      "cuts": [
+        6
+      ],
+      "source_sha256": "9a22aff6573bc6a87f220d1987e24733a22aff8235cebfc0e863d2a8773d6139",
+      "baseline": "own-shot_cut-7103-bicubic.mkv",
+      "candidate": "own-shot_cut-7103-refiner-detail-x2.mkv"
+    },
+    {
+      "id": "own-mouth_motion-7104",
+      "group": "procedural-family",
+      "scope": "synthetic",
+      "reference": "../synthetic/own-mouth_motion-7104/reference.mkv",
+      "cuts": [],
+      "source_sha256": "bf272a6746cfdcf1212ed40be2494980f27636d4b5f1923292cd1644ed335aea",
+      "baseline": "own-mouth_motion-7104-bicubic.mkv",
+      "candidate": "own-mouth_motion-7104-refiner-detail-x2.mkv"
+    },
+    {
+      "id": "own-fine_texture-7105",
+      "group": "procedural-family",
+      "scope": "synthetic",
+      "reference": "../synthetic/own-fine_texture-7105/reference.mkv",
+      "cuts": [],
+      "source_sha256": "423fc92f916a6302c98dd458c5f6cb5478821bf39436db5474e42f5da14e1671",
+      "baseline": "own-fine_texture-7105-bicubic.mkv",
+      "candidate": "own-fine_texture-7105-refiner-detail-x2.mkv"
+    },
+    {
+      "id": "own-compression-7106",
+      "group": "procedural-family",
+      "scope": "synthetic",
+      "reference": "../synthetic/own-compression-7106/reference.mkv",
+      "cuts": [],
+      "source_sha256": "0101b540533eee48b7e280a682c1d324128938f8f3704d66fbcf97ba7629abb1",
+      "baseline": "own-compression-7106-bicubic.mkv",
+      "candidate": "own-compression-7106-refiner-detail-x2.mkv"
+    }
+  ]
+}

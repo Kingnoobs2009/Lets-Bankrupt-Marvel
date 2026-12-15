@@ -1,0 +1,156 @@
+{
+  "scope": "FFmpeg testsrc2, 640x360, 12 fps, 30 s, 2 synthetic tones at 0 s and 0.5 s, declared cuts at 120 and 240. Concurrent CPU workload. Engineering check only.",
+  "all_checks_passed": true,
+  "decoded_audio": [
+    {
+      "first_tone_s": 0.00010416666666666667,
+      "duration_s": 30.016
+    },
+    {
+      "first_tone_s": 0.5000416666666667,
+      "duration_s": 30.016
+    }
+  ],
+  "profile": {
+    "schema_version": 1,
+    "status": "completed",
+    "scope": "One actual end-to-end run including model load, decode, restoration and encode; no quality claim",
+    "method": "refiner-detail-x2",
+    "device": "cpu",
+    "source_sha256": "a1f06aa3a379ebd3d7c19c451847357b9420f822df06bab9da04d57ca478c9fe",
+    "output_sha256": "20fa798aec6b022ec97b62f1975266081f2f7b546b2ef88ac8b98128199b10d1",
+    "restoration_report_sha256": "9cfd84998ca0c6e3d4745ecb6a5cbd662eba0234fd66e8589c0eec0ec9237045",
+    "frames": 360,
+    "input_dimensions": [
+      640,
+      360
+    ],
+    "output_dimensions": [
+      1280,
+      720
+    ],
+    "elapsed_seconds": 118.86470890099986,
+    "end_to_end_frames_per_second": 3.0286533600131653,
+    "rss": {
+      "self_peak_rss_bytes": 338202624,
+      "child_max_rss_bytes": 338202624,
+      "scope": "Process-lifetime high-water RSS; child maximum is not simultaneous aggregate RAM"
+    },
+    "cuda": null,
+    "allocator_budget_passed": null,
+    "python": "3.12.14",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "model": {
+      "model_id": "refiner-x2",
+      "inference_method": "refiner-detail-x2",
+      "sha256": "d4adfbc028d719c6ddddfeb7cf727cd9a2809602ebc4f361f7a75cca2d9970bf",
+      "version": 2,
+      "rounding": "single",
+      "device": "cpu",
+      "torch_version": "2.15.0+cpu",
+      "precision": "fp32",
+      "tile": 256,
+      "halo": 7,
+      "temporal_model": true,
+      "experimental": true,
+      "independent_real_validation": false,
+      "max_luma_correction": 0.1,
+      "quality_status": "Opt-in research checkpoint. No production approval."
+    }
+  },
+  "restoration": {
+    "schema_version": 2,
+    "method": "refiner-detail-x2",
+    "experimental": true,
+    "scope": "Executable SDR 2x restoration; model predictions are not proof of recovered detail",
+    "input_sha256": "a1f06aa3a379ebd3d7c19c451847357b9420f822df06bab9da04d57ca478c9fe",
+    "output_sha256": "20fa798aec6b022ec97b62f1975266081f2f7b546b2ef88ac8b98128199b10d1",
+    "trace_sha256": "4908f5bbcd95d2e7ef91a34dadc1975d36a615483494f1bbff77e4750d304160",
+    "config": {
+      "radius": 1,
+      "tile": 256,
+      "photometric_sigma": 0.055,
+      "cycle_sigma": 0.8,
+      "max_exposure_offset": 0.06
+    },
+    "context": {
+      "cuts": [
+        120,
+        240
+      ]
+    },
+    "model": {
+      "model_id": "refiner-x2",
+      "inference_method": "refiner-detail-x2",
+      "sha256": "d4adfbc028d719c6ddddfeb7cf727cd9a2809602ebc4f361f7a75cca2d9970bf",
+      "version": 2,
+      "rounding": "single",
+      "device": "cpu",
+      "torch_version": "2.15.0+cpu",
+      "precision": "fp32",
+      "tile": 256,
+      "halo": 7,
+      "temporal_model": true,
+      "experimental": true,
+      "independent_real_validation": false,
+      "max_luma_correction": 0.1,
+      "quality_status": "Opt-in research checkpoint. No production approval."
+    },
+    "frames": 360,
+    "shots": 3,
+    "fps": "12",
+    "source_average_fps": "12",
+    "duration_seconds": 30.0,
+    "input_dimensions": [
+      640,
+      360
+    ],
+    "output_dimensions": [
+      1280,
+      720
+    ],
+    "decoded_window_limit": 3,
+    "max_unique_sources": 3,
+    "elapsed_seconds": 116.58252718199992,
+    "processing_fps": 3.0879412953366066,
+    "audio": "2 tracks transcoded to AAC",
+    "source_audio_tracks": 2,
+    "output_audio_tracks": 2,
+    "audio_timeline": "source timestamps minus first video timestamp; early samples trimmed, late tracks silence-padded",
+    "source_video_start_seconds": 0.0,
+    "timeline": "first video presentation normalized to zero, then explicit CFR; context uses this frame timeline",
+    "encoding": {
+      "container": "mp4",
+      "video_codec": "h264",
+      "pixel_format": "yuv420p",
+      "lossless_rgb": false,
+      "crf": 18,
+      "color": {
+        "matrix": "bt709",
+        "transfer": "bt709",
+        "primaries": "bt709",
+        "range": "tv",
+        "assumed_missing_tags": [
+          "color_space",
+          "color_transfer",
+          "color_primaries"
+        ]
+      }
+    },
+    "limitations": [
+      "automatic cuts are heuristic; provide explicit cuts for fades or missed transitions",
+      "SDR 8-bit nonlinear RGB; HDR, wide gamut and interlaced sources require preprocessing",
+      "subtitles, attachments and chapters are not copied",
+      "CFR normalization may duplicate/drop VFR source frames",
+      "scene descriptions are supplied metadata, not neural scene understanding",
+      "pretrained neural quality needs held-out validation; windowed BasicVSR differs from full-sequence inference",
+      "source frame support and disagreement are not calibrated uncertainty"
+    ],
+    "versions": {
+      "python": "3.12.14",
+      "numpy": "2.3.5",
+      "opencv": "4.14.0",
+      "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "scope": "CPU engineering gate; a pass does not complete the T01-T32 research taskbook",
+  "source_revision": "3b203a607f8c4e470306d899df520556ebc989b8",
+  "working_tree_modified": false,
+  "engineering_passed": true,
+  "experimental_synthetic_promotion_passed": false,
+  "require_quality": false,
+  "require_no_skips": true,
+  "all_requested_gates_passed": true,
+  "research_completion": "not certified; requires representative footage, trained-model quality and measured target hardware",
+  "checks": [
+    {
+      "name": "doctor",
+      "command": [
+        "/workspace/work/venv/bin/python",
+        "-m",
+        "cinemarestore",
+        "doctor",
+        "--json"
+      ],
+      "required": true,
+      "exit_code": 0,
+      "passed": true,
+      "error": null,
+      "elapsed_seconds": 3.7512428329998784,
+      "log": "doctor.log"
+    },
+    {
+      "name": "unit-integration",
+      "command": [
+        "/workspace/work/venv/bin/python",
+        "-m",
+        "scripts.release_tests",
+        "/workspace/Lets-Bankrupt-Marvel/reports/local-marvel-detail/tests.json",
+        "--require-no-skips"
+      ],
+      "required": true,
+      "exit_code": 0,
+      "passed": true,
+      "error": null,
+      "elapsed_seconds": 105.30302332099996,
+      "log": "unit-integration.log",
+      "summary": {
+        "tests_run": 169,
+        "successes": 169,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "skip_reasons": []
+      }
+    },
+    {
+      "name": "motion-controls",
+      "command": [
+        "/workspace/work/venv/bin/python",
+        "benchmark/motion_inverse_controls.py",
+        "--output",
+        "/workspace/Lets-Bankrupt-Marvel/reports/local-marvel-detail/motion-controls.json"
+      ],
+      "required": true,
+      "exit_code": 0,
+      "passed": true,
+      "error": null,
+      "elapsed_seconds": 0.3653001550001136,
+      "log": "motion-controls.log"
+    },
+    {
+      "name": "phase-control",
+      "command": [
+        "/workspace/work/venv/bin/python",
+        "benchmark/phase_control.py",
+        "/workspace/Lets-Bankrupt-Marvel/reports/local-marvel-detail/phase-control"
+      ],
+      "required": true,
+      "exit_code": 0,
+      "passed": true,
+      "error": null,
+      "elapsed_seconds": 1.8315996290000385,
+      "log": "phase-control.log"
+    },
+    {
+      "name": "experimental-quality",
+      "command": [
+        "/workspace/work/venv/bin/python",
+        "benchmark/temporal_quality.py",
+        "--output",
+        "/workspace/Lets-Bankrupt-Marvel/reports/local-marvel-detail/temporal-quality.json"
+      ],
+      "required": true,
+      "exit_code": 0,
+      "passed": true,
+      "error": null,
+      "elapsed_seconds": 2.9429811620000237,
+      "log": "experimental-quality.log",
+      "promotion_gates": {
+        "mean_psnr_vs_archived": true,
+        "mean_temporal_vs_archived": false,
+        "mean_psnr_vs_bicubic": false,
+        "mean_temporal_vs_bicubic": true,
+        "worst_case_psnr_regression_under_0_15db": true
+      }
+    }
+  ]
+}

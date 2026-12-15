@@ -14,6 +14,9 @@ def publish_new(*artifacts: tuple[Path, Path]) -> None:
     except BaseException:
         for staged, target in reversed(published):
             # Leave a concurrent replacement alone if our link was removed.
-            if target.exists() and staged.samefile(target):
-                target.unlink(missing_ok=True)
+            try:
+                if os.path.samestat(staged.stat(), target.lstat()):
+                    target.unlink(missing_ok=True)
+            except FileNotFoundError:
+                continue
         raise

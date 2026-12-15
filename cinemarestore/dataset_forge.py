@@ -20,6 +20,7 @@ import sys
 import tempfile
 from collections import Counter
 from dataclasses import fields
+from itertools import cycle, islice
 from pathlib import Path
 
 from .dataset_quality import (
@@ -39,6 +40,7 @@ from .dataset_sources import (
     validate_url,
 )
 from .dataset_synthetic import build_pair
+from .publish import publish_new
 
 DEFAULT_COVERAGE = (
     "fast_motion",
@@ -66,11 +68,12 @@ def write_json(path, obj):
 def write_jsonl(path, items):
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
-    temp = p.with_name(p.name + ".tmp")
-    with temp.open("w", encoding="utf-8") as f:
-        for item in items:
-            f.write(json.dumps(item, ensure_ascii=False, sort_keys=True) + "\n")
-    temp.replace(p)
+    with tempfile.TemporaryDirectory(dir=p.parent) as tmp:
+        staged = Path(tmp) / "rows.jsonl"
+        with staged.open("x", encoding="utf-8") as f:
+            for item in items:
+                f.write(json.dumps(item, ensure_ascii=False, sort_keys=True) + "\n")
+        publish_new((staged, p))
 
 
 def read_jsonl(path, max_records=3000):
@@ -91,19 +94,21 @@ def approvals_map(path):
     if path is None:
         return {}
     doc = json.loads(Path(path).read_text(encoding="utf-8"))
-    if set(doc) != {"approvals"} or not isinstance(doc["approvals"], list):
+    if not isinstance(doc, dict) or set(doc) != {"approvals"} or not isinstance(doc["approvals"], list):
         raise ValueError('Expected {"approvals": [...] }')
     approved = {}
     for a in doc["approvals"]:
         if (
             not isinstance(a, dict)
-            or not a.get("source_id")
+            or not isinstance(a.get("source_id"), str)
+            or not a["source_id"].strip()
             or not isinstance(a.get("reviewer"), str)
             or not a["reviewer"].strip()
             or a.get("rights_checked") is not True
             or a.get("people_voice_checked") is not True
             or a.get("training_use_ok") is not True
-            or a.get("license_id") not in ALLOWED_LICENSES
+            or not isinstance(a.get("license_id"), str)
+            or a["license_id"] not in ALLOWED_LICENSES
         ):
             raise ValueError(
                 "Each approval must include reviewer and explicit rights, privacy and training checks"
@@ -142,15 +147,18 @@ def quality_value(scan, covered):
 def reference_pair(source, target, *, fps=12, frames=24, width=1280, height=720):
     """Deterministic clean-reference normalization and controlled 2x degradation."""
     if (
-        width % 2
-        or height % 2
+        any(type(n) is not int for n in (width, height, fps, frames))
+        or width % 4
+        or height % 4
         or min(width, height) < 128
+        or max(width, height) > 8192
         or not 1 <= fps <= 60
         or not 6 <= frames <= 240
+        or frames > 180 * fps
     ):
         raise ValueError("Invalid pair configuration")
     target = Path(target)
-    if target.exists():
+    if target.exists() or target.is_symlink():
         raise FileExistsError(target)
     target.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".realpair-", dir=target.parent) as td:
@@ -180,6 +188,8 @@ def reference_pair(source, target, *, fps=12, frames=24, width=1280, height=720)
                 "3",
                 "-pix_fmt",
                 "bgr0",
+                "-fflags",
+                "+bitexact",
                 str(high),
             ],
             timeout=240,
@@ -192,6 +202,8 @@ def reference_pair(source, target, *, fps=12, frames=24, width=1280, height=720)
                 "error",
                 "-i",
                 str(high),
+                "-filter_threads",
+                "1",
                 "-an",
                 "-vf",
                 f"scale={width // 2}:{height // 2}:flags=area,gblur=sigma=0.55,noise=alls=5:allf=t",
@@ -199,6 +211,8 @@ def reference_pair(source, target, *, fps=12, frames=24, width=1280, height=720)
                 "libx264",
                 "-preset",
                 "veryfast",
+                "-threads",
+                "1",
                 "-crf",
                 "29",
                 "-pix_fmt",
@@ -239,10 +253,9 @@ def parse_candidate(record):
     except TypeError as exc:
         raise ValueError("Missing candidate fields") from exc
     if (
-        c.provider not in ("commons", "archive")
-        or not isinstance(c.source_id, str)
-        or not c.source_id
-        or not isinstance(c.group_id, str)
+        any(not isinstance(getattr(c, name), str) for name in names - {"expected_bytes"})
+        or c.provider not in ("commons", "archive")
+        or not c.source_id.strip()
         or len(c.source_id) > 350
         or not isinstance(c.expected_bytes, int)
         or isinstance(c.expected_bytes, bool)
@@ -319,6 +332,8 @@ def curate_external(
                     max_bytes=max_file_bytes,
                     sink=sink,
                 )
+            if candidate.expected_bytes and tmp.stat().st_size != candidate.expected_bytes:
+                raise ValueError("Downloaded file size differs from the reviewed candidate")
             result = quality_scan(tmp, min_short_edge=min_short_edge)
         except (ValueError, OSError, RuntimeError, TimeoutError) as exc:
             record.update(
@@ -402,7 +417,7 @@ def curate_external(
             "source_url": candidate.page_url,
             "author": candidate.author,
             "people_voice_reviewed": True,
-            "audio_transcribed": False,
+            "audio_transcribed": bool(annotation_result and annotation_result.get("segments")),
             "note": "Reference is a normalized high-quality source, not a restored real-world ground truth",
         }
         return record, pair
@@ -498,7 +513,7 @@ def curate_owned(
         "license_id": "PROJECT-OWNED",
         "source_url": "local, not exported",
         "people_voice_reviewed": True,
-        "audio_transcribed": False,
+        "audio_transcribed": bool(annotation_result and annotation_result.get("segments")),
     }
     return record, pair
 
@@ -532,22 +547,27 @@ def forge(
     model is updated by this function; its output is ready for independent review.
     """
     if (
-        synthetic_fill < 0
+        any(type(n) is not int for n in (width, height, fps, frames, seed, synthetic_fill))
+        or synthetic_fill < 0
         or synthetic_fill > 40
+        or seed < 0
         or not 0 <= min_quality <= 1
         or min_short_edge < 128
         or max_file_bytes < 1024
         or width % 4
         or height % 4
         or min(width, height) < 128
+        or max(width, height) > 8192
+        or (synthetic_fill and width * height > 1920 * 1080)
         or not 1 <= fps <= 60
         or not 6 <= frames <= 240
+        or frames > 180 * fps
     ):
         raise ValueError("Invalid forge limits")
     if own_media_dir and not assert_ownership:
         raise ValueError("Owned-media import requires explicit --assert-ownership")
-    target = Path(output).resolve()
-    if target.exists():
+    target = Path(output).absolute()
+    if target.exists() or target.is_symlink():
         raise FileExistsError("Refusing to overwrite an existing dataset (even empty)")
     target.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".forge-", dir=target.parent) as td:
@@ -634,7 +654,8 @@ def forge(
         synthetic = []
         coverage_alias = {"fast_motion": "motion", "shot_cut": "scene_cut_candidate"}
         needs = [x for x in DEFAULT_COVERAGE if coverage[coverage_alias.get(x, x)] == 0]
-        for n, scenario in enumerate(needs[:synthetic_fill]):
+        # Cycle through missing categories with a new seed on every pass.
+        for n, scenario in enumerate(islice(cycle(needs), synthetic_fill)):
             result = build_pair(
                 root,
                 scenario,
@@ -723,6 +744,8 @@ def forge(
 def discover(*, query, providers=("commons", "archive"), limit=12, output, client=None):
     if not query.strip() or limit < 1 or limit > 50:
         raise ValueError("Invalid discovery query or limit")
+    if Path(output).exists() or Path(output).is_symlink():
+        raise FileExistsError("Choose a new catalog output path")
     cli = client or PoliteClient(max_requests=120, delay=2.0, budget_bytes=15_000_000)
     found = []
     for source in providers:
@@ -773,8 +796,23 @@ def audit_existing(root, *, check_media=False):
             or sources.setdefault(source, split) != split
         ):
             errors.append("source_leakage:" + group)
-        if pair.get("origin") == "synthetic" and split != "train":
+        origin = pair.get("origin")
+        if origin not in ("synthetic", "locally_owned", "commons", "archive"):
+            errors.append("unknown_origin:" + key)
+        elif origin != "synthetic" and pair.get("people_voice_reviewed") is not True:
+            errors.append("missing_review:" + key)
+        if origin in ("commons", "archive"):
+            declared = pair.get("license_id")
+            if (
+                not isinstance(declared, str)
+                or declared not in ALLOWED_LICENSES
+                or declared != license_id(pair.get("license_url"))
+            ):
+                errors.append("invalid_license:" + key)
+        if origin == "synthetic" and split != "train":
             errors.append("synthetic_holdout_leakage:" + key)
+        elif pair.get("evaluation_use") == "train_only" and split != "train":
+            errors.append("train_only_leakage:" + key)
         paths = {}
         for kind in ("reference", "input"):
             name = pair.get(kind)
@@ -820,7 +858,10 @@ def main(argv=None):
     f.add_argument("--download", action="store_true")
     f.add_argument("--owned-media-dir", type=Path)
     f.add_argument("--assert-ownership", action="store_true")
-    f.add_argument("--synthetic-fill", type=int, default=4)
+    f.add_argument(
+        "--synthetic-fill", type=int, default=4,
+        help="Generate 0–40 training pairs by cycling uncovered scenarios with distinct seeds",
+    )
     f.add_argument("--max-file-mb", type=int, default=128)
     f.add_argument("--min-quality", type=float, default=0.48)
     f.add_argument("--width", type=int, default=1280)

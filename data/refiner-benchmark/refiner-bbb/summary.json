@@ -1,0 +1,97 @@
+{
+  "scope": "Three shots from Big Buck Bunny, an animated film. The source was excluded from refiner training and model selection. This is a computer-rendered control, not a physical recording.",
+  "checkpoint_sha256": "b5b9fbbaaed507a076088e3ed6c4465cccaf2b089aef9e04f1d09b0cd610e0ad",
+  "method": "refiner-x2",
+  "frames": 48,
+  "means": {
+    "bicubic": {
+      "psnr_db": 40.69239467795858,
+      "ssim": 0.9515735759301286,
+      "luma_mae": 0.006985819632325242,
+      "rgb_mae": 0.007422320497529369,
+      "chroma_mae": 0.002043019361101145,
+      "high_frequency_mae": 0.0223158314001754,
+      "temporal_reference_mae": 0.0015822561874325337,
+      "motion_compensated_reference_mae": 0.001002796439112922
+    },
+    "refiner-x2": {
+      "psnr_db": 37.18625498808842,
+      "ssim": 0.9253354885984054,
+      "luma_mae": 0.009856072387811823,
+      "rgb_mae": 0.010114510812831197,
+      "chroma_mae": 0.0020448031701545736,
+      "high_frequency_mae": 0.028713218553475528,
+      "temporal_reference_mae": 0.002678356421314457,
+      "motion_compensated_reference_mae": 0.0015377565706094721
+    }
+  },
+  "paired_deltas": {
+    "psnr_db": {
+      "candidate_minus_baseline": -3.5061396898701624,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 3,
+      "clips_without_metric": 0,
+      "higher_is_better": true
+    },
+    "ssim": {
+      "candidate_minus_baseline": -0.026238087331723208,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 3,
+      "clips_without_metric": 0,
+      "higher_is_better": true
+    },
+    "luma_mae": {
+      "candidate_minus_baseline": 0.002870252755486581,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 3,
+      "clips_without_metric": 0,
+      "higher_is_better": false
+    },
+    "rgb_mae": {
+      "candidate_minus_baseline": 0.002692190315301827,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 3,
+      "clips_without_metric": 0,
+      "higher_is_better": false
+    },
+    "chroma_mae": {
+      "candidate_minus_baseline": 1.783809053427978e-06,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 3,
+      "clips_without_metric": 0,
+      "higher_is_better": false
+    },
+    "high_frequency_mae": {
+      "candidate_minus_baseline": 0.00639738715330013,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 3,
+      "clips_without_metric": 0,
+      "higher_is_better": false
+    },
+    "temporal_reference_mae": {
+      "candidate_minus_baseline": 0.0010961002338819232,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 3,
+      "clips_without_metric": 0,
+      "higher_is_better": false
+    },
+    "motion_compensated_reference_mae": {
+      "candidate_minus_baseline": 0.0005349601314965499,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 3,
+      "clips_without_metric": 0,
+      "higher_is_better": false
+    }
+  },
+  "manifest_sha256": "80e8dc6b408c66052492eea57cd8ebfdc0cd29be89b9a09ae9841cbdfa163726",
+  "evaluator_sha256": "da6b91037e65f5803e8032c78ac508cca8dc8c2537f3634b700b683f07f79d5d",
+  "release_decision": "not made by this evaluator"
+}

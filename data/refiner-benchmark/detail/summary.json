@@ -1,0 +1,97 @@
+{
+  "scope": "Seven new seeds from one procedural scene generator. Template overlap with training limits generalization claims.",
+  "checkpoint_sha256": "d4adfbc028d719c6ddddfeb7cf727cd9a2809602ebc4f361f7a75cca2d9970bf",
+  "method": "refiner-detail-x2",
+  "frames": 84,
+  "means": {
+    "bicubic": {
+      "psnr_db": 30.741865731579583,
+      "ssim": 0.9402123331608704,
+      "luma_mae": 0.013543658939173439,
+      "rgb_mae": 0.016585680983678096,
+      "chroma_mae": 0.010217425624060247,
+      "high_frequency_mae": 0.0192897825373357,
+      "temporal_reference_mae": 0.010967555396632486,
+      "motion_compensated_reference_mae": 0.007998297224935521
+    },
+    "refiner-detail-x2": {
+      "psnr_db": 31.910995023688564,
+      "ssim": 0.9464912003809338,
+      "luma_mae": 0.012730563609250305,
+      "rgb_mae": 0.015944734903728556,
+      "chroma_mae": 0.010215080510855934,
+      "high_frequency_mae": 0.016435116417405842,
+      "temporal_reference_mae": 0.01022138166966328,
+      "motion_compensated_reference_mae": 0.007990873283056008
+    }
+  },
+  "paired_deltas": {
+    "psnr_db": {
+      "candidate_minus_baseline": 1.1691292921089809,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 7,
+      "clips_without_metric": 0,
+      "higher_is_better": true
+    },
+    "ssim": {
+      "candidate_minus_baseline": 0.006278867220063465,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 7,
+      "clips_without_metric": 0,
+      "higher_is_better": true
+    },
+    "luma_mae": {
+      "candidate_minus_baseline": -0.0008130953299231345,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 7,
+      "clips_without_metric": 0,
+      "higher_is_better": false
+    },
+    "rgb_mae": {
+      "candidate_minus_baseline": -0.0006409460799495417,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 7,
+      "clips_without_metric": 0,
+      "higher_is_better": false
+    },
+    "chroma_mae": {
+      "candidate_minus_baseline": -2.3451132043105844e-06,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 7,
+      "clips_without_metric": 0,
+      "higher_is_better": false
+    },
+    "high_frequency_mae": {
+      "candidate_minus_baseline": -0.0028546661199298526,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 7,
+      "clips_without_metric": 0,
+      "higher_is_better": false
+    },
+    "temporal_reference_mae": {
+      "candidate_minus_baseline": -0.0007461737269692081,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 7,
+      "clips_without_metric": 0,
+      "higher_is_better": false
+    },
+    "motion_compensated_reference_mae": {
+      "candidate_minus_baseline": -7.423941879512829e-06,
+      "bootstrap_95_percent_interval": null,
+      "independent_groups": 1,
+      "clips_used": 7,
+      "clips_without_metric": 0,
+      "higher_is_better": false
+    }
+  },
+  "manifest_sha256": "6f092b0e2a3a043091ebce49032cc2edb79375a1d8a605e7fdb1db20bae119ea",
+  "evaluator_sha256": "da6b91037e65f5803e8032c78ac508cca8dc8c2537f3634b700b683f07f79d5d",
+  "release_decision": "not made by this evaluator"
+}

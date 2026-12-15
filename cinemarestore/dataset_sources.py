@@ -14,6 +14,7 @@ import re
 import socket
 import time
 from dataclasses import asdict, dataclass
+from http.client import IncompleteRead
 from pathlib import PurePosixPath
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlencode, urljoin, urlsplit
@@ -122,6 +123,8 @@ class PoliteClient:
     def _paced(self, hostname):
         if self.requests >= self.max_requests:
             raise FetchRejected("Request budget exhausted")
+        if self.bytes_read >= self.budget_bytes:
+            raise FetchRejected("Download budget exhausted")
         remaining = self.delay - (
             time.monotonic() - self._last_request.get(hostname, -1e20)
         )
@@ -155,23 +158,37 @@ class PoliteClient:
                     raise FetchRejected("Rate limited; stop and try later") from exc
                 raise
             with response:
-                size = int(response.headers.get("Content-Length") or 0)
-                if size > limit or size + self.bytes_read > self.budget_bytes:
+                header = response.headers.get("Content-Length")
+                try:
+                    size = int(header) if header is not None else None
+                except (TypeError, ValueError) as exc:
+                    raise FetchRejected("Invalid Content-Length") from exc
+                if size is not None and (
+                    size < 0 or size > limit or size + self.bytes_read > self.budget_bytes
+                ):
                     raise FetchRejected("File exceeds download budget")
                 chunks = []
                 total = 0
                 while True:
-                    chunk = response.read(min(65536, limit - total + 1))
+                    remaining = min(limit - total, self.budget_bytes - self.bytes_read)
+                    try:
+                        chunk = response.read(min(65536, remaining + 1))
+                    except IncompleteRead as exc:
+                        self.bytes_read += len(exc.partial)
+                        raise FetchRejected("Truncated HTTP response") from exc
                     if not chunk:
                         break
                     total += len(chunk)
-                    if total > limit or total + self.bytes_read > self.budget_bytes:
+                    # Bytes from a rejected or truncated response still cost bandwidth.
+                    self.bytes_read += len(chunk)
+                    if total > limit or self.bytes_read > self.budget_bytes:
                         raise FetchRejected("Stream exceeds download budget")
                     if sink is None:
                         chunks.append(chunk)
                     else:
                         sink.write(chunk)
-                self.bytes_read += total
+                if size is not None and total != size:
+                    raise FetchRejected("Downloaded size differs from Content-Length")
                 return b"".join(chunks) if sink is None else total
         raise FetchRejected("Too many redirects")
 
@@ -212,8 +229,11 @@ def strip_markup(value):
 
 def license_id(url: str, label=""):
     """Only exact recognized public license URLs get automatic classification."""
-    p = urlsplit(str(url or "").strip())
-    if p.scheme != "https" or p.hostname not in (
+    try:
+        p = urlsplit(str(url or "").strip())
+    except ValueError:
+        return "UNKNOWN"
+    if p.scheme != "https" or p.netloc.lower() not in (
         "creativecommons.org",
         "www.creativecommons.org",
     ):

@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "scope": "Installed execution prerequisites; no model, quality or GPU performance certification",
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python_supported": true,
+  "dependencies": {
+    "numpy": {
+      "available": true,
+      "version": "2.3.5"
+    },
+    "scipy": {
+      "available": true,
+      "version": "1.17.0"
+    },
+    "cv2": {
+      "available": true,
+      "version": "4.14.0",
+      "features": {
+        "dis_optical_flow": true,
+        "tensorflow_dnn": true
+      }
+    }
+  },
+  "executables": {
+    "ffmpeg": {
+      "available": true,
+      "path": "/usr/bin/ffmpeg",
+      "version": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+      "required_encoders": {
+        "libx264": true,
+        "aac": true
+      },
+      "lossless_encoders": {
+        "ffv1": true,
+        "flac": true
+      }
+    },
+    "ffprobe": {
+      "available": true,
+      "path": "/usr/bin/ffprobe",
+      "version": "ffprobe version 7.1.5-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers"
+    }
+  },
+  "cuda": {
+    "torch_installed": true,
+    "available": false,
+    "devices": [],
+    "torch_version": "2.15.0+cpu",
+    "torch_cuda_version": null
+  },
+  "cpu_ready": true,
+  "requires_cuda": false,
+  "ready": true
+}
