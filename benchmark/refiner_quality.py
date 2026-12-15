@@ -207,7 +207,7 @@ def score(
         options["allow_unvalidated"] = True
     manifest = {
         "schema_version": 1,
-        "split": "test" if bbb_provenance and method == "refiner-x2" else "validation",
+        "split": "validation",
         "selection_frozen": True,
         "scope_note": scope,
         "provenance": os.path.relpath(

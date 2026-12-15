@@ -103,6 +103,7 @@ class RefinerBackend:
             "model_id": MODEL_ID,
             "sha256": self.digest,
             "version": self.model.version,
+            "rounding": "single" if self.model.version == 2 else "legacy",
             "device": self.device,
             "torch_version": str(torch.__version__),
             "precision": "fp32",
@@ -136,7 +137,11 @@ class RefinerBackend:
             (2 * width, 2 * height),
             interpolation=cv2.INTER_CUBIC,
         )
-        base = np.rint(np.clip(base, 0, 1) * 255).astype(np.uint8)
+        # Version 1 was fitted against a quantized base. Preserve its behavior.
+        # Version 2 combines the fractional RGB signal and residual before rounding.
+        base = np.clip(base, 0, 1) * 255
+        if self.model.version == 1:
+            np.rint(base, out=base)
         indices = max(0, anchor - 1), anchor, min(len(frames) - 1, anchor + 1)
         luma = np.stack([cv2.cvtColor(frames[i], cv2.COLOR_RGB2GRAY) for i in indices])
         step = self.tile or max(height, width)
@@ -154,4 +159,4 @@ class RefinerBackend:
                     raise ValueError("nonfinite model output")
                 region = base[2 * y : 2 * ey, 2 * x : 2 * ex]
                 region[:] = np.clip(np.rint(region + 255 * delta[..., None]), 0, 255)
-        return base
+        return base.astype(np.uint8)

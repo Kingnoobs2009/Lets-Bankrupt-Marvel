@@ -84,6 +84,26 @@ class RefinerTests(unittest.TestCase):
             expected, _ = next(restore_stream(self.frames[1:2], method="bicubic"))
             np.testing.assert_array_equal(actual, expected)
 
+    def test_texture_model_rounds_only_after_adding_the_correction(self):
+        import cv2
+        import torch
+
+        model = self.backend(tile=0)
+        base = cv2.resize(
+            self.frames[1].astype(np.float32) / 255,
+            (94, 66),
+            interpolation=cv2.INTER_CUBIC,
+        )
+        base = np.clip(base, 0, 1) * 255
+        delta = torch.full((1, 1, 66, 94), 0.4 / 255)
+        with patch.object(model.model, "forward", return_value=delta):
+            actual = model.enhance_window(self.frames[:3], 1)
+        expected = np.clip(
+            np.rint(base + float(delta[0, 0, 0, 0]) * 255), 0, 255
+        ).astype(np.uint8)
+        np.testing.assert_array_equal(actual, expected)
+        self.assertTrue(np.any(actual != np.rint(base)))
+
     def test_odd_tile_and_boundaries(self):
         for version in (1, 2):
             frames = self.frames[1:4]
