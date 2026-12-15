@@ -1,0 +1,1715 @@
+{
+  "scope": "Three separate control sets. Comparisons are against bicubic. Reuse of controls for engineering makes these validation diagnostics. No default promotion.",
+  "software_revision": "efdfeacb561eef9a20aaa7f805316c44c942b6f0",
+  "evaluator_sha256": "da6b91037e65f5803e8032c78ac508cca8dc8c2537f3634b700b683f07f79d5d",
+  "tests": 160,
+  "training_steps": 23040,
+  "results": {
+    "Tears of Steel": {
+      "refiner": {
+        "model": "marvel-x2",
+        "checkpoint_sha256": "b5b9fbbaaed507a076088e3ed6c4465cccaf2b089aef9e04f1d09b0cd610e0ad",
+        "frames": 48,
+        "means": {
+          "bicubic": {
+            "psnr_db": 44.13438215332883,
+            "ssim": 0.9886053785032503,
+            "luma_mae": 0.003521653146490443,
+            "rgb_mae": 0.004223101322554078,
+            "chroma_mae": 0.0023662247766708133,
+            "high_frequency_mae": 0.012137601803309776,
+            "temporal_reference_mae": 0.004188624668366091,
+            "motion_compensated_reference_mae": 0.0027994968847044337
+          },
+          "refiner-x2": {
+            "psnr_db": 38.55372429970987,
+            "ssim": 0.9683832280396024,
+            "luma_mae": 0.0069776124345449254,
+            "rgb_mae": 0.0073540356973098185,
+            "chroma_mae": 0.002377823852957785,
+            "high_frequency_mae": 0.018267552080683272,
+            "temporal_reference_mae": 0.007984600980816197,
+            "motion_compensated_reference_mae": 0.004991835692038567
+          }
+        },
+        "clips": [
+          {
+            "id": "tos-060",
+            "frames": 16,
+            "methods": {
+              "baseline": {
+                "psnr_db": 44.79491481319771,
+                "ssim": 0.9918191308713955,
+                "luma_mae": 0.0030846232424934297,
+                "rgb_mae": 0.003963454338231072,
+                "chroma_mae": 0.002595406537718195,
+                "high_frequency_mae": 0.01095842745760584,
+                "temporal_reference_mae": 0.004263726815421651,
+                "motion_compensated_reference_mae": 0.002589069202589636
+              },
+              "candidate": {
+                "psnr_db": 39.185339891098565,
+                "ssim": 0.9762484256154891,
+                "luma_mae": 0.006181773787673082,
+                "rgb_mae": 0.006662649924966492,
+                "chroma_mae": 0.0026078293170489317,
+                "high_frequency_mae": 0.016488283217673535,
+                "temporal_reference_mae": 0.007868074254270512,
+                "motion_compensated_reference_mae": 0.0043663253592852785
+              }
+            }
+          },
+          {
+            "id": "tos-195",
+            "frames": 16,
+            "methods": {
+              "baseline": {
+                "psnr_db": 41.07149892316118,
+                "ssim": 0.9824265833316207,
+                "luma_mae": 0.004761268061044925,
+                "rgb_mae": 0.005338606804992493,
+                "chroma_mae": 0.002332628290051604,
+                "high_frequency_mae": 0.015545413858182092,
+                "temporal_reference_mae": 0.004498565687282922,
+                "motion_compensated_reference_mae": 0.003112241353419651
+              },
+              "candidate": {
+                "psnr_db": 36.96670086001362,
+                "ssim": 0.9561699840055488,
+                "luma_mae": 0.008508061941129505,
+                "rgb_mae": 0.008819390409603988,
+                "chroma_mae": 0.0023415897448758618,
+                "high_frequency_mae": 0.023527279579749785,
+                "temporal_reference_mae": 0.007337734601505052,
+                "motion_compensated_reference_mae": 0.0053741046071888576
+              }
+            }
+          },
+          {
+            "id": "tos-345",
+            "frames": 16,
+            "methods": {
+              "baseline": {
+                "psnr_db": 46.5367327236276,
+                "ssim": 0.9915704213067346,
+                "luma_mae": 0.0027190681359329743,
+                "rgb_mae": 0.003367242824438668,
+                "chroma_mae": 0.0021706395022426405,
+                "high_frequency_mae": 0.009908964094141394,
+                "temporal_reference_mae": 0.003803581502393701,
+                "motion_compensated_reference_mae": 0.002697180098104015
+              },
+              "candidate": {
+                "psnr_db": 39.50913214801742,
+                "ssim": 0.9727312744977693,
+                "luma_mae": 0.00624300157483219,
+                "rgb_mae": 0.006580066757358977,
+                "chroma_mae": 0.0021840524969485614,
+                "high_frequency_mae": 0.014787093444626493,
+                "temporal_reference_mae": 0.008747994086673027,
+                "motion_compensated_reference_mae": 0.005235077109641565
+              }
+            }
+          }
+        ]
+      },
+      "texture": {
+        "model": "marvel-texture-x2",
+        "checkpoint_sha256": "d4adfbc028d719c6ddddfeb7cf727cd9a2809602ebc4f361f7a75cca2d9970bf",
+        "frames": 48,
+        "means": {
+          "bicubic": {
+            "psnr_db": 44.13438215332883,
+            "ssim": 0.9886053785032503,
+            "luma_mae": 0.003521653146490443,
+            "rgb_mae": 0.004223101322554078,
+            "chroma_mae": 0.0023662247766708133,
+            "high_frequency_mae": 0.012137601803309776,
+            "temporal_reference_mae": 0.004188624668366091,
+            "motion_compensated_reference_mae": 0.0027994968847044337
+          },
+          "refiner-x2": {
+            "psnr_db": 45.68425426960471,
+            "ssim": 0.9902879627833377,
+            "luma_mae": 0.0031650416493803645,
+            "rgb_mae": 0.003910224210428367,
+            "chroma_mae": 0.0023651426465896995,
+            "high_frequency_mae": 0.011533280422613389,
+            "temporal_reference_mae": 0.0039529953815496234,
+            "motion_compensated_reference_mae": 0.002883954874646815
+          }
+        },
+        "clips": [
+          {
+            "id": "tos-060",
+            "frames": 16,
+            "methods": {
+              "baseline": {
+                "psnr_db": 44.79491481319771,
+                "ssim": 0.9918191308713955,
+                "luma_mae": 0.0030846232424934297,
+                "rgb_mae": 0.003963454338231072,
+                "chroma_mae": 0.002595406537718195,
+                "high_frequency_mae": 0.01095842745760584,
+                "temporal_reference_mae": 0.004263726815421651,
+                "motion_compensated_reference_mae": 0.002589069202589636
+              },
+              "candidate": {
+                "psnr_db": 46.602398204096566,
+                "ssim": 0.9928993362021483,
+                "luma_mae": 0.002759139728172908,
+                "rgb_mae": 0.0036868153112981092,
+                "chroma_mae": 0.002593758074375991,
+                "high_frequency_mae": 0.010290749117093604,
+                "temporal_reference_mae": 0.003911562455774584,
+                "motion_compensated_reference_mae": 0.0026211330897608384
+              }
+            }
+          },
+          {
+            "id": "tos-195",
+            "frames": 16,
+            "methods": {
+              "baseline": {
+                "psnr_db": 41.07149892316118,
+                "ssim": 0.9824265833316207,
+                "luma_mae": 0.004761268061044925,
+                "rgb_mae": 0.005338606804992493,
+                "chroma_mae": 0.002332628290051604,
+                "high_frequency_mae": 0.015545413858182092,
+                "temporal_reference_mae": 0.004498565687282922,
+                "motion_compensated_reference_mae": 0.003112241353419651
+              },
+              "candidate": {
+                "psnr_db": 42.7850718451084,
+                "ssim": 0.9856688523152483,
+                "luma_mae": 0.004166184633959423,
+                "rgb_mae": 0.004806389774221872,
+                "chroma_mae": 0.002331473118524506,
+                "high_frequency_mae": 0.01462777633545951,
+                "temporal_reference_mae": 0.0042989973372540196,
+                "motion_compensated_reference_mae": 0.003272243259237159
+              }
+            }
+          },
+          {
+            "id": "tos-345",
+            "frames": 16,
+            "methods": {
+              "baseline": {
+                "psnr_db": 46.5367327236276,
+                "ssim": 0.9915704213067346,
+                "luma_mae": 0.0027190681359329743,
+                "rgb_mae": 0.003367242824438668,
+                "chroma_mae": 0.0021706395022426405,
+                "high_frequency_mae": 0.009908964094141394,
+                "temporal_reference_mae": 0.003803581502393701,
+                "motion_compensated_reference_mae": 0.002697180098104015
+              },
+              "candidate": {
+                "psnr_db": 47.665292759609166,
+                "ssim": 0.9922956998326167,
+                "luma_mae": 0.002569800586008762,
+                "rgb_mae": 0.0032374675457651214,
+                "chroma_mae": 0.0021701967468686027,
+                "high_frequency_mae": 0.009681315815287053,
+                "temporal_reference_mae": 0.0036484263516202656,
+                "motion_compensated_reference_mae": 0.0027584882749424476
+              }
+            }
+          }
+        ]
+      },
+      "final": {
+        "model": "marvel-texture-x2",
+        "checkpoint_sha256": "d4adfbc028d719c6ddddfeb7cf727cd9a2809602ebc4f361f7a75cca2d9970bf",
+        "frames": 48,
+        "means": {
+          "bicubic": {
+            "psnr_db": 44.13438215332883,
+            "ssim": 0.9886053785032503,
+            "luma_mae": 0.003521653146490443,
+            "rgb_mae": 0.004223101322554078,
+            "chroma_mae": 0.0023662247766708133,
+            "high_frequency_mae": 0.012137601803309776,
+            "temporal_reference_mae": 0.004188624668366091,
+            "motion_compensated_reference_mae": 0.0027994968847044337
+          },
+          "refiner-x2": {
+            "psnr_db": 45.781417246844086,
+            "ssim": 0.9905925375532494,
+            "luma_mae": 0.0031177575865779495,
+            "rgb_mae": 0.0038729964353044917,
+            "chroma_mae": 0.0023666266872982796,
+            "high_frequency_mae": 0.011235111321575786,
+            "temporal_reference_mae": 0.003895483548644866,
+            "motion_compensated_reference_mae": 0.002833850593606775
+          }
+        },
+        "clips": [
+          {
+            "id": "tos-060",
+            "frames": 16,
+            "methods": {
+              "baseline": {
+                "psnr_db": 44.79491481319771,
+                "ssim": 0.9918191308713955,
+                "luma_mae": 0.0030846232424934297,
+                "rgb_mae": 0.003963454338231072,
+                "chroma_mae": 0.002595406537718195,
+                "high_frequency_mae": 0.01095842745760584,
+                "temporal_reference_mae": 0.004263726815421651,
+                "motion_compensated_reference_mae": 0.002589069202589636
+              },
+              "candidate": {
+                "psnr_db": 46.719539357234154,
+                "ssim": 0.993162083180702,
+                "luma_mae": 0.0027038075480533786,
+                "rgb_mae": 0.003646707201132496,
+                "chroma_mae": 0.0025944143514117974,
+                "high_frequency_mae": 0.009977395648936913,
+                "temporal_reference_mae": 0.0038421571674560713,
+                "motion_compensated_reference_mae": 0.0025715559701872314
+              }
+            }
+          },
+          {
+            "id": "tos-195",
+            "frames": 16,
+            "methods": {
+              "baseline": {
+                "psnr_db": 41.07149892316118,
+                "ssim": 0.9824265833316207,
+                "luma_mae": 0.004761268061044925,
+                "rgb_mae": 0.005338606804992493,
+                "chroma_mae": 0.002332628290051604,
+                "high_frequency_mae": 0.015545413858182092,
+                "temporal_reference_mae": 0.004498565687282922,
+                "motion_compensated_reference_mae": 0.003112241353419651
+              },
+              "candidate": {
+                "psnr_db": 42.8466868037655,
+                "ssim": 0.986012943859501,
+                "luma_mae": 0.004111625580724768,
+                "rgb_mae": 0.004760439140752696,
+                "chroma_mae": 0.002332465248672356,
+                "high_frequency_mae": 0.014322627072297525,
+                "temporal_reference_mae": 0.004229379651407509,
+                "motion_compensated_reference_mae": 0.00320786169430881
+              }
+            }
+          },
+          {
+            "id": "tos-345",
+            "frames": 16,
+            "methods": {
+              "baseline": {
+                "psnr_db": 46.5367327236276,
+                "ssim": 0.9915704213067346,
+                "luma_mae": 0.0027190681359329743,
+                "rgb_mae": 0.003367242824438668,
+                "chroma_mae": 0.0021706395022426405,
+                "high_frequency_mae": 0.009908964094141394,
+                "temporal_reference_mae": 0.003803581502393701,
+                "motion_compensated_reference_mae": 0.002697180098104015
+              },
+              "candidate": {
+                "psnr_db": 47.7780255795326,
+                "ssim": 0.9926025856195454,
+                "luma_mae": 0.0025378396309557027,
+                "rgb_mae": 0.003211842964028282,
+                "chroma_mae": 0.002173000461810685,
+                "high_frequency_mae": 0.009405311243492923,
+                "temporal_reference_mae": 0.0036149138270710176,
+                "motion_compensated_reference_mae": 0.0027221341163242824
+              }
+            }
+          }
+        ]
+      },
+      "fsrcnn": {
+        "model": "fsrcnn-x2",
+        "checkpoint_sha256": "366b33f0084c7b3f2bf6724f0a2c77bca94fcec9d7b6d72389d330073b380d5c",
+        "frames": 48,
+        "means": {
+          "bicubic": {
+            "psnr_db": 44.13438215332883,
+            "ssim": 0.9886053785032503,
+            "luma_mae": 0.003521653146490443,
+            "rgb_mae": 0.004223101322554078,
+            "chroma_mae": 0.0023662247766708133,
+            "high_frequency_mae": 0.012137601803309776,
+            "temporal_reference_mae": 0.004188624668366091,
+            "motion_compensated_reference_mae": 0.0027994968847044337
+          },
+          "fsrcnn-x2": {
+            "psnr_db": 44.395288213156185,
+            "ssim": 0.9879463457819927,
+            "luma_mae": 0.0037342705444628876,
+            "rgb_mae": 0.0044936550821438985,
+            "chroma_mae": 0.0024672590094375214,
+            "high_frequency_mae": 0.01311959407313549,
+            "temporal_reference_mae": 0.004067351649791404,
+            "motion_compensated_reference_mae": 0.0029875771280090118
+          }
+        },
+        "clips": [
+          {
+            "id": "tos-060",
+            "frames": 16,
+            "methods": {
+              "baseline": {
+                "psnr_db": 44.79491481319771,
+                "ssim": 0.9918191308713955,
+                "luma_mae": 0.0030846232424934297,
+                "rgb_mae": 0.003963454338231072,
+                "chroma_mae": 0.002595406537718195,
+                "high_frequency_mae": 0.01095842745760584,
+                "temporal_reference_mae": 0.004263726815421651,
+                "motion_compensated_reference_mae": 0.002589069202589636
+              },
+              "candidate": {
+                "psnr_db": 45.18485989782474,
+                "ssim": 0.9908043663978351,
+                "luma_mae": 0.003347766887442749,
+                "rgb_mae": 0.00428942213672358,
+                "chroma_mae": 0.0027396688910466486,
+                "high_frequency_mae": 0.012117959843907377,
+                "temporal_reference_mae": 0.004130255217943664,
+                "motion_compensated_reference_mae": 0.002776329718241333
+              }
+            }
+          },
+          {
+            "id": "tos-195",
+            "frames": 16,
+            "methods": {
+              "baseline": {
+                "psnr_db": 41.07149892316118,
+                "ssim": 0.9824265833316207,
+                "luma_mae": 0.004761268061044925,
+                "rgb_mae": 0.005338606804992493,
+                "chroma_mae": 0.002332628290051604,
+                "high_frequency_mae": 0.015545413858182092,
+                "temporal_reference_mae": 0.004498565687282922,
+                "motion_compensated_reference_mae": 0.003112241353419651
+              },
+              "candidate": {
+                "psnr_db": 41.711518438759,
+                "ssim": 0.9826493832416167,
+                "luma_mae": 0.004796640901452272,
+                "rgb_mae": 0.0054433365479024595,
+                "chroma_mae": 0.002392526048009558,
+                "high_frequency_mae": 0.01613716846521205,
+                "temporal_reference_mae": 0.004256452834954269,
+                "motion_compensated_reference_mae": 0.003212291842953936
+              }
+            }
+          },
+          {
+            "id": "tos-345",
+            "frames": 16,
+            "methods": {
+              "baseline": {
+                "psnr_db": 46.5367327236276,
+                "ssim": 0.9915704213067346,
+                "luma_mae": 0.0027190681359329743,
+                "rgb_mae": 0.003367242824438668,
+                "chroma_mae": 0.0021706395022426405,
+                "high_frequency_mae": 0.009908964094141394,
+                "temporal_reference_mae": 0.003803581502393701,
+                "motion_compensated_reference_mae": 0.002697180098104015
+              },
+              "candidate": {
+                "psnr_db": 46.289486302884825,
+                "ssim": 0.9903852877065263,
+                "luma_mae": 0.003058403844493642,
+                "rgb_mae": 0.0037482065618056563,
+                "chroma_mae": 0.0022695820892563575,
+                "high_frequency_mae": 0.011103653910287045,
+                "temporal_reference_mae": 0.003815346896476279,
+                "motion_compensated_reference_mae": 0.0029741098228317667
+              }
+            }
+          }
+        ]
+      }
+    },
+    "Big Buck Bunny": {
+      "refiner": {
+        "model": "marvel-x2",
+        "checkpoint_sha256": "b5b9fbbaaed507a076088e3ed6c4465cccaf2b089aef9e04f1d09b0cd610e0ad",
+        "frames": 48,
+        "means": {
+          "bicubic": {
+            "psnr_db": 40.69239467795858,
+            "ssim": 0.9515735759301286,
+            "luma_mae": 0.006985819632325242,
+            "rgb_mae": 0.007422320497529369,
+            "chroma_mae": 0.002043019361101145,
+            "high_frequency_mae": 0.0223158314001754,
+            "temporal_reference_mae": 0.0015822561874325337,
+            "motion_compensated_reference_mae": 0.001002796439112922
+          },
+          "refiner-x2": {
+            "psnr_db": 37.18625498808842,
+            "ssim": 0.9253354885984054,
+            "luma_mae": 0.009856072387811823,
+            "rgb_mae": 0.010114510812831197,
+            "chroma_mae": 0.0020448031701545736,
+            "high_frequency_mae": 0.028713218553475528,
+            "temporal_reference_mae": 0.002678356421314457,
+            "motion_compensated_reference_mae": 0.0015377565706094721
+          }
+        },
+        "clips": [
+          {
+            "id": "bbb-100",
+            "frames": 16,
+            "methods": {
+              "baseline": {
+                "psnr_db": 45.97019265739721,
+                "ssim": 0.9940925058754306,
+                "luma_mae": 0.0022478642265806063,
+                "rgb_mae": 0.0029074572618340896,
+                "chroma_mae": 0.001968807229526162,
+                "high_frequency_mae": 0.008239915048659441,
+                "temporal_reference_mae": 0.0012224778803600262,
+                "motion_compensated_reference_mae": 0.0007674952530104951
+              },
+              "candidate": {
+                "psnr_db": 39.975270166888905,
+                "ssim": 0.9786822510757472,
+                "luma_mae": 0.005141517439672544,
+                "rgb_mae": 0.00544810492486177,
+                "chroma_mae": 0.0019710578854705316,
+                "high_frequency_mae": 0.013830996228722008,
+                "temporal_reference_mae": 0.0030562575230668417,
+                "motion_compensated_reference_mae": 0.0014145963404482555
+              }
+            }
+          },
+          {
+            "id": "bbb-235",
+            "frames": 16,
+            "methods": {
+              "baseline": {
+                "psnr_db": 32.90953229709477,
+                "ssim": 0.8788941472870083,
+                "luma_mae": 0.015367922138757787,
+                "rgb_mae": 0.015704928546678862,
+                "chroma_mae": 0.0027739929188608666,
+                "high_frequency_mae": 0.0475430915223525,
+                "temporal_reference_mae": 0.0003498201227856845,
+                "motion_compensated_reference_mae": 0.00031553909812102627
+              },
+              "candidate": {
+                "psnr_db": 31.226202234504015,
+                "ssim": 0.8330807270262276,
+                "luma_mae": 0.01934570664912876,
+                "rgb_mae": 0.01959444599606429,
+                "chroma_mae": 0.002775994804961113,
+                "high_frequency_mae": 0.05840720357490008,
+                "temporal_reference_mae": 0.000564289518430838,
+                "motion_compensated_reference_mae": 0.0005398071405035522
+              }
+            }
+          },
+          {
+            "id": "bbb-400",
+            "frames": 16,
+            "methods": {
+              "baseline": {
+                "psnr_db": 43.19745907938377,
+                "ssim": 0.9817340746279468,
+                "luma_mae": 0.003341672531637333,
+                "rgb_mae": 0.003654575684075157,
+                "chroma_mae": 0.0013862579349164074,
+                "high_frequency_mae": 0.011164487629514261,
+                "temporal_reference_mae": 0.00317447055915189,
+                "motion_compensated_reference_mae": 0.0019253549662072449
+              },
+              "candidate": {
+                "psnr_db": 40.357292562872345,
+                "ssim": 0.9642434876932413,
+                "luma_mae": 0.0050809930746341676,
+                "rgb_mae": 0.005300981517567529,
+                "chroma_mae": 0.0013873568200320754,
+                "high_frequency_mae": 0.013901455856804504,
+                "temporal_reference_mae": 0.004414522222445691,
+                "motion_compensated_reference_mae": 0.0026588662308766084
+              }
+            }
+          }
+        ]
+      },
+      "texture": {
+        "model": "marvel-texture-x2",
+        "checkpoint_sha256": "d4adfbc028d719c6ddddfeb7cf727cd9a2809602ebc4f361f7a75cca2d9970bf",
+        "frames": 48,
+        "means": {
+          "bicubic": {
+            "psnr_db": 40.69239467795858,
+            "ssim": 0.9515735759301286,
+            "luma_mae": 0.006985819632325242,
+            "rgb_mae": 0.007422320497529369,
+            "chroma_mae": 0.002043019361101145,
+            "high_frequency_mae": 0.0223158314001754,
+            "temporal_reference_mae": 0.0015822561874325337,
+            "motion_compensated_reference_mae": 0.001002796439112922
+          },
+          "refiner-x2": {
+            "psnr_db": 41.56966875892449,
+            "ssim": 0.9554405357712744,
+            "luma_mae": 0.006774070833315532,
+            "rgb_mae": 0.007267745085509592,
+            "chroma_mae": 0.002042857783527813,
+            "high_frequency_mae": 0.02207830726698785,
+            "temporal_reference_mae": 0.001553114695828122,
+            "motion_compensated_reference_mae": 0.001079746348776682
+          }
+        },
+        "clips": [
+          {
+            "id": "bbb-100",
+            "frames": 16,
+            "methods": {
+              "baseline": {
+                "psnr_db": 45.97019265739721,
+                "ssim": 0.9940925058754306,
+                "luma_mae": 0.0022478642265806063,
+                "rgb_mae": 0.0029074572618340896,
+                "chroma_mae": 0.001968807229526162,
+                "high_frequency_mae": 0.008239915048659441,
+                "temporal_reference_mae": 0.0012224778803600262,
+                "motion_compensated_reference_mae": 0.0007674952530104951
+              },
+              "candidate": {
+                "psnr_db": 47.68320861444403,
+                "ssim": 0.9948248318035852,
+                "luma_mae": 0.0020895512459044273,
+                "rgb_mae": 0.0028257227327983508,
+                "chroma_mae": 0.001968521471064634,
+                "high_frequency_mae": 0.007879462417386766,
+                "temporal_reference_mae": 0.0011720950494712014,
+                "motion_compensated_reference_mae": 0.0007899365971272251
+              }
+            }
+          },
+          {
+            "id": "bbb-235",
+            "frames": 16,
+            "methods": {
+              "baseline": {
+                "psnr_db": 32.90953229709477,
+                "ssim": 0.8788941472870083,
+                "luma_mae": 0.015367922138757787,
+                "rgb_mae": 0.015704928546678862,
+                "chroma_mae": 0.0027739929188608666,
+                "high_frequency_mae": 0.0475430915223525,
+                "temporal_reference_mae": 0.0003498201227856845,
+                "motion_compensated_reference_mae": 0.00031553909812102627
+              },
+              "candidate": {
+                "psnr_db": 33.01650055344504,
+                "ssim": 0.8877130956119546,
+                "luma_mae": 0.015105388149583114,
+                "rgb_mae": 0.015508077971989019,
+                "chroma_mae": 0.002774034786740415,
+                "high_frequency_mae": 0.04745836818486116,
+                "temporal_reference_mae": 0.0003688675284446327,
+                "motion_compensated_reference_mae": 0.00035107472764094
+              }
+            }
+          },
+          {
+            "id": "bbb-400",
+            "frames": 16,
+            "methods": {
+              "baseline": {
+                "psnr_db": 43.19745907938377,
+                "ssim": 0.9817340746279468,
+                "luma_mae": 0.003341672531637333,
+                "rgb_mae": 0.003654575684075157,
+                "chroma_mae": 0.0013862579349164074,
+                "high_frequency_mae": 0.011164487629514261,
+                "temporal_reference_mae": 0.00317447055915189,
+                "motion_compensated_reference_mae": 0.0019253549662072449
+              },
+              "candidate": {
+                "psnr_db": 44.00929710888441,
+                "ssim": 0.9837836798982835,
+                "luma_mae": 0.003127273104459056,
+                "rgb_mae": 0.0034694345517414095,
+                "chroma_mae": 0.0013860170927783898,
+                "high_frequency_mae": 0.010897091198715613,
+                "temporal_reference_mae": 0.0031183815095685323,
+                "motion_compensated_reference_mae": 0.002098227721561881
+              }
+            }
+          }
+        ]
+      },
+      "final": {
+        "model": "marvel-texture-x2",
+        "checkpoint_sha256": "d4adfbc028d719c6ddddfeb7cf727cd9a2809602ebc4f361f7a75cca2d9970bf",
+        "frames": 48,
+        "means": {
+          "bicubic": {
+            "psnr_db": 40.69239467795858,
+            "ssim": 0.9515735759301286,
+            "luma_mae": 0.006985819632325242,
+            "rgb_mae": 0.007422320497529369,
+            "chroma_mae": 0.002043019361101145,
+            "high_frequency_mae": 0.0223158314001754,
+            "temporal_reference_mae": 0.0015822561874325337,
+            "motion_compensated_reference_mae": 0.001002796439112922
+          },
+          "refiner-x2": {
+            "psnr_db": 41.631756553773926,
+            "ssim": 0.9557729129286091,
+            "luma_mae": 0.006737008740649287,
+            "rgb_mae": 0.007238018613060282,
+            "chroma_mae": 0.0020464814001816237,
+            "high_frequency_mae": 0.02184987048526334,
+            "temporal_reference_mae": 0.0015287461334346645,
+            "motion_compensated_reference_mae": 0.001053423603054149
+          }
+        },
+        "clips": [
+          {
+            "id": "bbb-100",
+            "frames": 16,
+            "methods": {
+              "baseline": {
+                "psnr_db": 45.97019265739721,
+                "ssim": 0.9940925058754306,
+                "luma_mae": 0.0022478642265806063,
+                "rgb_mae": 0.0029074572618340896,
+                "chroma_mae": 0.001968807229526162,
+                "high_frequency_mae": 0.008239915048659441,
+                "temporal_reference_mae": 0.0012224778803600262,
+                "motion_compensated_reference_mae": 0.0007674952530104951
+              },
+              "candidate": {
+                "psnr_db": 47.792505169742874,
+                "ssim": 0.9950709956756307,
+                "luma_mae": 0.0020576261800142777,
+                "rgb_mae": 0.00280937274149498,
+                "chroma_mae": 0.001978339419214417,
+                "high_frequency_mae": 0.007641898583172603,
+                "temporal_reference_mae": 0.0011679988812679867,
+                "motion_compensated_reference_mae": 0.0007707178751489219
+              }
+            }
+          },
+          {
+            "id": "bbb-235",
+            "frames": 16,
+            "methods": {
+              "baseline": {
+                "psnr_db": 32.90953229709477,
+                "ssim": 0.8788941472870083,
+                "luma_mae": 0.015367922138757787,
+                "rgb_mae": 0.015704928546678862,
+                "chroma_mae": 0.0027739929188608666,
+                "high_frequency_mae": 0.0475430915223525,
+                "temporal_reference_mae": 0.0003498201227856845,
+                "motion_compensated_reference_mae": 0.00031553909812102627
+              },
+              "candidate": {
+                "psnr_db": 33.026749014235534,
+                "ssim": 0.8880936288304143,
+                "luma_mae": 0.015069539690680069,
+                "rgb_mae": 0.015472888211673759,
+                "chroma_mae": 0.0027744026558660104,
+                "high_frequency_mae": 0.047232844693119364,
+                "temporal_reference_mae": 0.00035349863916371186,
+                "motion_compensated_reference_mae": 0.000336617276056475
+              }
+            }
+          },
+          {
+            "id": "bbb-400",
+            "frames": 16,
+            "methods": {
+              "baseline": {
+                "psnr_db": 43.19745907938377,
+                "ssim": 0.9817340746279468,
+                "luma_mae": 0.003341672531637333,
+                "rgb_mae": 0.003654575684075157,
+                "chroma_mae": 0.0013862579349164074,
+                "high_frequency_mae": 0.011164487629514261,
+                "temporal_reference_mae": 0.00317447055915189,
+                "motion_compensated_reference_mae": 0.0019253549662072449
+              },
+              "candidate": {
+                "psnr_db": 44.07601547734336,
+                "ssim": 0.9841541142797822,
+                "luma_mae": 0.003083860351253513,
+                "rgb_mae": 0.003431794886012105,
+                "chroma_mae": 0.0013867021254644438,
+                "high_frequency_mae": 0.010674868179498052,
+                "temporal_reference_mae": 0.003064740879872295,
+                "motion_compensated_reference_mae": 0.0020529356579570505
+              }
+            }
+          }
+        ]
+      },
+      "fsrcnn": {
+        "model": "fsrcnn-x2",
+        "checkpoint_sha256": "366b33f0084c7b3f2bf6724f0a2c77bca94fcec9d7b6d72389d330073b380d5c",
+        "frames": 48,
+        "means": {
+          "bicubic": {
+            "psnr_db": 40.69239467795858,
+            "ssim": 0.9515735759301286,
+            "luma_mae": 0.006985819632325242,
+            "rgb_mae": 0.007422320497529369,
+            "chroma_mae": 0.002043019361101145,
+            "high_frequency_mae": 0.0223158314001754,
+            "temporal_reference_mae": 0.0015822561874325337,
+            "motion_compensated_reference_mae": 0.001002796439112922
+          },
+          "fsrcnn-x2": {
+            "psnr_db": 40.90635663426168,
+            "ssim": 0.9516839734963084,
+            "luma_mae": 0.0071034835954581306,
+            "rgb_mae": 0.007465570017596079,
+            "chroma_mae": 0.0019265057582165315,
+            "high_frequency_mae": 0.02319504106698679,
+            "temporal_reference_mae": 0.0015406562444861412,
+            "motion_compensated_reference_mae": 0.0010645557973028698
+          }
+        },
+        "clips": [
+          {
+            "id": "bbb-100",
+            "frames": 16,
+            "methods": {
+              "baseline": {
+                "psnr_db": 45.97019265739721,
+                "ssim": 0.9940925058754306,
+                "luma_mae": 0.0022478642265806063,
+                "rgb_mae": 0.0029074572618340896,
+                "chroma_mae": 0.001968807229526162,
+                "high_frequency_mae": 0.008239915048659441,
+                "temporal_reference_mae": 0.0012224778803600262,
+                "motion_compensated_reference_mae": 0.0007674952530104951
+              },
+              "candidate": {
+                "psnr_db": 46.219417330752655,
+                "ssim": 0.9924945828002286,
+                "luma_mae": 0.002747683366630322,
+                "rgb_mae": 0.003278789216954105,
+                "chroma_mae": 0.0018189397903209683,
+                "high_frequency_mae": 0.010490811348494545,
+                "temporal_reference_mae": 0.0011714930758634648,
+                "motion_compensated_reference_mae": 0.000861831854249081
+              }
+            }
+          },
+          {
+            "id": "bbb-235",
+            "frames": 16,
+            "methods": {
+              "baseline": {
+                "psnr_db": 32.90953229709477,
+                "ssim": 0.8788941472870083,
+                "luma_mae": 0.015367922138757787,
+                "rgb_mae": 0.015704928546678862,
+                "chroma_mae": 0.0027739929188608666,
+                "high_frequency_mae": 0.0475430915223525,
+                "temporal_reference_mae": 0.0003498201227856845,
+                "motion_compensated_reference_mae": 0.00031553909812102627
+              },
+              "candidate": {
+                "psnr_db": 33.05530056106757,
+                "ssim": 0.8812527037667639,
+                "luma_mae": 0.015106014792666505,
+                "rgb_mae": 0.015399365347685653,
+                "chroma_mae": 0.0026760315689204513,
+                "high_frequency_mae": 0.04726063650006708,
+                "temporal_reference_mae": 0.00033741142578270773,
+                "motion_compensated_reference_mae": 0.00031356259215118744
+              }
+            }
+          },
+          {
+            "id": "bbb-400",
+            "frames": 16,
+            "methods": {
+              "baseline": {
+                "psnr_db": 43.19745907938377,
+                "ssim": 0.9817340746279468,
+                "luma_mae": 0.003341672531637333,
+                "rgb_mae": 0.003654575684075157,
+                "chroma_mae": 0.0013862579349164074,
+                "high_frequency_mae": 0.011164487629514261,
+                "temporal_reference_mae": 0.00317447055915189,
+                "motion_compensated_reference_mae": 0.0019253549662072449
+              },
+              "candidate": {
+                "psnr_db": 43.4443520109648,
+                "ssim": 0.9813046339219325,
+                "luma_mae": 0.0034567526270775657,
+                "rgb_mae": 0.0037185554881484784,
+                "chroma_mae": 0.0012845459154081753,
+                "high_frequency_mae": 0.011833675352398744,
+                "temporal_reference_mae": 0.0031130642318122513,
+                "motion_compensated_reference_mae": 0.0020182729455083407
+              }
+            }
+          }
+        ]
+      }
+    },
+    "Procedural": {
+      "refiner": {
+        "model": "marvel-x2",
+        "checkpoint_sha256": "b5b9fbbaaed507a076088e3ed6c4465cccaf2b089aef9e04f1d09b0cd610e0ad",
+        "frames": 84,
+        "means": {
+          "bicubic": {
+            "psnr_db": 30.741865731579583,
+            "ssim": 0.9402123331608704,
+            "luma_mae": 0.013543658939173439,
+            "rgb_mae": 0.016585680983678096,
+            "chroma_mae": 0.010217425624060247,
+            "high_frequency_mae": 0.0192897825373357,
+            "temporal_reference_mae": 0.010967555396632486,
+            "motion_compensated_reference_mae": 0.007998297224935521
+          },
+          "refiner-x2": {
+            "psnr_db": 33.499505489783076,
+            "ssim": 0.9601909776448381,
+            "luma_mae": 0.01091193892503252,
+            "rgb_mae": 0.014725030326616562,
+            "chroma_mae": 0.01019666721841537,
+            "high_frequency_mae": 0.016195255142348777,
+            "temporal_reference_mae": 0.008521488664795525,
+            "motion_compensated_reference_mae": 0.006912859705847651
+          }
+        },
+        "clips": [
+          {
+            "id": "own-fast_motion-7100",
+            "frames": 12,
+            "methods": {
+              "baseline": {
+                "psnr_db": 31.1412042764988,
+                "ssim": 0.9450415986029171,
+                "luma_mae": 0.01245355528324186,
+                "rgb_mae": 0.015198481744282446,
+                "chroma_mae": 0.009654326078054016,
+                "high_frequency_mae": 0.01608852083839828,
+                "temporal_reference_mae": 0.011285283372806994,
+                "motion_compensated_reference_mae": 0.006708756211267064
+              },
+              "candidate": {
+                "psnr_db": 34.14137240794347,
+                "ssim": 0.9629861691976908,
+                "luma_mae": 0.010077068332099523,
+                "rgb_mae": 0.013457076843740964,
+                "chroma_mae": 0.009644852671858618,
+                "high_frequency_mae": 0.014431159125838084,
+                "temporal_reference_mae": 0.00867543460917448,
+                "motion_compensated_reference_mae": 0.005746112371854628
+              }
+            }
+          },
+          {
+            "id": "own-low_light-7101",
+            "frames": 12,
+            "methods": {
+              "baseline": {
+                "psnr_db": 31.64820839922821,
+                "ssim": 0.9560953152242937,
+                "luma_mae": 0.010969617112501606,
+                "rgb_mae": 0.013374240485534608,
+                "chroma_mae": 0.008132232387130992,
+                "high_frequency_mae": 0.018711689662477646,
+                "temporal_reference_mae": 0.009046398813208944,
+                "motion_compensated_reference_mae": 0.0056691220040356385
+              },
+              "candidate": {
+                "psnr_db": 35.78610906343068,
+                "ssim": 0.9770786574632594,
+                "luma_mae": 0.007979798234900934,
+                "rgb_mae": 0.011244795505499212,
+                "chroma_mae": 0.008107876069009099,
+                "high_frequency_mae": 0.01346951353260497,
+                "temporal_reference_mae": 0.006190670793274125,
+                "motion_compensated_reference_mae": 0.004923281716870335
+              }
+            }
+          },
+          {
+            "id": "own-onscreen_text-7102",
+            "frames": 12,
+            "methods": {
+              "baseline": {
+                "psnr_db": 30.82833230194802,
+                "ssim": 0.9508676197452036,
+                "luma_mae": 0.012565149029678882,
+                "rgb_mae": 0.015449641333159457,
+                "chroma_mae": 0.009552961437043452,
+                "high_frequency_mae": 0.019817534559107296,
+                "temporal_reference_mae": 0.010224897649649161,
+                "motion_compensated_reference_mae": 0.007633094536115172
+              },
+              "candidate": {
+                "psnr_db": 33.21529421690024,
+                "ssim": 0.9682471580276731,
+                "luma_mae": 0.010011945238690144,
+                "rgb_mae": 0.01368862051653394,
+                "chroma_mae": 0.009535408033494426,
+                "high_frequency_mae": 0.016473731380007607,
+                "temporal_reference_mae": 0.007888110538633631,
+                "motion_compensated_reference_mae": 0.006575834966874156
+              }
+            }
+          },
+          {
+            "id": "own-shot_cut-7103",
+            "frames": 12,
+            "methods": {
+              "baseline": {
+                "psnr_db": 32.2648659367216,
+                "ssim": 0.954229165235782,
+                "luma_mae": 0.011639139435511108,
+                "rgb_mae": 0.015239192357671042,
+                "chroma_mae": 0.010157484655477545,
+                "high_frequency_mae": 0.016218962147138718,
+                "temporal_reference_mae": 0.010725361350721512,
+                "motion_compensated_reference_mae": 0.007549267052471896
+              },
+              "candidate": {
+                "psnr_db": 35.60701355924575,
+                "ssim": 0.9719283760767697,
+                "luma_mae": 0.009148380564232164,
+                "rgb_mae": 0.013562092489394934,
+                "chroma_mae": 0.010138745369208498,
+                "high_frequency_mae": 0.0133362414226263,
+                "temporal_reference_mae": 0.008188033997278918,
+                "motion_compensated_reference_mae": 0.006434670938089497
+              }
+            }
+          },
+          {
+            "id": "own-mouth_motion-7104",
+            "frames": 12,
+            "methods": {
+              "baseline": {
+                "psnr_db": 29.197603296034178,
+                "ssim": 0.9404605206023228,
+                "luma_mae": 0.014218231496685517,
+                "rgb_mae": 0.01696676721375657,
+                "chroma_mae": 0.009862914170285076,
+                "high_frequency_mae": 0.023521183455136953,
+                "temporal_reference_mae": 0.010034675832258678,
+                "motion_compensated_reference_mae": 0.007575195103535958
+              },
+              "candidate": {
+                "psnr_db": 31.081333711347096,
+                "ssim": 0.9605357051094874,
+                "luma_mae": 0.011547392581951517,
+                "rgb_mae": 0.015066792672610319,
+                "chroma_mae": 0.00984240648540181,
+                "high_frequency_mae": 0.02034974577987762,
+                "temporal_reference_mae": 0.007780877958216095,
+                "motion_compensated_reference_mae": 0.006494968378280759
+              }
+            }
+          },
+          {
+            "id": "own-fine_texture-7105",
+            "frames": 12,
+            "methods": {
+              "baseline": {
+                "psnr_db": 30.178821634002407,
+                "ssim": 0.912183728447035,
+                "luma_mae": 0.014984001061279605,
+                "rgb_mae": 0.018743017051001076,
+                "chroma_mae": 0.01197772243079777,
+                "high_frequency_mae": 0.023900613610921995,
+                "temporal_reference_mae": 0.010655105929419985,
+                "motion_compensated_reference_mae": 0.007737157964003339
+              },
+              "candidate": {
+                "psnr_db": 33.37975831197322,
+                "ssim": 0.9453761853707237,
+                "luma_mae": 0.011574084022149267,
+                "rgb_mae": 0.016367930502430603,
+                "chroma_mae": 0.011955999622049775,
+                "high_frequency_mae": 0.019336336932170885,
+                "temporal_reference_mae": 0.00852396636631415,
+                "motion_compensated_reference_mae": 0.00669112582999421
+              }
+            }
+          },
+          {
+            "id": "own-compression-7106",
+            "frames": 12,
+            "methods": {
+              "baseline": {
+                "psnr_db": 29.93402427662386,
+                "ssim": 0.9226083842685382,
+                "luma_mae": 0.017975919155315503,
+                "rgb_mae": 0.02112842670034147,
+                "chroma_mae": 0.012184338209632868,
+                "high_frequency_mae": 0.016769973488168992,
+                "temporal_reference_mae": 0.014801164828362133,
+                "motion_compensated_reference_mae": 0.013115487703119584
+              },
+              "candidate": {
+                "psnr_db": 31.28565715764107,
+                "ssim": 0.9351845922682626,
+                "luma_mae": 0.016044903501204095,
+                "rgb_mae": 0.019687903756105962,
+                "chroma_mae": 0.012151382277885358,
+                "high_frequency_mae": 0.01597005782331597,
+                "temporal_reference_mae": 0.012403326390677278,
+                "motion_compensated_reference_mae": 0.011524023738969972
+              }
+            }
+          }
+        ]
+      },
+      "texture": {
+        "model": "marvel-texture-x2",
+        "checkpoint_sha256": "d4adfbc028d719c6ddddfeb7cf727cd9a2809602ebc4f361f7a75cca2d9970bf",
+        "frames": 84,
+        "means": {
+          "bicubic": {
+            "psnr_db": 30.741865731579583,
+            "ssim": 0.9402123331608704,
+            "luma_mae": 0.013543658939173439,
+            "rgb_mae": 0.016585680983678096,
+            "chroma_mae": 0.010217425624060247,
+            "high_frequency_mae": 0.0192897825373357,
+            "temporal_reference_mae": 0.010967555396632486,
+            "motion_compensated_reference_mae": 0.007998297224935521
+          },
+          "refiner-x2": {
+            "psnr_db": 32.350689519951,
+            "ssim": 0.9477007825152122,
+            "luma_mae": 0.012391644637259693,
+            "rgb_mae": 0.01576426682273118,
+            "chroma_mae": 0.010199386815710173,
+            "high_frequency_mae": 0.01696687214551356,
+            "temporal_reference_mae": 0.009866538108278044,
+            "motion_compensated_reference_mae": 0.008084077888001473
+          }
+        },
+        "clips": [
+          {
+            "id": "own-fast_motion-7100",
+            "frames": 12,
+            "methods": {
+              "baseline": {
+                "psnr_db": 31.1412042764988,
+                "ssim": 0.9450415986029171,
+                "luma_mae": 0.01245355528324186,
+                "rgb_mae": 0.015198481744282446,
+                "chroma_mae": 0.009654326078054016,
+                "high_frequency_mae": 0.01608852083839828,
+                "temporal_reference_mae": 0.011285283372806994,
+                "motion_compensated_reference_mae": 0.006708756211267064
+              },
+              "candidate": {
+                "psnr_db": 32.514620936622585,
+                "ssim": 0.9506948898588204,
+                "luma_mae": 0.011676302132797809,
+                "rgb_mae": 0.014590337999769207,
+                "chroma_mae": 0.00965001650636794,
+                "high_frequency_mae": 0.014936832489894513,
+                "temporal_reference_mae": 0.01050989476408835,
+                "motion_compensated_reference_mae": 0.00678849186296592
+              }
+            }
+          },
+          {
+            "id": "own-low_light-7101",
+            "frames": 12,
+            "methods": {
+              "baseline": {
+                "psnr_db": 31.64820839922821,
+                "ssim": 0.9560953152242937,
+                "luma_mae": 0.010969617112501606,
+                "rgb_mae": 0.013374240485534608,
+                "chroma_mae": 0.008132232387130992,
+                "high_frequency_mae": 0.018711689662477646,
+                "temporal_reference_mae": 0.009046398813208944,
+                "motion_compensated_reference_mae": 0.0056691220040356385
+              },
+              "candidate": {
+                "psnr_db": 33.99667166030959,
+                "ssim": 0.9630904687263335,
+                "luma_mae": 0.009553403463729395,
+                "rgb_mae": 0.01241806265411066,
+                "chroma_mae": 0.008106183865333011,
+                "high_frequency_mae": 0.015336271739781105,
+                "temporal_reference_mae": 0.007413213205859395,
+                "motion_compensated_reference_mae": 0.00580577730029123
+              }
+            }
+          },
+          {
+            "id": "own-onscreen_text-7102",
+            "frames": 12,
+            "methods": {
+              "baseline": {
+                "psnr_db": 30.82833230194802,
+                "ssim": 0.9508676197452036,
+                "luma_mae": 0.012565149029678882,
+                "rgb_mae": 0.015449641333159457,
+                "chroma_mae": 0.009552961437043452,
+                "high_frequency_mae": 0.019817534559107296,
+                "temporal_reference_mae": 0.010224897649649161,
+                "motion_compensated_reference_mae": 0.007633094536115172
+              },
+              "candidate": {
+                "psnr_db": 32.49232227322765,
+                "ssim": 0.9587154725148852,
+                "luma_mae": 0.011294579572438868,
+                "rgb_mae": 0.014572601417385036,
+                "chroma_mae": 0.00953380191285748,
+                "high_frequency_mae": 0.016871765814402178,
+                "temporal_reference_mae": 0.009101347255676327,
+                "motion_compensated_reference_mae": 0.007722165582966536
+              }
+            }
+          },
+          {
+            "id": "own-shot_cut-7103",
+            "frames": 12,
+            "methods": {
+              "baseline": {
+                "psnr_db": 32.2648659367216,
+                "ssim": 0.954229165235782,
+                "luma_mae": 0.011639139435511108,
+                "rgb_mae": 0.015239192357671042,
+                "chroma_mae": 0.010157484655477545,
+                "high_frequency_mae": 0.016218962147138718,
+                "temporal_reference_mae": 0.010725361350721512,
+                "motion_compensated_reference_mae": 0.007549267052471896
+              },
+              "candidate": {
+                "psnr_db": 34.34975338172311,
+                "ssim": 0.960716711805139,
+                "luma_mae": 0.010539969497349139,
+                "rgb_mae": 0.014485925621454426,
+                "chroma_mae": 0.010139186901642143,
+                "high_frequency_mae": 0.01395828079121886,
+                "temporal_reference_mae": 0.009597945066481258,
+                "motion_compensated_reference_mae": 0.007611001756434956
+              }
+            }
+          },
+          {
+            "id": "own-mouth_motion-7104",
+            "frames": 12,
+            "methods": {
+              "baseline": {
+                "psnr_db": 29.197603296034178,
+                "ssim": 0.9404605206023228,
+                "luma_mae": 0.014218231496685517,
+                "rgb_mae": 0.01696676721375657,
+                "chroma_mae": 0.009862914170285076,
+                "high_frequency_mae": 0.023521183455136953,
+                "temporal_reference_mae": 0.010034675832258678,
+                "motion_compensated_reference_mae": 0.007575195103535958
+              },
+              "candidate": {
+                "psnr_db": 30.43997157920731,
+                "ssim": 0.9489961689755066,
+                "luma_mae": 0.012967182128590481,
+                "rgb_mae": 0.016061860067127398,
+                "chroma_mae": 0.009847440660271567,
+                "high_frequency_mae": 0.021039282052502915,
+                "temporal_reference_mae": 0.008921620977577498,
+                "motion_compensated_reference_mae": 0.007645728796717373
+              }
+            }
+          },
+          {
+            "id": "own-fine_texture-7105",
+            "frames": 12,
+            "methods": {
+              "baseline": {
+                "psnr_db": 30.178821634002407,
+                "ssim": 0.912183728447035,
+                "luma_mae": 0.014984001061279605,
+                "rgb_mae": 0.018743017051001076,
+                "chroma_mae": 0.01197772243079777,
+                "high_frequency_mae": 0.023900613610921995,
+                "temporal_reference_mae": 0.010655105929419985,
+                "motion_compensated_reference_mae": 0.007737157964003339
+              },
+              "candidate": {
+                "psnr_db": 31.87248459968416,
+                "ssim": 0.9262085610524312,
+                "luma_mae": 0.013541504289547394,
+                "rgb_mae": 0.01767562688049629,
+                "chroma_mae": 0.01196210715174948,
+                "high_frequency_mae": 0.02127795396962014,
+                "temporal_reference_mae": 0.009700240464098469,
+                "motion_compensated_reference_mae": 0.007814687122115884
+              }
+            }
+          },
+          {
+            "id": "own-compression-7106",
+            "frames": 12,
+            "methods": {
+              "baseline": {
+                "psnr_db": 29.93402427662386,
+                "ssim": 0.9226083842685382,
+                "luma_mae": 0.017975919155315503,
+                "rgb_mae": 0.02112842670034147,
+                "chroma_mae": 0.012184338209632868,
+                "high_frequency_mae": 0.016769973488168992,
+                "temporal_reference_mae": 0.014801164828362133,
+                "motion_compensated_reference_mae": 0.013115487703119584
+              },
+              "candidate": {
+                "psnr_db": 30.789002208882565,
+                "ssim": 0.9254832046733691,
+                "luma_mae": 0.01716857137636477,
+                "rgb_mae": 0.02054545311877525,
+                "chroma_mae": 0.012156970711749586,
+                "high_frequency_mae": 0.015347718161175217,
+                "temporal_reference_mae": 0.01382150502416501,
+                "motion_compensated_reference_mae": 0.01320069279451841
+              }
+            }
+          }
+        ]
+      },
+      "final": {
+        "model": "marvel-texture-x2",
+        "checkpoint_sha256": "d4adfbc028d719c6ddddfeb7cf727cd9a2809602ebc4f361f7a75cca2d9970bf",
+        "frames": 84,
+        "means": {
+          "bicubic": {
+            "psnr_db": 30.741865731579583,
+            "ssim": 0.9402123331608704,
+            "luma_mae": 0.013543658939173439,
+            "rgb_mae": 0.016585680983678096,
+            "chroma_mae": 0.010217425624060247,
+            "high_frequency_mae": 0.0192897825373357,
+            "temporal_reference_mae": 0.010967555396632486,
+            "motion_compensated_reference_mae": 0.007998297224935521
+          },
+          "refiner-x2": {
+            "psnr_db": 32.35335986279226,
+            "ssim": 0.9475494380627486,
+            "luma_mae": 0.012390912339492589,
+            "rgb_mae": 0.015762395119623594,
+            "chroma_mae": 0.01020133478732922,
+            "high_frequency_mae": 0.016719216875559034,
+            "temporal_reference_mae": 0.009776674131963481,
+            "motion_compensated_reference_mae": 0.008040668150500233
+          }
+        },
+        "clips": [
+          {
+            "id": "own-fast_motion-7100",
+            "frames": 12,
+            "methods": {
+              "baseline": {
+                "psnr_db": 31.1412042764988,
+                "ssim": 0.9450415986029171,
+                "luma_mae": 0.01245355528324186,
+                "rgb_mae": 0.015198481744282446,
+                "chroma_mae": 0.009654326078054016,
+                "high_frequency_mae": 0.01608852083839828,
+                "temporal_reference_mae": 0.011285283372806994,
+                "motion_compensated_reference_mae": 0.006708756211267064
+              },
+              "candidate": {
+                "psnr_db": 32.51545915929728,
+                "ssim": 0.9505137098966551,
+                "luma_mae": 0.011676195682659244,
+                "rgb_mae": 0.014589356224592427,
+                "chroma_mae": 0.009653191236625442,
+                "high_frequency_mae": 0.014677033969643885,
+                "temporal_reference_mae": 0.01043168025428875,
+                "motion_compensated_reference_mae": 0.006755077601129627
+              }
+            }
+          },
+          {
+            "id": "own-low_light-7101",
+            "frames": 12,
+            "methods": {
+              "baseline": {
+                "psnr_db": 31.64820839922821,
+                "ssim": 0.9560953152242937,
+                "luma_mae": 0.010969617112501606,
+                "rgb_mae": 0.013374240485534608,
+                "chroma_mae": 0.008132232387130992,
+                "high_frequency_mae": 0.018711689662477646,
+                "temporal_reference_mae": 0.009046398813208944,
+                "motion_compensated_reference_mae": 0.0056691220040356385
+              },
+              "candidate": {
+                "psnr_db": 34.007588322765,
+                "ssim": 0.9628918497158124,
+                "luma_mae": 0.009529945428691943,
+                "rgb_mae": 0.012401497343799054,
+                "chroma_mae": 0.008109324607306165,
+                "high_frequency_mae": 0.015331535476057735,
+                "temporal_reference_mae": 0.007290055308937971,
+                "motion_compensated_reference_mae": 0.005740171054047433
+              }
+            }
+          },
+          {
+            "id": "own-onscreen_text-7102",
+            "frames": 12,
+            "methods": {
+              "baseline": {
+                "psnr_db": 30.82833230194802,
+                "ssim": 0.9508676197452036,
+                "luma_mae": 0.012565149029678882,
+                "rgb_mae": 0.015449641333159457,
+                "chroma_mae": 0.009552961437043452,
+                "high_frequency_mae": 0.019817534559107296,
+                "temporal_reference_mae": 0.010224897649649161,
+                "motion_compensated_reference_mae": 0.007633094536115172
+              },
+              "candidate": {
+                "psnr_db": 32.49259475936077,
+                "ssim": 0.9585177634357462,
+                "luma_mae": 0.011300779679072453,
+                "rgb_mae": 0.014573653214326037,
+                "chroma_mae": 0.009536088984232671,
+                "high_frequency_mae": 0.016606627279185732,
+                "temporal_reference_mae": 0.009016381731055319,
+                "motion_compensated_reference_mae": 0.007691467484049144
+              }
+            }
+          },
+          {
+            "id": "own-shot_cut-7103",
+            "frames": 12,
+            "methods": {
+              "baseline": {
+                "psnr_db": 32.2648659367216,
+                "ssim": 0.954229165235782,
+                "luma_mae": 0.011639139435511108,
+                "rgb_mae": 0.015239192357671042,
+                "chroma_mae": 0.010157484655477545,
+                "high_frequency_mae": 0.016218962147138718,
+                "temporal_reference_mae": 0.010725361350721512,
+                "motion_compensated_reference_mae": 0.007549267052471896
+              },
+              "candidate": {
+                "psnr_db": 34.35340122579944,
+                "ssim": 0.9607530922338313,
+                "luma_mae": 0.010534223175835092,
+                "rgb_mae": 0.014484337153615053,
+                "chroma_mae": 0.010141497714094479,
+                "high_frequency_mae": 0.013616086716947175,
+                "temporal_reference_mae": 0.009492132650824606,
+                "motion_compensated_reference_mae": 0.007551476364845975
+              }
+            }
+          },
+          {
+            "id": "own-mouth_motion-7104",
+            "frames": 12,
+            "methods": {
+              "baseline": {
+                "psnr_db": 29.197603296034178,
+                "ssim": 0.9404605206023228,
+                "luma_mae": 0.014218231496685517,
+                "rgb_mae": 0.01696676721375657,
+                "chroma_mae": 0.009862914170285076,
+                "high_frequency_mae": 0.023521183455136953,
+                "temporal_reference_mae": 0.010034675832258678,
+                "motion_compensated_reference_mae": 0.007575195103535958
+              },
+              "candidate": {
+                "psnr_db": 30.439419348851995,
+                "ssim": 0.9488049120815313,
+                "luma_mae": 0.01297514051927001,
+                "rgb_mae": 0.016064992443444736,
+                "chroma_mae": 0.009849345325714609,
+                "high_frequency_mae": 0.020771972833576107,
+                "temporal_reference_mae": 0.008840983304197083,
+                "motion_compensated_reference_mae": 0.007611148810457363
+              }
+            }
+          },
+          {
+            "id": "own-fine_texture-7105",
+            "frames": 12,
+            "methods": {
+              "baseline": {
+                "psnr_db": 30.178821634002407,
+                "ssim": 0.912183728447035,
+                "luma_mae": 0.014984001061279605,
+                "rgb_mae": 0.018743017051001076,
+                "chroma_mae": 0.01197772243079777,
+                "high_frequency_mae": 0.023900613610921995,
+                "temporal_reference_mae": 0.010655105929419985,
+                "motion_compensated_reference_mae": 0.007737157964003339
+              },
+              "candidate": {
+                "psnr_db": 31.87522073813831,
+                "ssim": 0.9261428809847086,
+                "luma_mae": 0.013544679134837976,
+                "rgb_mae": 0.01767714875409049,
+                "chroma_mae": 0.011962398522529045,
+                "high_frequency_mae": 0.020958082633829044,
+                "temporal_reference_mae": 0.009608694249809067,
+                "motion_compensated_reference_mae": 0.00776659608706702
+              }
+            }
+          },
+          {
+            "id": "own-compression-7106",
+            "frames": 12,
+            "methods": {
+              "baseline": {
+                "psnr_db": 29.93402427662386,
+                "ssim": 0.9226083842685382,
+                "luma_mae": 0.017975919155315503,
+                "rgb_mae": 0.02112842670034147,
+                "chroma_mae": 0.012184338209632868,
+                "high_frequency_mae": 0.016769973488168992,
+                "temporal_reference_mae": 0.014801164828362133,
+                "motion_compensated_reference_mae": 0.013115487703119584
+              },
+              "candidate": {
+                "psnr_db": 30.789835485333047,
+                "ssim": 0.9252218580909554,
+                "luma_mae": 0.017175422756081405,
+                "rgb_mae": 0.020545780703497357,
+                "chroma_mae": 0.012157497120802135,
+                "high_frequency_mae": 0.01507317921967357,
+                "temporal_reference_mae": 0.01375679142463157,
+                "motion_compensated_reference_mae": 0.013168739651905067
+              }
+            }
+          }
+        ]
+      },
+      "fsrcnn": {
+        "model": "fsrcnn-x2",
+        "checkpoint_sha256": "366b33f0084c7b3f2bf6724f0a2c77bca94fcec9d7b6d72389d330073b380d5c",
+        "frames": 84,
+        "means": {
+          "bicubic": {
+            "psnr_db": 30.741865731579583,
+            "ssim": 0.9402123331608704,
+            "luma_mae": 0.013543658939173439,
+            "rgb_mae": 0.016585680983678096,
+            "chroma_mae": 0.010217425624060247,
+            "high_frequency_mae": 0.0192897825373357,
+            "temporal_reference_mae": 0.010967555396632486,
+            "motion_compensated_reference_mae": 0.007998297224935521
+          },
+          "fsrcnn-x2": {
+            "psnr_db": 31.469444106074093,
+            "ssim": 0.9433858607478561,
+            "luma_mae": 0.013172735423717163,
+            "rgb_mae": 0.01615374867902552,
+            "chroma_mae": 0.010079568813391688,
+            "high_frequency_mae": 0.019438776846731766,
+            "temporal_reference_mae": 0.01028362694157874,
+            "motion_compensated_reference_mae": 0.00805784098117253
+          }
+        },
+        "clips": [
+          {
+            "id": "own-fast_motion-7100",
+            "frames": 12,
+            "methods": {
+              "baseline": {
+                "psnr_db": 31.1412042764988,
+                "ssim": 0.9450415986029171,
+                "luma_mae": 0.01245355528324186,
+                "rgb_mae": 0.015198481744282446,
+                "chroma_mae": 0.009654326078054016,
+                "high_frequency_mae": 0.01608852083839828,
+                "temporal_reference_mae": 0.011285283372806994,
+                "motion_compensated_reference_mae": 0.006708756211267064
+              },
+              "candidate": {
+                "psnr_db": 31.65392555860102,
+                "ssim": 0.946815080028648,
+                "luma_mae": 0.01232340868882309,
+                "rgb_mae": 0.014920151721943588,
+                "chroma_mae": 0.009520731860646356,
+                "high_frequency_mae": 0.016927036211980155,
+                "temporal_reference_mae": 0.010786399452127424,
+                "motion_compensated_reference_mae": 0.006801847494031842
+              }
+            }
+          },
+          {
+            "id": "own-low_light-7101",
+            "frames": 12,
+            "methods": {
+              "baseline": {
+                "psnr_db": 31.64820839922821,
+                "ssim": 0.9560953152242937,
+                "luma_mae": 0.010969617112501606,
+                "rgb_mae": 0.013374240485534608,
+                "chroma_mae": 0.008132232387130992,
+                "high_frequency_mae": 0.018711689662477646,
+                "temporal_reference_mae": 0.009046398813208944,
+                "motion_compensated_reference_mae": 0.0056691220040356385
+              },
+              "candidate": {
+                "psnr_db": 33.19809014818838,
+                "ssim": 0.9611548600955627,
+                "luma_mae": 0.01037005743837744,
+                "rgb_mae": 0.012803934014467224,
+                "chroma_mae": 0.00800922523380841,
+                "high_frequency_mae": 0.01797818494660997,
+                "temporal_reference_mae": 0.007863232660642407,
+                "motion_compensated_reference_mae": 0.005758342947163023
+              }
+            }
+          },
+          {
+            "id": "own-onscreen_text-7102",
+            "frames": 12,
+            "methods": {
+              "baseline": {
+                "psnr_db": 30.82833230194802,
+                "ssim": 0.9508676197452036,
+                "luma_mae": 0.012565149029678882,
+                "rgb_mae": 0.015449641333159457,
+                "chroma_mae": 0.009552961437043452,
+                "high_frequency_mae": 0.019817534559107296,
+                "temporal_reference_mae": 0.010224897649649161,
+                "motion_compensated_reference_mae": 0.007633094536115172
+              },
+              "candidate": {
+                "psnr_db": 31.568659524249853,
+                "ssim": 0.9541360732487365,
+                "luma_mae": 0.012165562409925564,
+                "rgb_mae": 0.015000291983940555,
+                "chroma_mae": 0.009416889271059459,
+                "high_frequency_mae": 0.01957263985106984,
+                "temporal_reference_mae": 0.00954078296379121,
+                "motion_compensated_reference_mae": 0.00769840339406355
+              }
+            }
+          },
+          {
+            "id": "own-shot_cut-7103",
+            "frames": 12,
+            "methods": {
+              "baseline": {
+                "psnr_db": 32.2648659367216,
+                "ssim": 0.954229165235782,
+                "luma_mae": 0.011639139435511108,
+                "rgb_mae": 0.015239192357671042,
+                "chroma_mae": 0.010157484655477545,
+                "high_frequency_mae": 0.016218962147138718,
+                "temporal_reference_mae": 0.010725361350721512,
+                "motion_compensated_reference_mae": 0.007549267052471896
+              },
+              "candidate": {
+                "psnr_db": 33.15677978066743,
+                "ssim": 0.956996344572134,
+                "luma_mae": 0.01133770175913487,
+                "rgb_mae": 0.014856018069234226,
+                "chroma_mae": 0.010007169663559438,
+                "high_frequency_mae": 0.016382173803246896,
+                "temporal_reference_mae": 0.010066423238246979,
+                "motion_compensated_reference_mae": 0.007597983135609045
+              }
+            }
+          },
+          {
+            "id": "own-mouth_motion-7104",
+            "frames": 12,
+            "methods": {
+              "baseline": {
+                "psnr_db": 29.197603296034178,
+                "ssim": 0.9404605206023228,
+                "luma_mae": 0.014218231496685517,
+                "rgb_mae": 0.01696676721375657,
+                "chroma_mae": 0.009862914170285076,
+                "high_frequency_mae": 0.023521183455136953,
+                "temporal_reference_mae": 0.010034675832258678,
+                "motion_compensated_reference_mae": 0.007575195103535958
+              },
+              "candidate": {
+                "psnr_db": 29.60879684296786,
+                "ssim": 0.9433715347997014,
+                "luma_mae": 0.01389167557939891,
+                "rgb_mae": 0.016556948872314226,
+                "chroma_mae": 0.009711066690039365,
+                "high_frequency_mae": 0.02379142839972638,
+                "temporal_reference_mae": 0.009384799293574587,
+                "motion_compensated_reference_mae": 0.0076372471014548695
+              }
+            }
+          },
+          {
+            "id": "own-fine_texture-7105",
+            "frames": 12,
+            "methods": {
+              "baseline": {
+                "psnr_db": 30.178821634002407,
+                "ssim": 0.912183728447035,
+                "luma_mae": 0.014984001061279605,
+                "rgb_mae": 0.018743017051001076,
+                "chroma_mae": 0.01197772243079777,
+                "high_frequency_mae": 0.023900613610921995,
+                "temporal_reference_mae": 0.010655105929419985,
+                "motion_compensated_reference_mae": 0.007737157964003339
+              },
+              "candidate": {
+                "psnr_db": 30.77257457320559,
+                "ssim": 0.9168446972560447,
+                "luma_mae": 0.014598185212077378,
+                "rgb_mae": 0.018253173522746646,
+                "chroma_mae": 0.011810434039676562,
+                "high_frequency_mae": 0.023946962859299134,
+                "temporal_reference_mae": 0.010086264877476783,
+                "motion_compensated_reference_mae": 0.00776480107020956
+              }
+            }
+          },
+          {
+            "id": "own-compression-7106",
+            "frames": 12,
+            "methods": {
+              "baseline": {
+                "psnr_db": 29.93402427662386,
+                "ssim": 0.9226083842685382,
+                "luma_mae": 0.017975919155315503,
+                "rgb_mae": 0.02112842670034147,
+                "chroma_mae": 0.012184338209632868,
+                "high_frequency_mae": 0.016769973488168992,
+                "temporal_reference_mae": 0.014801164828362133,
+                "motion_compensated_reference_mae": 0.013115487703119584
+              },
+              "candidate": {
+                "psnr_db": 30.327282314638524,
+                "ssim": 0.9243824352341656,
+                "luma_mae": 0.017522556878282886,
+                "rgb_mae": 0.020685722568532173,
+                "chroma_mae": 0.012081464934952234,
+                "high_frequency_mae": 0.01747301185518999,
+                "temporal_reference_mae": 0.014257486105191793,
+                "motion_compensated_reference_mae": 0.013146261725675826
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

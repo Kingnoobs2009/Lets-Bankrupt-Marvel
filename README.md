@@ -23,6 +23,26 @@ They have entire studios, thousands of specialists, billion-dollar contracts and
 
 As far as we're concerned, this is a perfectly fair fight.
 
+## Trained 2× refiners · 0.3.0.dev1
+
+Two temporal luminance models now run through the same video pipeline as the
+existing backends. Training saves an atomic recovery checkpoint each epoch.
+Use the [Persian installation and training guide](docs/REFINER.fa.md) and
+[paired results](docs/REFINER_RESULTS.fa.md). The private project archive
+includes both weights, their training receipts and the original procedural pairs.
+A source checkout can train a fresh model. No checkpoint is downloaded automatically.
+
+```bash
+python -m pip install .  # install a compatible PyTorch build separately
+python -m cinemarestore.dataset_forge forge --output data/fresh --synthetic-fill 28 --width 384 --height 216 --fps 12 --frames 16 --seed 1200
+cinemarestore train-refiner --dataset data/fresh --output models/new.pt --texture --epochs 32 --steps 240 --batch-size 6 --patch 28 --dev-count 7 --seed 241215
+cinemarestore restore input.mp4 output.mkv --method refiner-x2 --weights models/new.pt --allow-unvalidated --audio all
+```
+
+The second model improved spatial scores on short controlled examples. Motion
+errors still increased in some shots. Bicubic remains the default. The release
+check supports `--require-no-skips` when all optional models are available.
+
 ## Why are we doing this?
 
 Apparently, Hollywood has a budget for everything except releasing movies sooner. When a pixel disappears, Marvel probably schedules a meeting. We write another algorithm.
@@ -133,7 +153,7 @@ The existing taskbook has 32 tasks: T01–T04 passed their recorded criteria, T0
 
 The project now has an installable, end-to-end video path, three checksum-verified
 pretrained models, lossless output, explicit audio alignment, independent video
-evaluation and actual CPU profiling. This is version **0.2.0, research preview**.
+evaluation and actual CPU profiling. This section describes the **0.2.0 research preview**.
 The full T01–T32 trained temporal reconstruction program is still incomplete;
 see the [current completion ledger](CURRENT_STATUS.json) and
 [Persian implementation/remaining-work review](docs/COMPLETION.fa.md).

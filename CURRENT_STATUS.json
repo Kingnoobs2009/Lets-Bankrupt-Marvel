@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-10",
-  "version": "0.2.0",
+  "updated_on": "2026-12-15",
+  "version": "0.3.0.dev1",
   "release_class": "research_preview",
   "research_complete": false,
   "completion_percentage": null,
@@ -28,7 +28,12 @@
     "reports/release-engineering.json",
     "reports/open-footage-realesrgan-quality.json",
     "reports/open-footage-runtime.json",
-    "reports/viewing-comparison.json"
+    "reports/viewing-comparison.json",
+    "reports/refiner/tests.json",
+    "reports/refiner/verification.json",
+    "reports/refiner/scores.json",
+    "reports/refiner/readiness.json",
+    "reports/bbb-provenance.json"
   ],
   "remaining_inputs": [
     "representative authorized user footage and evaluation protocol",
@@ -297,5 +302,21 @@
       "current_evidence_summary": "Installable research preview, CLI, guides, model provenance, comparisons and CI are available.",
       "remaining_acceptance": "Close necessary research gates before a final release; no100%completion is certified."
     }
-  ]
+  ],
+  "trained_refiners": {
+    "method": "refiner-x2",
+    "model_versions": [
+      1,
+      2
+    ],
+    "training_origin": "procedural only",
+    "optimizer_steps": [
+      15360,
+      7680
+    ],
+    "weight_selection": "fixed development crops from 7 separate procedural groups",
+    "opt_in_required": true,
+    "production_approved": false,
+    "review": "docs/REFINER_RESULTS.fa.md"
+  }
 }

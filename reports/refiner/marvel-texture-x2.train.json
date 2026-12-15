@@ -1,0 +1,252 @@
+{
+  "config": {
+    "model_id": "refiner-x2",
+    "version": 2,
+    "steps": 240,
+    "patch": 28,
+    "batch_size": 6,
+    "seed": 241215,
+    "lr": 0.001,
+    "dev_count": 7,
+    "device": "cpu",
+    "manifest_sha256": "2ea90ab27903d61d93824fb2d81f5254f23cb0f0d7b01a2230f6291ad2f28ae3"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "mean_loss": 0.01458549,
+      "patch_psnr_db": 34.564687,
+      "patch_temporal_mae": 0.00859385
+    },
+    {
+      "epoch": 2,
+      "mean_loss": 0.01287813,
+      "patch_psnr_db": 34.818844,
+      "patch_temporal_mae": 0.00837107
+    },
+    {
+      "epoch": 3,
+      "mean_loss": 0.01295343,
+      "patch_psnr_db": 34.804651,
+      "patch_temporal_mae": 0.008444
+    },
+    {
+      "epoch": 4,
+      "mean_loss": 0.01254596,
+      "patch_psnr_db": 35.021661,
+      "patch_temporal_mae": 0.00828468
+    },
+    {
+      "epoch": 5,
+      "mean_loss": 0.01358236,
+      "patch_psnr_db": 35.108079,
+      "patch_temporal_mae": 0.00823376
+    },
+    {
+      "epoch": 6,
+      "mean_loss": 0.01297775,
+      "patch_psnr_db": 34.992429,
+      "patch_temporal_mae": 0.00828574
+    },
+    {
+      "epoch": 7,
+      "mean_loss": 0.01303824,
+      "patch_psnr_db": 35.156412,
+      "patch_temporal_mae": 0.00823534
+    },
+    {
+      "epoch": 8,
+      "mean_loss": 0.01298165,
+      "patch_psnr_db": 35.202281,
+      "patch_temporal_mae": 0.00823427
+    },
+    {
+      "epoch": 9,
+      "mean_loss": 0.0130335,
+      "patch_psnr_db": 35.056286,
+      "patch_temporal_mae": 0.0083312
+    },
+    {
+      "epoch": 10,
+      "mean_loss": 0.01295208,
+      "patch_psnr_db": 35.190259,
+      "patch_temporal_mae": 0.0082163
+    },
+    {
+      "epoch": 11,
+      "mean_loss": 0.01340856,
+      "patch_psnr_db": 35.100817,
+      "patch_temporal_mae": 0.00824322
+    },
+    {
+      "epoch": 12,
+      "mean_loss": 0.01272439,
+      "patch_psnr_db": 35.109578,
+      "patch_temporal_mae": 0.00819098
+    },
+    {
+      "epoch": 13,
+      "mean_loss": 0.01249008,
+      "patch_psnr_db": 35.095618,
+      "patch_temporal_mae": 0.00824416
+    },
+    {
+      "epoch": 14,
+      "mean_loss": 0.01270436,
+      "patch_psnr_db": 35.290864,
+      "patch_temporal_mae": 0.00816847
+    },
+    {
+      "epoch": 15,
+      "mean_loss": 0.01175077,
+      "patch_psnr_db": 35.187341,
+      "patch_temporal_mae": 0.00834261
+    },
+    {
+      "epoch": 16,
+      "mean_loss": 0.01265128,
+      "patch_psnr_db": 35.290444,
+      "patch_temporal_mae": 0.00812619
+    },
+    {
+      "epoch": 17,
+      "mean_loss": 0.01238753,
+      "patch_psnr_db": 35.189916,
+      "patch_temporal_mae": 0.00823049
+    },
+    {
+      "epoch": 18,
+      "mean_loss": 0.01260748,
+      "patch_psnr_db": 35.094617,
+      "patch_temporal_mae": 0.00823893
+    },
+    {
+      "epoch": 19,
+      "mean_loss": 0.01200834,
+      "patch_psnr_db": 35.226202,
+      "patch_temporal_mae": 0.00815114
+    },
+    {
+      "epoch": 20,
+      "mean_loss": 0.01244366,
+      "patch_psnr_db": 35.183271,
+      "patch_temporal_mae": 0.00817264
+    },
+    {
+      "epoch": 21,
+      "mean_loss": 0.0121332,
+      "patch_psnr_db": 35.223902,
+      "patch_temporal_mae": 0.00810346
+    },
+    {
+      "epoch": 22,
+      "mean_loss": 0.01167894,
+      "patch_psnr_db": 35.211805,
+      "patch_temporal_mae": 0.00823241
+    },
+    {
+      "epoch": 23,
+      "mean_loss": 0.01233769,
+      "patch_psnr_db": 35.293964,
+      "patch_temporal_mae": 0.00820297
+    },
+    {
+      "epoch": 24,
+      "mean_loss": 0.01237918,
+      "patch_psnr_db": 35.281502,
+      "patch_temporal_mae": 0.00816459
+    },
+    {
+      "epoch": 25,
+      "mean_loss": 0.01233249,
+      "patch_psnr_db": 35.432336,
+      "patch_temporal_mae": 0.00810486
+    },
+    {
+      "epoch": 26,
+      "mean_loss": 0.01148644,
+      "patch_psnr_db": 35.418189,
+      "patch_temporal_mae": 0.00808564
+    },
+    {
+      "epoch": 27,
+      "mean_loss": 0.01322117,
+      "patch_psnr_db": 35.239923,
+      "patch_temporal_mae": 0.00824705
+    },
+    {
+      "epoch": 28,
+      "mean_loss": 0.01140287,
+      "patch_psnr_db": 35.566633,
+      "patch_temporal_mae": 0.00807538
+    },
+    {
+      "epoch": 29,
+      "mean_loss": 0.01128354,
+      "patch_psnr_db": 35.316629,
+      "patch_temporal_mae": 0.00811371
+    },
+    {
+      "epoch": 30,
+      "mean_loss": 0.01221327,
+      "patch_psnr_db": 35.421214,
+      "patch_temporal_mae": 0.00810796
+    },
+    {
+      "epoch": 31,
+      "mean_loss": 0.01169269,
+      "patch_psnr_db": 35.269761,
+      "patch_temporal_mae": 0.00814216
+    },
+    {
+      "epoch": 32,
+      "mean_loss": 0.01149768,
+      "patch_psnr_db": 35.592845,
+      "patch_temporal_mae": 0.00807888
+    }
+  ],
+  "selected_epoch": 32,
+  "bicubic_dev": {
+    "patch_psnr_db": 32.582487,
+    "patch_temporal_mae": 0.01031634
+  },
+  "training_pairs": 21,
+  "development_pairs": 7,
+  "dataset_group_sha256": [
+    "0a29a8f824afa66e01dcd3064b19e2b2055019783ef82a8bc47115ae5ef27a2d",
+    "0f2c90139686ccb79732e7c5e3df7424e0e59db4dee2445bc2cc3130e49ab77c",
+    "23ad55635fabd46c3668953b50ebff1d82e4215e67e9aa02d5b152220182597a",
+    "2d072ba1796c549dc1c69e2d68cc537cb1623b8cd84ce0aafc4c474688fdf644",
+    "2e2ed86e80d2504c02fb054b78c0256465d2710406ee1decd023f202cd9f271e",
+    "355ed03ac0c22c98a597ee05d0aeeefb64f8717d2ccbf94109fe1f34825350ad",
+    "533857bad878b692a85146cd00fd3188cd5dbeb9bf230012d0f6c44c5a54055c",
+    "54dc22c4e5b97b6b5767d7267898bfa62c63139867104e1ad563c1c1c9861977",
+    "5fa728688f1eef1455bfcd4e5538f49ba0dfda4050409944aa6137ecef5c01ea",
+    "6118ee7f690af31adff835feffdcaae214259c3e459927fd0f87054a3e70106d",
+    "6453b6935ef4a86310cc72aa41c8a543f8c6f8c93b95e694c4c1f8f10bc5ce92",
+    "7a452d37b9b2161bd3dc123601322bc2a762cc1271d7ca9ccd3da49b863aa4bd",
+    "87da315a6db766d84625896389cdf230fd2c2ba087f894d738ed41337c558e97",
+    "8d70c2728d14b2c5302304025b7d95be0c4bf4432e0f47c49f36a94978769210",
+    "9783dfb8a5dcffa34b4532053a4f757019c5357c47082d1866e19d7c1565f56f",
+    "a9fe15bfeed096d0715c3b07587a711d64baa006e17e34ce042540c7238c2341",
+    "ab407a2dab0d278a423129819d1ba0c222bc85cd70378e41910c3d48ba509171",
+    "b9bede8f6255c45002536aff8be345bc130ce01ee44aa06bc35806e8530e8b6d",
+    "c0c20d06ae6898b596a0e1526f66ed081f208609334fc685ee920a74ac4ccdb5",
+    "c36f737c37204537f777c840bb961eb28860bb4cc2aba2211b4c8ea54cfa1703",
+    "c5c226c6acc28023e67d389e22cbadaca0a0be09bb3696ecf38df12b544069c5",
+    "d51d7e30d7a132a77d96a8db4960fe53284ad466b261dea8ae4a4606dde51135",
+    "d89021860948730c1218dbd1851688c69a76f3c1d92503df491d2c67ef1fea4a",
+    "da3db8477248a90b71f84da42b4a4772d333ab74d33895e444ef3f88b2bf2a03",
+    "e9be98ac277b189565616610a6574a6f32ce53dd2889f17c33ee6ffd3cf24d96",
+    "eb7a83d6ad43e7598c563bf2c415c16a29f750e03d2d3d3a754a29842d559c81",
+    "f5b4221579cffe0b50cffdbba8b6c92ff5e6a80b20ec9a3d585f946ce496df33",
+    "f8d58db0ab5d21b79024411e6abdb96dbe17f2e1a91a0df13558e81092c94084"
+  ],
+  "synthetic_only": true,
+  "independent_real_validation": false,
+  "production_ready": false,
+  "torch_version": "2.15.0+cpu",
+  "opencv_version": "4.14.0",
+  "selection": "Highest luma PSNR on fixed mixed crops from the last dev_count train rows. Diagnostic only.",
+  "checkpoint_sha256": "d4adfbc028d719c6ddddfeb7cf727cd9a2809602ebc4f361f7a75cca2d9970bf"
+}
