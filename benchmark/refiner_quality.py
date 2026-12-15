@@ -17,7 +17,7 @@ import cv2
 
 from benchmark.evaluate_video import evaluate_manifest, sha256
 from cinemarestore import dataset_synthetic
-from neural.video_pipeline import Config
+from neural.video_pipeline import REFINER_METHODS, Config
 from restore_video import run
 
 GEOMETRY = {"width": 640, "height": 360, "fps": 12, "frames": 12}
@@ -161,30 +161,39 @@ def score(
     method="refiner-x2",
     tos_provenance=None,
     bbb_provenance=None,
+    sintel_provenance=None,
 ):
-    if method not in ("refiner-x2", "fsrcnn-x2"):
+    if method not in (*REFINER_METHODS, "fsrcnn-x2"):
         raise ValueError("Unknown comparison method")
     if output.exists():
         raise FileExistsError("Use a new output directory")
-    if bbb_provenance and tos_provenance:
+    film = bbb_provenance or tos_provenance or sintel_provenance
+    if sum(map(bool, (bbb_provenance, tos_provenance, sintel_provenance))) > 1:
         raise ValueError("Compare only one film per run")
-    if bbb_provenance:
-        from benchmark.prepare_bbb import verify
+    if bbb_provenance or sintel_provenance:
+        if sintel_provenance:
+            from benchmark.prepare_sintel import verify
+        else:
+            from benchmark.prepare_bbb import verify
 
-        provenance = verify(data, bbb_provenance)
+        provenance = verify(data, film)
         clips = [
             {
                 "id": row["id"],
                 "group": row["group"],
                 "cuts": [],
                 "scope": "synthetic",
+                **({"roi": row["roi"]} if sintel_provenance else {}),
                 "reference": data / (row["id"] + "-reference.mkv"),
                 "source": data / (row["id"] + "-input.mkv"),
             }
             for row in provenance["clips"]
         ]
         scope = (
-            "Three shots from Big Buck Bunny, an animated film. "
+            "Three shots from Sintel (CC BY 3.0, Blender Foundation). "
+            "Controlled downsampling. Only the active picture is scored."
+            if sintel_provenance
+            else "Three shots from Big Buck Bunny, an animated film. "
             "The source was excluded from refiner training and model selection. "
             "This is a computer-rendered control, not a physical recording."
         )
@@ -202,7 +211,7 @@ def score(
         )
     digest = sha256(weights)
     options = {}
-    if method == "refiner-x2":
+    if method in REFINER_METHODS:
         _check_training(weights, digest, clips)
         options["allow_unvalidated"] = True
     manifest = {
@@ -210,9 +219,7 @@ def score(
         "split": "validation",
         "selection_frozen": True,
         "scope_note": scope,
-        "provenance": os.path.relpath(
-            bbb_provenance or tos_provenance or data / "fixture.json", output
-        ),
+        "provenance": os.path.relpath(film or data / "fixture.json", output),
         "method": method,
         "checkpoint_sha256": digest,
         "clips": [],
@@ -236,8 +243,7 @@ def score(
             **options,
         )
         if any(
-            result["frames"]
-            != (16 if tos_provenance or bbb_provenance else GEOMETRY["frames"])
+            result["frames"] != (16 if film else GEOMETRY["frames"])
             for result in (base, model)
         ):
             raise ValueError(f"Unexpected rendered frame count for {key}")
@@ -292,11 +298,12 @@ def main(argv=None):
     compare.add_argument("--output", type=Path, required=True)
     compare.add_argument("--weights", type=Path, required=True)
     compare.add_argument(
-        "--method", choices=("refiner-x2", "fsrcnn-x2"), default="refiner-x2"
+        "--method", choices=(*REFINER_METHODS, "fsrcnn-x2"), default="refiner-x2"
     )
     film = compare.add_mutually_exclusive_group()
     film.add_argument("--tos-provenance", type=Path)
     film.add_argument("--bbb-provenance", type=Path)
+    film.add_argument("--sintel-provenance", type=Path)
     args = parser.parse_args(argv)
     cv2.setNumThreads(1)
     if args.action == "prepare":
@@ -309,6 +316,7 @@ def main(argv=None):
             method=args.method,
             tos_provenance=args.tos_provenance,
             bbb_provenance=args.bbb_provenance,
+            sintel_provenance=args.sintel_provenance,
         )
         print(json.dumps(result, indent=2, allow_nan=False))
 

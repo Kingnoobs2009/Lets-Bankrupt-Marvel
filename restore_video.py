@@ -18,7 +18,7 @@ import numpy as np
 
 from cinemarestore.publish import publish_new
 from cinemarestore.video_io import check_media_exit, error_tail
-from neural.video_pipeline import Config, METHODS, NEURAL_METHODS, TEMPORAL_MODELS, restore_stream, validate_context
+from neural.video_pipeline import Config, METHODS, NEURAL_METHODS, REFINER_METHODS, TEMPORAL_MODELS, restore_stream, validate_context
 
 
 def _hash(path):
@@ -201,7 +201,7 @@ def run(source, output, *, config=Config(), context=None, crf=18, method='bicubi
         raise ValueError('unknown restoration method')
     if not isinstance(config, Config):
         raise TypeError('config must be a Config instance')
-    if method == 'refiner-x2' and config.radius == 2:
+    if method in REFINER_METHODS and config.radius == 2:
         config = replace(config, radius=1)
     if audio not in ('first', 'all', 'none'):
         raise ValueError('audio must be first, all or none')
@@ -358,7 +358,7 @@ def main(argv=None):
     parser.add_argument('--method', choices=METHODS, default='bicubic')
     parser.add_argument('--weights', type=Path, help='local checksum-verified checkpoint; never downloaded implicitly')
     parser.add_argument('--allow-unvalidated', action='store_true',
-                        help='opt into experimental refiner-x2 with a local .pt and .train.json')
+                        help='opt into an experimental refiner with a local .pt and .train.json')
     parser.add_argument('--device', default='cpu', help='cpu or cuda for supported neural backends')
     parser.add_argument('--precision', choices=('fp32', 'fp16'), default='fp32')
     parser.add_argument('--audio', choices=('first', 'all', 'none'), default='first')

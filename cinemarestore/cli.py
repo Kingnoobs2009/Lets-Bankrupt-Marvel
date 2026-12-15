@@ -59,7 +59,7 @@ def _profile(argv):
     parser.add_argument("--preset", type=Path, help="JSON preset; explicit options take precedence")
     parser.add_argument("--method", choices=METHODS, default="bicubic")
     parser.add_argument("--weights", type=Path)
-    parser.add_argument("--allow-unvalidated", action="store_true", help="opt into experimental refiner-x2")
+    parser.add_argument("--allow-unvalidated", action="store_true", help="opt into experimental refiners")
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     parser.add_argument("--precision", choices=("fp32", "fp16"), default="fp32")
     parser.add_argument("--tile", type=int, default=128)

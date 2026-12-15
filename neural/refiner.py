@@ -55,15 +55,48 @@ class DetailRefiner(nn.Module):
         return 0.1 * torch.tanh(self.layers(features))
 
 
+def _detail_correction(delta, center):
+    """Limit slow brightness changes while retaining subpixel detail.
+
+    Work on the enlarged tile, including the halo. A 2x2 subpixel block maps
+    back to one observed pixel. Remove the low-frequency correction
+    that would change this observation and suppress corrections in flat areas.
+    """
+    height, width = center.shape
+    shape = (width * 2, height * 2)
+    mean = cv2.blur(center, (3, 3))
+    variance = np.maximum(0, cv2.blur(center * center, (3, 3)) - mean * mean)
+    # Half strength at local RMS contrast of four 8-bit luma levels.
+    confidence = cv2.resize(
+        variance / (variance + 16), shape, interpolation=cv2.INTER_LINEAR
+    )
+    low = cv2.resize(delta, (width, height), interpolation=cv2.INTER_AREA)
+    smooth = cv2.resize(low, shape, interpolation=cv2.INTER_CUBIC)
+    return np.clip((delta - smooth) * confidence, -0.1, 0.1)
+
+
 class RefinerBackend:
     """Load a locally trained checkpoint and its matching training receipt."""
 
-    def __init__(self, path, *, tile=128, halo=None, device="cpu", precision="fp32"):
-        halo = HALO if halo is None else halo
+    def __init__(
+        self,
+        path,
+        *,
+        tile=128,
+        halo=None,
+        device="cpu",
+        precision="fp32",
+        detail_only=False,
+    ):
+        self.detail_only = detail_only
+        # The network uses five input pixels of context. Interpolating the
+        # subpixel averages can reach two additional pixels on either side.
+        minimum = 7 if detail_only else HALO
+        halo = minimum if halo is None else halo
         if type(tile) is not int or (tile != 0 and not 8 <= tile <= 2048):
             raise ValueError("refiner tile must be 0 (full frame) or 8..2048")
-        if type(halo) is not int or not HALO <= halo <= 128:
-            raise ValueError(f"refiner halo must be {HALO}..128")
+        if type(halo) is not int or not minimum <= halo <= 128:
+            raise ValueError(f"refiner halo must be {minimum}..128")
         if device not in ("cpu", "cuda") or precision != "fp32":
             raise ValueError("refiner supports FP32 on cpu or cuda")
         if device == "cuda" and not torch.cuda.is_available():
@@ -91,6 +124,8 @@ class RefinerBackend:
             or not isinstance(payload.get("state_dict"), dict)
         ):
             raise ValueError("unsupported refiner checkpoint")
+        if detail_only and payload["version"] != 2:
+            raise ValueError("refiner-detail-x2 requires version 2 weights")
         self.model = DetailRefiner(payload["version"])
         self.model.load_state_dict(payload["state_dict"], strict=True)
         if not all(torch.isfinite(p).all() for p in self.model.parameters()):
@@ -101,6 +136,7 @@ class RefinerBackend:
     def metadata(self):
         return {
             "model_id": MODEL_ID,
+            "inference_method": "refiner-detail-x2" if self.detail_only else MODEL_ID,
             "sha256": self.digest,
             "version": self.model.version,
             "rounding": "single" if self.model.version == 2 else "legacy",
@@ -143,7 +179,18 @@ class RefinerBackend:
         if self.model.version == 1:
             np.rint(base, out=base)
         indices = max(0, anchor - 1), anchor, min(len(frames) - 1, anchor + 1)
-        luma = np.stack([cv2.cvtColor(frames[i], cv2.COLOR_RGB2GRAY) for i in indices])
+        if self.detail_only:
+            # Keep sub-code-level changes in RGB through the network.
+            luma = np.stack(
+                [
+                    cv2.cvtColor(frames[i].astype(np.float32), cv2.COLOR_RGB2GRAY)
+                    for i in indices
+                ]
+            )
+        else:
+            luma = np.stack(
+                [cv2.cvtColor(frames[i], cv2.COLOR_RGB2GRAY) for i in indices]
+            )
         step = self.tile or max(height, width)
         for y in range(0, height, step):
             for x in range(0, width, step):
@@ -154,6 +201,8 @@ class RefinerBackend:
                     torch.from_numpy(tile[None]).to(self.device, torch.float32) / 255
                 )
                 delta = self.model(sample)[0, 0].cpu().numpy()
+                if self.detail_only:
+                    delta = _detail_correction(delta, tile[1])
                 delta = delta[2 * (y - a) : 2 * (ey - a), 2 * (x - b) : 2 * (ex - b)]
                 if not np.isfinite(delta).all():
                     raise ValueError("nonfinite model output")

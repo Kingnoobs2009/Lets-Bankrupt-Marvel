@@ -84,9 +84,10 @@ jobs:
         working-directory: ${{ runner.temp }}
         run: |
           python -m cinemarestore.dataset_forge forge --output smoke-data --synthetic-fill 2 --width 256 --height 144 --fps 6 --frames 8
-          python -m cinemarestore.refiner_train --dataset smoke-data --output refiner.pt --epochs 1 --steps 2 --patch 16 --dev-count 1
+          python -m cinemarestore.refiner_train --dataset smoke-data --output refiner.pt --texture --epochs 1 --steps 2 --patch 16 --dev-count 1
           ffmpeg -v error -nostdin -f lavfi -i 'testsrc2=size=128x72:rate=6:duration=1' -c:v ffv1 -threads 1 smoke-input.mkv
           cinemarestore restore smoke-input.mkv smoke-result.mkv --method refiner-x2 --weights refiner.pt --allow-unvalidated
+          cinemarestore restore smoke-input.mkv smoke-detail.mkv --method refiner-detail-x2 --weights refiner.pt --allow-unvalidated
           python - <<'PY'
           import json, pathlib
           training = json.loads(pathlib.Path("refiner.train.json").read_text())
@@ -96,6 +97,10 @@ jobs:
           assert result["model"]["sha256"] == training["checkpoint_sha256"]
           assert result["method"] == "refiner-x2" and result["frames"] == 6
           assert result["output_dimensions"] == [256, 144]
+          detail = json.loads(pathlib.Path("smoke-detail.report.json").read_text())
+          assert detail["model"]["inference_method"] == "refiner-detail-x2"
+          assert detail["model"]["sha256"] == training["checkpoint_sha256"]
+          assert detail["output_dimensions"] == [256, 144] and detail["frames"] == 6
           PY
       - name: Fetch pinned checkpoints and record runtime
         run: |
